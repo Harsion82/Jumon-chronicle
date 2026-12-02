@@ -73,7 +73,7 @@ function openAdmin(){
   const flag=k=>CHEAT[k]?'on':'';
   p.innerHTML=`<div class="box wide"><h3>관리자 치트 <span class="dim small">${scene==='battle'?'전투 중':'전투 밖'}</span></h3>
    <div class="btnrow" style="justify-content:flex-start">
-    <button data-c="gold 99999">금화 99999</button><button data-c="maxall">전부 최대</button><button id="adUniq">유니크·전설</button>
+    <button data-c="gold 99999">금화 99999</button><button data-c="maxall">전부 최대</button><button id="adUniq">유니크·전설</button><button id="adGens">장수 영입</button>
     <button data-c="allgear">장비 전부</button><button data-c="cons 99">소모품 99</button><button data-c="unlock">전투 해금</button>
     <button data-c="god" class="${flag('god')}">무적</button><button data-c="onehit" class="${flag('onehit')}">한 방</button><button data-c="nocd" class="${flag('nocd')}">쿨타임 없음</button>
     <button data-c="killall">적 전멸</button><button data-c="win">즉시 승리</button><button data-c="heal">아군 회복</button></div>
@@ -83,7 +83,7 @@ function openAdmin(){
    <div class="btnrow"><button id="adX">닫기</button></div></div>`;
   p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{runCheat(b.dataset.c);openAdmin()});
   const run=()=>{const v=$('adCmd').value;if(v){runCheat(v);$('adCmd').value=''}};
-  $('adUniq').onclick=()=>openUniqPick();$('adRun').onclick=run;$('adCmd').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')run()};$('adX').onclick=()=>hide('admin');
+  $('adUniq').onclick=()=>openUniqPick();$('adGens').onclick=()=>openGenPick();$('adRun').onclick=run;$('adCmd').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')run()};$('adX').onclick=()=>hide('admin');
   $('adLog').textContent=adLog.slice(-8).join('\n');
 }
 const adLog=[];
@@ -155,4 +155,20 @@ function openUniqPick(){
   p.querySelectorAll('.adpick').forEach(b=>b.onclick=()=>{adGive([b.dataset.id],lv);log(`${ITEMS[b.dataset.id].name} 지급 (Lv${lv})`);toast(`${ITEMS[b.dataset.id].name} 받았어요`)});
   $('adAllW').onclick=()=>{log(`무기 ${adGive(cats['무기'],lv)}개 지급`)};$('adAllA').onclick=()=>{log(`방어구 ${adGive(cats['방어구'],lv)}개 지급`)};$('adAllC').onclick=()=>{log(`장신구 ${adGive(cats['장신구'],lv)}개 지급`)};
   $('adAll5').onclick=()=>{log(`전설 ${adGive(all.filter(id=>ITEMS[id].grade===5),lv)}개 지급`)};$('adAllU').onclick=()=>{log(`유니크·전설 ${adGive(all,lv)}개 지급`)};
+  $('adBack').onclick=openAdmin;$('adX').onclick=()=>hide('admin');$('adLog').textContent=adLog.slice(-8).join('\n')}
+
+/* ---------- 장수 영입 창 ---------- */
+function openGenPick(){
+  const p=$('admin');const keys=Object.keys(JOIN).filter(k=>GEN[k]);
+  const card=k=>{const g=GEN[k];const has=!!S.gens[k];const pt=g.img?('assets/p_'+(g.img.replace(/^g_/,''))+'.jpg'):'';
+    const im=typeof ATL!=='undefined'&&ATL.has(pt)?`<img src="${ATL.tag(pt)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px">`:'';
+    return `<button class="adgen${has?' on':''}" data-k="${k}" ${has?'disabled':''}>${im}<span><b>${g.name}</b><small>${g.title||''}${has?' · 이미 합류':''}</small></span></button>`};
+  p.innerHTML=`<div class="box wide"><h3>장수 영입 <span class="dim small">누르면 바로 합류해요 (레벨은 주원·세라·연화 평균)</span></h3>
+   <style>.adgen{display:inline-flex;align-items:center;gap:8px;margin:4px;padding:5px 10px;font-size:13px;text-align:left}.adgen span{display:flex;flex-direction:column}.adgen small{opacity:.65;font-size:10px}.adgen.on{opacity:.45}</style>
+   <div class="btnrow" style="justify-content:flex-start"><button id="adGenAll">아직 안 온 장수 전부</button></div>
+   <div style="text-align:left;max-height:52vh;overflow:auto">${keys.map(card).join('')}</div>
+   <pre id="adLog"></pre><div class="btnrow"><button id="adBack">치트로 돌아가기</button><button id="adX">닫기</button></div></div>`;
+  const join=k=>{if(S.gens[k])return false;joinGen(k);log(`${GEN[k].name} 합류`);return true};
+  p.querySelectorAll('.adgen').forEach(b=>b.onclick=()=>{if(join(b.dataset.k)){toast(`${GEN[b.dataset.k].name} 합류!`);openGenPick()}});
+  $('adGenAll').onclick=()=>{let n=0;keys.forEach(k=>{if(join(k))n++});log(`장수 ${n}명 합류`);openGenPick()};
   $('adBack').onclick=openAdmin;$('adX').onclick=()=>hide('admin');$('adLog').textContent=adLog.slice(-8).join('\n')}
