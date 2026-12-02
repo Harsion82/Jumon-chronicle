@@ -6,7 +6,7 @@
    · 옵션 값 = 능력 레벨에 비례하는 상한 × 품질(60~100%)
    · 난도 접두어: 숙련자 「정령의」(능력 +15레벨) · 마스터 「단군의」(+30) / 「정령의」. 착용 레벨은 그대로
    · 옵션 개수: 노멀 1~2 · 희귀 3~4 · 레어 4~5 (모두 무작위) · 유니크 6 (고유 3 + 무작위 3) · 전설 7 (고유 4 + 무작위 3) + 고유 효과
-   · 레어 기본 수치: 무기 공격력·방어구 방어력의 기본 수치가 100~150%로 굴려짐 (높을수록 드묾) — 유니크·전설의 기본 수치는 100%
+   · (레어 기본 수치 100~150% 굴림은 취소됨 — 예전 저장의 bq는 불러올 때 지움)
    · 각인: 같은 유니크/전설을 합쳐 좋은 값만 남기고 각성 ★+1 (★마다 고유 옵션 +4%, ★5에 고유 효과 강화)
    · 분해 → 정련석 · 강화 +1~+10 (기본 능력 +4%씩) · 재련 (무작위 옵션 수치/종류 다시)
    ===================================================================== */
@@ -60,7 +60,7 @@ const rollBq=()=>{const r=Math.random();return Math.round((1+.5*r*r)*100)/100};
 const bqKey=d=>d.slot==='weapon'?'atk':d.slot==='armor'?'def':null;
 function recalc(d){d.plv=Math.min(PLV_MAX,d.ilvl+(PRE[d.pre]?PRE[d.pre].add:0));
   const B=itemBase(d.slot,d.type,d.plv);const em=1+.04*(d.enh||0);const mods={};
-  const bk=d.bq>1?bqKey(d):null;for(const k in B.mods)mods[k]=d.slot==='acc'?Math.round(B.mods[k]*em*10)/10:Math.round(B.mods[k]*em*(k===bk?d.bq:1));
+  const bk=null;for(const k in B.mods)mods[k]=d.slot==='acc'?Math.round(B.mods[k]*em*10)/10:Math.round(B.mods[k]*em*(k===bk?d.bq:1));
   if(d.uniq&&ITEMS[d.uniq]){const T=ITEMS[d.uniq];for(const k in d.fq)if(T.fixed[k]!==undefined)addMod(mods,k,fixVal(k,T.fixed[k],d.fq[k],d.plv,d.star))}
   let light=0;for(const [k,q] of d.ra){const v=randVal(k,q,d.plv,d.ilvl);if(k==='reqDown')light+=v;else addMod(mods,k,v)}
   d.mods=mods;d.req=Math.max(1,d.ilvl-light);d.base=B.name;
@@ -71,7 +71,7 @@ function recalc(d){d.plv=Math.min(PLV_MAX,d.ilvl+(PRE[d.pre]?PRE[d.pre].add:0));
   if(d.slot==='acc'&&!d.uniq&&ACC_KINDS[d.type])d.icon=ACC_KINDS[d.type].icon;return d}
 makeItem=function(slot,type,grade,ilvl){ilvl=clampI(ilvl);
   const d={v3:1,slot,type,grade,ilvl,pre:0,star:0,enh:0,ra:rollRand(slot,type,optN(grade),ilvl,grade),dyn:true,price:Math.round((40+18*ilvl)*[0,1,2,4,8,12][grade]/10)*10};
-  if(grade>=3)d.core=`${rnd(RARE_A)} ${rnd(RARE_B[slot])}`;if(grade===3&&slot!=='acc')d.bq=rollBq();return recalc(d)};
+  if(grade>=3)d.core=`${rnd(RARE_A)} ${rnd(RARE_B[slot])}`;return recalc(d)};
 makeSpecial=function(id,ilvl){const T=ITEMS[id];ilvl=clampI(ilvl);const fq={};sigKeys(T).forEach(k=>fq[k]=rollQ(.85));
   const d={v3:1,slot:T.slot,type:T.type,grade:T.grade,ilvl,pre:0,star:0,enh:0,fq,ra:rollRand(T.slot,T.type,3,Math.max(ilvl,8),T.grade,Object.keys(fq)),o7:1,
     uniq:id,special:true,dyn:true,price:0,desc:T.desc,icon:T.icon};
@@ -90,6 +90,7 @@ function mig3(d){if(!d||d.v3)return d;try{
 (function(){if(typeof S==='undefined'||!S)return;S.ore=S.ore||0;
   if(S.dyn)for(const id in S.dyn){const n=mig3(S.dyn[id]);S.dyn[id]=n;ITEMS[id]=n;
     /* 예전 유니크·전설(무작위 2개)에 무작위 옵션 하나 더 */
+    try{if(n&&n.v3&&n.bq){delete n.bq;recalc(n)}}catch(e){console.error(e)}
     try{if(n&&n.v3&&n.uniq&&!n.o7){n.o7=1;if(n.ra.length<3){const ex=n.ra.map(x=>x[0]).concat(Object.keys(n.fq||{}));const r=rollRand(n.slot,n.type,1,Math.max(n.ilvl,8),n.grade,ex);if(r.length){n.ra.push(r[0]);recalc(n)}}}}catch(e){console.error(e)}}
   S.inv.forEach(i=>{const T=ITEMS[i.id];if(T&&T.fixed&&!T.dyn){const nid=registerItem(makeSpecial(i.id,partyIlvl()));i.id=nid}});
   if(!S.shopStock||S.shopStock.some(d=>!d.v3))refreshShop();saveGame()})();
@@ -152,7 +153,7 @@ const _itemRowG3=itemRowHTML;itemRowHTML=function(it,btn,id){if(!it||!it.v3)retu
   const stars=it.uniq?`<span class="g3st">${'★'.repeat(it.star||0)}${'☆'.repeat(5-(it.star||0))}</span>`:'';
   return`<div class="irow itemx" style="--gc:${GRADE_COLOR[it.grade]}">${ic}<span class="ix"><b style="color:${GRADE_COLOR[it.grade]}">${nm}</b> ${stars}
     <span class="tag">${GRADE[it.grade]} ${ty} · 착용 Lv${it.req}${it.req<it.ilvl?` (원래 ${it.ilvl})`:''}${it.pre?` · 능력 Lv${it.plv}`:''}</span>
-    <small>${esc(base.join(' · '))}${it.enh?` <span style="color:#9fffb0">(강화 +${it.enh})</span>`:''}${it.bq>1.005?` <b style="color:${it.bq>=1.35?'#ffb43a':it.bq>=1.2?'#9fffb0':'#cfd8e0'}">기본 수치 ${Math.round(it.bq*100)}%</b>`:''}${it.grade>=3&&!it.uniq?` · ${esc(it.base)}`:''}</small><span class="affs g3affs">${itemBody3(it)}</span>${it.desc?`<small class="dim">${esc(it.desc)}</small>`:''}</span>${btn||''}</div>`};
+    <small>${esc(base.join(' · '))}${it.enh?` <span style="color:#9fffb0">(강화 +${it.enh})</span>`:''}${it.grade>=3&&!it.uniq?` · ${esc(it.base)}`:''}</small><span class="affs g3affs">${itemBody3(it)}</span>${it.desc?`<small class="dim">${esc(it.desc)}</small>`:''}</span>${btn||''}</div>`};
 gearCellHTML=function(i){const it=ITEMS[i.id];if(!it)return'';const by=equippedBy(i.uid);const P=it.v3&&PRE[it.pre];
   return`<button class="gcell${P?' g3pre':''}" data-uid="${i.uid}" style="--gc:${GRADE_COLOR[it.grade]};${P?`--pc:${P.c}`:''}" aria-label="${esc(it.name)}">${iconHTML(i.id,40)}
     ${it.ilvl?`<i class="gl">${it.req||it.ilvl}</i>`:''}${it.enh?`<i class="genh">+${it.enh}</i>`:''}${it.star?`<i class="gst">★${it.star}</i>`:''}${by?`<i class="ge" title="${esc(ownerName(by[0]))}">E</i>`:''}</button>`};
