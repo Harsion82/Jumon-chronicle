@@ -73,7 +73,7 @@ function openAdmin(){
   const flag=k=>CHEAT[k]?'on':'';
   p.innerHTML=`<div class="box wide"><h3>관리자 치트 <span class="dim small">${scene==='battle'?'전투 중':'전투 밖'}</span></h3>
    <div class="btnrow" style="justify-content:flex-start">
-    <button data-c="gold 99999">금화 99999</button><button data-c="maxall">전부 최대</button><button data-c="unique">유니크·전설</button>
+    <button data-c="gold 99999">금화 99999</button><button data-c="maxall">전부 최대</button><button id="adUniq">유니크·전설</button>
     <button data-c="allgear">장비 전부</button><button data-c="cons 99">소모품 99</button><button data-c="unlock">전투 해금</button>
     <button data-c="god" class="${flag('god')}">무적</button><button data-c="onehit" class="${flag('onehit')}">한 방</button><button data-c="nocd" class="${flag('nocd')}">쿨타임 없음</button>
     <button data-c="killall">적 전멸</button><button data-c="win">즉시 승리</button><button data-c="heal">아군 회복</button></div>
@@ -83,7 +83,7 @@ function openAdmin(){
    <div class="btnrow"><button id="adX">닫기</button></div></div>`;
   p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{runCheat(b.dataset.c);openAdmin()});
   const run=()=>{const v=$('adCmd').value;if(v){runCheat(v);$('adCmd').value=''}};
-  $('adRun').onclick=run;$('adCmd').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')run()};$('adX').onclick=()=>hide('admin');
+  $('adUniq').onclick=()=>openUniqPick();$('adRun').onclick=run;$('adCmd').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')run()};$('adX').onclick=()=>hide('admin');
   $('adLog').textContent=adLog.slice(-8).join('\n');
 }
 const adLog=[];
@@ -135,3 +135,24 @@ function runCheat(cmd){
 addEventListener('keydown',e=>{if((e.ctrlKey&&e.shiftKey&&e.code==='KeyD')||e.code==='Backquote'){e.preventDefault();$('admin').classList.contains('hidden')?openAdmin():hide('admin')}},true);
 let logoTaps=[];
 $('logoTap').addEventListener('pointerdown',e=>{e.stopPropagation();const now=performance.now();logoTaps=logoTaps.filter(t=>now-t<1500);logoTaps.push(now);if(logoTaps.length>=5){logoTaps=[];openAdmin()}});
+
+/* ---------- 유니크·전설 고르기 창 ---------- */
+const GRADE_TXT={4:'유니크',5:'전설'};
+function adGive(ids,lv){const _pi=partyIlvl;partyIlvl=()=>lv;let n=0;try{EVENTS.forEach(e=>{S.events[e.id]=true});ids.forEach(id=>{if(ITEMS[id]){grantItem(id);n++}})}finally{partyIlvl=_pi}saveGame();return n}
+function openUniqPick(){
+  const p=$('admin');const lv=(S.gens.leon&&S.gens.leon.lv)||partyIlvl();
+  const all=Object.keys(ITEMS).filter(id=>{const it=ITEMS[id];return it&&!it.dyn&&it.fixed&&it.grade>=4});
+  const cat=id=>{const it=ITEMS[id];return it.slot==='weapon'?'무기':it.slot==='armor'?'방어구':'장신구'};
+  const cats={'무기':[],'방어구':[],'장신구':[]};all.forEach(id=>cats[cat(id)].push(id));
+  const row=id=>{const it=ITEMS[id];const ic=typeof iconHTML==='function'?iconHTML(id,28):'';
+    return `<button class="adpick g${it.grade}" data-id="${id}" title="${(it.desc||'').replace(/"/g,'')}">${ic}<span>${it.name}</span><small>${GRADE_TXT[it.grade]} · ${it.type||''}</small></button>`};
+  p.innerHTML=`<div class="box wide"><h3>유니크·전설 고르기 <span class="dim small">주원 Lv${lv} 기준으로 만들어요 · ${all.length}개</span></h3>
+   <style>.adpick{display:inline-flex;align-items:center;gap:6px;margin:3px;padding:4px 8px;font-size:12px;max-width:100%}.adpick small{opacity:.65;font-size:10px}.adpick.g5 span{color:#ffd36a}.adpick.g4 span{color:#d9a6ff}
+   .adgrid{max-height:52vh;overflow:auto;text-align:left}.adgrid h4{margin:8px 0 2px;font-size:13px;opacity:.8}</style>
+   <div class="btnrow" style="justify-content:flex-start"><button id="adAllW">무기 전부</button><button id="adAllA">방어구 전부</button><button id="adAllC">장신구 전부</button><button id="adAll5">전설만 전부</button><button id="adAllU">전부 (${all.length}개)</button></div>
+   <div class="adgrid">${Object.keys(cats).map(k=>`<h4>${k} (${cats[k].length})</h4>${cats[k].map(row).join('')}`).join('')}</div>
+   <pre id="adLog"></pre><div class="btnrow"><button id="adBack">치트로 돌아가기</button><button id="adX">닫기</button></div></div>`;
+  p.querySelectorAll('.adpick').forEach(b=>b.onclick=()=>{adGive([b.dataset.id],lv);log(`${ITEMS[b.dataset.id].name} 지급 (Lv${lv})`);toast(`${ITEMS[b.dataset.id].name} 받았어요`)});
+  $('adAllW').onclick=()=>{log(`무기 ${adGive(cats['무기'],lv)}개 지급`)};$('adAllA').onclick=()=>{log(`방어구 ${adGive(cats['방어구'],lv)}개 지급`)};$('adAllC').onclick=()=>{log(`장신구 ${adGive(cats['장신구'],lv)}개 지급`)};
+  $('adAll5').onclick=()=>{log(`전설 ${adGive(all.filter(id=>ITEMS[id].grade===5),lv)}개 지급`)};$('adAllU').onclick=()=>{log(`유니크·전설 ${adGive(all,lv)}개 지급`)};
+  $('adBack').onclick=openAdmin;$('adX').onclick=()=>hide('admin');$('adLog').textContent=adLog.slice(-8).join('\n')}
