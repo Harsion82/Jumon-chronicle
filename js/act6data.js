@@ -434,7 +434,7 @@ const _updateA6=update;update=function(dt){_updateA6(dt);if(!W||W.over)return;
   for(const u of W.units){if(u.npcGen==='jinrope'&&!u.dead){if(!u._home){u._home=[u.x,u.y]}u.x=u._home[0];u.y=u._home[1];u.moving=false;u.atkAnim=(W.time%1)<.3?.2:0}}
   /* 남은 시간 표시 */
   if(W.survive||W.timeLimit){const left=Math.ceil((W.survive?W.survive.need:W.timeLimit)-W.time);if(left!==W._lastLeft&&left>=0&&left%10===0){W._lastLeft=left;
-      const C=ctrlGen();if(C)pushText(C.x,C.y-100,W.survive?`다리 수리까지 ${left}초`:`해 지기까지 ${left}초`,'#ffe08a',1)}}
+      const C=ctrlGen();if(C)pushText(C.x,C.y-100,W.survive?`${W.def.surviveTxt||'다리 수리까지'} ${left}초`:`해 지기까지 ${left}초`,'#ffe08a',1)}}
   /* 물살: 물에 선 유닛을 아래쪽으로 밀어냄 */
   if(W.flood){W.flood.t+=dt;if(Math.floor(W.flood.t/5)!==Math.floor((W.flood.t-dt)/5))sfx('river');
     for(const u of W.units){if(u.dead||u.boss||u.cls==='g6_water')continue;if(!slowAt(u.x,u.y))continue;
