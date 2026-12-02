@@ -103,7 +103,7 @@ function runCheat(cmd){
     case'maxall':PARTY.forEach(k=>setGenLv(k,GEN_MAX));runCheat('troop');runCheat('prof');log('전부 최대');break;
     case'item':{const id=cmd.trim().split(/\s+/)[1];if(ITEMS[id]){grantItem(id);log('지급: '+ITEMS[id].name)}else if(CONS[id]){S.cons[id]=(S.cons[id]||0)+1;log('지급: '+CONS[id].name)}else log('없는 ID: '+id);break}
     case'allgear':Object.keys(ITEMS).filter(k=>!ITEMS[k].special).forEach(grantItem);log('상점 장비 전부 지급');break;
-    case'unique':EVENTS.forEach(e=>{if(!S.events[e.id]){S.events[e.id]=true;grantItem(e.item)}});log('유니크·전설 전부 지급');break;
+    case'unique':{const lv=(S.gens.leon&&S.gens.leon.lv)||partyIlvl();const _pi=partyIlvl;partyIlvl=()=>lv;let n=0;try{EVENTS.forEach(e=>{S.events[e.id]=true});for(const id of Object.keys(ITEMS)){const it=ITEMS[id];if(it&&!it.dyn&&it.fixed&&it.grade>=4){grantItem(id);n++}}}finally{partyIlvl=_pi}saveGame();log(`유니크·전설 ${n}개 지급 (주원 Lv${lv} 기준)`)}break;
     case'cons':Object.keys(CONS).forEach(k=>S.cons[k]=isNaN(n)?99:n);log('소모품 '+(isNaN(n)?99:n)+'개');break;
     case'holy':S.holy=isNaN(n)?99:n;log('성수 = '+S.holy);break;
     case'tier':S.troops.forEach(t=>t.tier=Math.max(0,Math.min(2,isNaN(n)?2:n)));log('병사 등급 '+TIERS[Math.max(0,Math.min(2,isNaN(n)?2:n))].name);break;
