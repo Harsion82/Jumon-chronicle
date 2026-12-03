@@ -293,7 +293,7 @@ const _iconOfB4=iconOf;iconOf=function(id){if(id==='herbpouch')return['icons_b4'
 const _useConsB4=useCons;useCons=function(id){if(id!=='herbpouch')return _useConsB4(id);
   if(!W||W.over||(S.cons[id]||0)<=0||W.consCd>0)return false;const C=ctrlGen();if(!alive(C))return false;sfx('heal');
   W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#ffffff',r:320});if(IMG.fx_p)spFx('fx_p',5,C.x,C.y-30,200,.8,{a:.8});
-  for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.25);a.burnT=0;a.poisonT=0;a.poison=0}
+  for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.25);a.burnT=0}
   S.cons[id]--;W.consCd=1.2;saveGame();return true};
 const B4_GIFT={b4_4:['r_b4_jadehairpin'],b4_5:['x_b4_horsebrush'],b4_7:['x_b4_furcape'],b4_8:['x_b4_whisk'],b4_10:['x_b4_ironmask']};
 const B4_CONS={b4_4:{herbpouch:3},b4_9:{herbpouch:2},s_b4_bandits:{herbpouch:1},s_b4_thieves:{herbpouch:1}};
