@@ -16,3 +16,13 @@ updateHud=function(){_updateHudXF.apply(this,arguments);
     const e1=$('skillName');if(e1&&e1.dataset.fk!==e1.dataset.k){e1.dataset.fk=e1.dataset.k;e1.innerHTML=actIcon(C.gen,'s1',lo?32:48)}
     const e2=$('skill2Name');if(e2&&GEN[C.gen].skill2&&e2.dataset.fk!==e2.dataset.k){e2.dataset.fk=e2.dataset.k;e2.innerHTML=actIcon(C.gen,'s2',lo?22:32)}
   }catch(e){}};
+/* 3) 오이 이후 장수 고유 패시브 아이콘 — 전용 그림(icons_pa~pe) 오기 전까지 어울리는 기본 아이콘을 둥글게 */
+const PASS_FB={oi:['guard','charge','hold'],mari:['eagle','speed','oath'],hyeopbo:['maze','ord_charge','talisman'],
+  haeryeon:['royalshield','ironwall','cleave'],sol:['pierceshot','wind','dance'],mulgyeol:['sanct','frostguard','echo'],
+  dallae:['frenzy','dashstab','slash'],soi:['song','lullaby','talisman'],choa:['anthem','sanct','inferno'],hanui:['speed','follow','spin']};
+const PASS_SHEET={};   // k:['icons_pa',줄] — 전용 그림이 오면 채움
+const _pIconXF=pIconHTML;
+pIconHTML=function(k,i,sz){const P=PASS_SHEET[k];
+  if(P&&ASSET_LIST[P[0]])return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:50%;margin:0;background-image:url(${ASSET_LIST[P[0]]});background-size:${4*sz}px auto;background-position:-${i*sz}px -${P[1]*sz}px"></i>`;
+  const F=PASS_FB[k];if(F&&F[i])return skillIcon(F[i],sz).replace(/border-radius:[^;"]*/,'border-radius:50%').replace('<i class="ico" style="','<i class="ico" style="margin:0;');
+  return _pIconXF(k,i,sz)};
