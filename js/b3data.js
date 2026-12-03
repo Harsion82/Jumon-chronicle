@@ -10,7 +10,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{haranfire:'bgm_b3#3,104',lastchief:'bgm_b3#107,206.6',funeral:'bgm_b3#209.7,309',blackhornbgm:'bgm_b3#312,417.1'});
+Object.assign(BGM_FILES,{haranfire:'bgm_b3v2#3,104.053',lastchief:'bgm_b3v2#107.053,229.027',funeral:'bgm_b3v2#232.027,331.337',blackhornbgm:'bgm_b3v2#334.337,453.92'});
 Object.assign(SFXS,{roofcollapse:['roofcollapse'],bearhorn:['bearhorn'],hammerslam:['hammerslam'],oxhorn:['oxhorn'],funeraldrum:['funeraldrum'],stonepile:['stonepile'],beamfall:['beamfall'],spearbreak:['spearbreak']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{roofcollapse:.6,bearhorn:.6,hammerslam:.7,oxhorn:.55,funeraldrum:.55,stonepile:.5,beamfall:.6,spearbreak:.5});
 

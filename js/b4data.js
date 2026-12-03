@@ -10,7 +10,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{buyeo:'bgm_b4#3,106.7',yuhwa:'bgm_b4#109.8,216.4',court:'bgm_b4#219.5,330.2',soegamyeonbgm:'bgm_b4#333.2,433.2'});
+Object.assign(BGM_FILES,{buyeo:'bgm_b4v2#3,120.539',yuhwa:'bgm_b4v2#123.539,226.241',court:'bgm_b4v2#229.241,331.409',soegamyeonbgm:'bgm_b4v2#334.409,453.411'});
 Object.assign(SFXS,{hornbuyeo:['hornbuyeo'],horseneigh:['horseneigh'],stabledoor:['stabledoor'],swordring:['swordring'],maskclang:['maskclang'],courtgong:['courtgong'],whipcrack:['whipcrack'],arrowvolley:['arrowvolley']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{hornbuyeo:.6,horseneigh:.55,stabledoor:.5,swordring:.6,maskclang:.7,courtgong:.6,whipcrack:.55,arrowvolley:.5});
 

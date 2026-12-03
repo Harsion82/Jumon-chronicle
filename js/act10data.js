@@ -10,7 +10,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{winter:'bgm_act10#3,109.6',icebattle:'bgm_act10#112.7,212.4',ironfort:'bgm_act10#215.4,316.9',kashabgm:'bgm_act10#319.9,422.3'});
+Object.assign(BGM_FILES,{winter:'bgm_act10v2#3,109.667',icebattle:'bgm_act10v2#112.667,289.022',ironfort:'bgm_act10v2#292.022,412.394',kashabgm:'bgm_act10v2#415.394,517.794'});
 Object.assign(SFXS,{icebreak:['icebreak'],catapult:['catapult'],ramhit:['ramhit'],gatefall:['gatefall'],snowcrunch:['snowcrunch'],hanhorn:['hanhorn'],swordclash:['swordclash'],sledbell:['sledbell']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{icebreak:.6,catapult:.55,ramhit:.65,gatefall:.75,snowcrunch:.45,hanhorn:.6,swordclash:.55,sledbell:.5});
 
