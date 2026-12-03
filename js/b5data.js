@@ -276,7 +276,7 @@ const _updateB5=update;update=function(dt){_updateB5(dt);try{if(!W||W.over)retur
   /* 사냥대회 점수 */
   if(W.hunt5!==undefined){let n=0;for(const u of W.units)if(u.team===1&&u.dead)n++;if(n!==W.hunt5){W.hunt5=n}}
 }catch(e){}};
-const _drawSelB5=drawSel;drawSel=function(){if(_drawSelB5)_drawSelB5();try{if(!W||!W.traps5)return;ctx.save();for(const t of W.traps5){if(!t.armed)continue;ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,0,0,7);ctx.fillStyle='rgba(255,80,40,.18)';ctx.fill();ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,120,60,.7)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}ctx.restore()}catch(e){}};
+const _drawSelB5=drawSel;drawSel=function(){if(_drawSelB5)_drawSelB5();try{if(!W||!W.traps5||IMG.zones_b)return;ctx.save();for(const t of W.traps5){if(!t.armed)continue;ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,0,0,7);ctx.fillStyle='rgba(255,80,40,.18)';ctx.fill();ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,120,60,.7)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}ctx.restore()}catch(e){}};
 /* 사냥대회 결과 표시 */
 const _endBattleB5=endBattle;endBattle=function(win){if(W&&W.bid==='b5_4'&&W.hunt5!==undefined&&win){const n=W.hunt5;setTimeout(()=>toast(`사냥감 ${n}마리! ${n>=20?'으뜸 — 주몽!':n>=12?'잘 쐈어요':'다음엔 더 많이'}`),300)}return _endBattleB5(win)};
 

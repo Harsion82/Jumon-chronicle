@@ -595,6 +595,7 @@ function renderBattle(){
     else{ctx.globalAlpha=zn.alpha!=null?zn.alpha:a;ctx.strokeStyle=zn.col||(zn.kind==='sanct'?'#9fffb0':'#b89cff');ctx.lineWidth=3;ctx.setLineDash([10,6]);
       ctx.beginPath();ctx.ellipse(zn.x,zn.y,zn.r,zn.r*.6,0,0,7);ctx.stroke();ctx.fillStyle=zn.fill||(zn.kind==='sanct'?'rgba(120,255,150,.12)':'rgba(140,100,255,.14)');ctx.fill()}
     ctx.restore()}
+  if(typeof drawGround==='function')try{drawGround()}catch(e){}
   const C=ctrlGen();
   for(const u of W.units){if(u.dead)continue;
     ctx.beginPath();ctx.ellipse(u.x,u.y-1,u.isGen?19:10,u.isGen?8:4.5,0,0,Math.PI*2);

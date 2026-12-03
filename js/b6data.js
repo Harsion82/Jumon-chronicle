@@ -269,7 +269,7 @@ const _updateB6=update;update=function(dt){_updateB6(dt);try{if(!W||W.over)retur
     if(u.npcGen==='hyeopbo'){u.sgT=(u.sgT==null?6:u.sgT)-dt;if(u.sgT<=0){u.sgT=12;u.skillAnim=.5;sfx('heal');if(IMG.fx_q)spFx('fx_q',5,u.x,u.y-40,160,.7,{a:.8});
       for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)addBuff(a,'atkPct',12,8,'hyeopbo')}}}
 }catch(e){}};
-const _drawSelB6=drawSel;drawSel=function(){if(_drawSelB6)_drawSelB6();try{if(!W||!W.traps6)return;ctx.save();for(const t of W.traps6){if(!t.armed)continue;ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,0,0,7);ctx.fillStyle='rgba(80,180,255,.16)';ctx.fill();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(120,200,255,.75)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}ctx.restore()}catch(e){}};
+const _drawSelB6=drawSel;drawSel=function(){if(_drawSelB6)_drawSelB6();try{if(!W||!W.traps6||IMG.zones_b)return;ctx.save();for(const t of W.traps6){if(!t.armed)continue;ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,0,0,7);ctx.fillStyle='rgba(80,180,255,.16)';ctx.fill();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(120,200,255,.75)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}ctx.restore()}catch(e){}};
 
 /* ---------- 아이템 ---------- */
 (function(){const X=[['x_b6_glaive','weapon','polearm','흑마두의 언월도',{atkPct:15,critDmg:18,armorPen:7,spd:4},'흑마두의 붉은 술 언월도. 말 위에서도 땅 위에서도 길게 벤다.',5,[0,0]],

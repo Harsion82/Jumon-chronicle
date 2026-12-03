@@ -35,14 +35,14 @@ const _bpZoneZA=bpZone;bpZone=function(x,y,r,t,col,o){const z=_bpZoneZA(x,y,r,t,
     if(C&&C.pools&&z.pool&&C.pools.art)z.art=C.pools.art;
     z.art=z.art||zType(col,!!z.pool);z.ph=Math.random()*4;zSound(z.art)}catch(e){}return z};
 const _bpDrawZonesZA=bpDrawZones;
-bpDrawZones=function(){if(!W)return;if(!IMG.zones_a||!IMG.zones_b)return _bpDrawZonesZA();ctx.save();
-  for(const z of W.zones){if(z.kind!=='bp')continue;const t=z.art||(z.art=zType(z.col,!!z.pool));const pul=.5+.5*Math.sin(W.time*8);
+/* 그림이 있으면 장판은 유닛 아래(drawGround)에서 그리고, 원래 자리(유닛 위)에서는 그리지 않음 */
+bpDrawZones=function(){if(!IMG.zones_a||!IMG.zones_b)return _bpDrawZonesZA()};
+function drawBpZonesArt(){for(const z of W.zones){if(z.kind!=='bp')continue;const t=z.art||(z.art=zType(z.col,!!z.pool));const pul=.5+.5*Math.sin(W.time*8);
     if(z.pool){const live=!(z.warm>0);drawZoneArt(t,z.x,z.y,z.r,live?.95:.4+.25*pul,z.ph);
-      if(!live){ctx.globalAlpha=.8;ctx.strokeStyle=z.col;ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.6,0,0,7);ctx.stroke();ctx.setLineDash([])}}
+      if(!live){ctx.save();ctx.globalAlpha=.8;ctx.strokeStyle=z.col;ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.6,0,0,7);ctx.stroke();ctx.restore()}}
     else{const k=Math.max(0,Math.min(1,1-z.t/(z.t0||1)));drawZoneArt(t,z.x,z.y,z.r,.35+.55*k,z.ph);
-      ctx.globalAlpha=.28;ctx.fillStyle=z.col;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r*k,z.r*.6*k,0,0,7);ctx.fill();
-      if(t!=='warn')drawZoneArt('warn',z.x,z.y,z.r*1.04,.35+.4*pul,z.ph)}}
-  ctx.restore()};
+      ctx.save();ctx.globalAlpha=.28;ctx.fillStyle=z.col;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r*k,z.r*.6*k,0,0,7);ctx.fill();ctx.restore();
+      if(t!=='warn')drawZoneArt('warn',z.x,z.y,z.r*1.04,.35+.4*pul,z.ph)}}}
 
 /* ---------- 독: 지속 피해 + 둔화 ---------- */
 function addPoison(a,src,dps,dur){if(!a||a.dead)return;const had=a.psn;a.psn={src,dps:Math.max(dps,had?had.dps:0),t:Math.max(dur,had?had.t:0),tk:had?had.tk:.5};
@@ -58,11 +58,11 @@ const _updateZA=update;update=function(dt){_updateZA(dt);try{if(!W||W.over)retur
   if(W.zdec){for(const d of W.zdec){d.t-=dt;if(d.follow&&!d.follow.dead){d.x=d.follow.x;d.y=d.follow.y}}W.zdec=W.zdec.filter(d=>d.t>0)}
 }catch(e){}};
 
-/* ---------- 그리기: 함정 · 축복 · 중독 · 잠깐 장판 ---------- */
-const _drawSelZA=drawSel;drawSel=function(){_drawSelZA();try{if(!W||!IMG.zones_b)return;
+/* ---------- 그리기(유닛 아래 바닥 층): 보스 장판 · 함정 · 축복 · 중독 · 잠깐 장판 ---------- */
+function drawGround(){if(!W||!IMG.zones_a||!IMG.zones_b)return;
+  drawBpZonesArt();
   if(W.traps5)for(const t of W.traps5)if(t.armed)drawZoneArt('spike',t.x,t.y,t.r*1.15,.85,t.x%4);
   if(W.traps6)for(const t of W.traps6)if(t.armed)drawZoneArt('spike',t.x,t.y,t.r*1.1,.55,t.y%4);
   if(W.bless6!==undefined)for(const a of W.units)if(!a.dead&&a.team===0&&(a.isGen||a.gen))drawZoneArt('bless',a.x,a.y,34,.6,a.x%4);
   for(const a of W.units)if(a.psn&&!a.dead)drawZoneArt('poison',a.x,a.y+2,16,.75,a.y%4);
-  if(W.zdec)for(const d of W.zdec){const k=d.t/d.dur;drawZoneArt(d.type,d.x,d.y,d.r,Math.min(1,k*2.2)*.9,d.ph)}
-}catch(e){}};
+  if(W.zdec)for(const d of W.zdec){const k=d.t/d.dur;drawZoneArt(d.type,d.x,d.y,d.r,Math.min(1,k*2.2)*.9,d.ph)}}
