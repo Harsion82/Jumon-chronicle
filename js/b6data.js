@@ -260,14 +260,14 @@ const _updateB6=update;update=function(dt){_updateB6(dt);try{if(!W||W.over)retur
   if(W.traps6){for(const t of W.traps6){if(!t.armed)continue;for(const u of W.units){if(u.dead||u.team!==1||dist(u,t)>t.r)continue;t.armed=false;sfx('trapclank');
       W.fx.push({k:'ring',x:t.x,y:t.y,t:0,c:'#6ad0ff',r:t.r+30});for(const e of W.units)if(!e.dead&&e.team===1&&dist(e,t)<t.r+40){damage(null,e,e.maxhp*.15,{dot:true});addBuff(e,'spd',-80,3,'trap6')}break}}}
   /* 하백의 피: 2초마다 아군 3% 회복, 공격력 +15% */
-  if(W.bless6!==undefined){W.bless6-=dt;if(W.bless6<=0){W.bless6=2;for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.03);addBuff(a,'atk',15,2.5,'hab')}
+  if(W.bless6!==undefined){W.bless6-=dt;if(W.bless6<=0){W.bless6=2;for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.03);addBuff(a,'atkPct',15,2.5,'hab')}
       const L=W.units.find(u=>u.team===0&&u.gen==='leon'&&!u.dead);if(L&&IMG.fx_r&&Math.random()<.4)spFx('fx_r',2,L.x,L.y-30,130,.7,{a:.75})}}
   /* 아군 대장 기술 (5막과 같음) */
   for(const u of W.units){if(u.dead||!u.npcAlly)continue;
     if(u.npcGen==='mari'){u.knT=(u.knT==null?3:u.knT)-dt;if(u.knT<=0){const ts=W.units.filter(e=>!e.dead&&e.team===1&&dist(e,u)<170).sort((a,b)=>dist(a,u)-dist(b,u)).slice(0,3);
       if(ts.length){u.knT=5;u.skillAnim=.5;sfx('swordhit');if(IMG.fx_q)spFx('fx_q',1,u.x+30,u.y-20,150,.4,{a:.9});ts.forEach(t=>damage(u,t,atkOf(u)*1.4))}}}
     if(u.npcGen==='hyeopbo'){u.sgT=(u.sgT==null?6:u.sgT)-dt;if(u.sgT<=0){u.sgT=12;u.skillAnim=.5;sfx('heal');if(IMG.fx_q)spFx('fx_q',5,u.x,u.y-40,160,.7,{a:.8});
-      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)addBuff(a,'atk',12,8,'hyeopbo')}}}
+      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)addBuff(a,'atkPct',12,8,'hyeopbo')}}}
 }catch(e){}};
 const _drawSelB6=drawSel;drawSel=function(){if(_drawSelB6)_drawSelB6();try{if(!W||!W.traps6)return;ctx.save();for(const t of W.traps6){if(!t.armed)continue;ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,0,0,7);ctx.fillStyle='rgba(80,180,255,.16)';ctx.fill();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(120,200,255,.75)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}ctx.restore()}catch(e){}};
 
@@ -286,7 +286,7 @@ const _iconOfB6=iconOf;iconOf=function(id){if(id==='riverjar')return['icons_b6',
 const _useConsB6=useCons;useCons=function(id){if(id!=='riverjar'&&id!=='ropenet')return _useConsB6(id);
   if(!W||W.over||(S.cons[id]||0)<=0||W.consCd>0)return false;const C=ctrlGen();if(!alive(C))return false;
   if(id==='riverjar'){sfx('heal');W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#8fd8ff',r:340});if(IMG.fx_r)spFx('fx_r',2,C.x,C.y-30,200,.9,{a:.8});
-    for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.35);addBuff(a,'atk',15,8,'river')}}
+    for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.35);addBuff(a,'atkPct',15,8,'river')}}
   else{sfx('trapclank');const ts=W.units.filter(e=>!e.dead&&e.team===1&&dist(e,C)<240);if(!ts.length)return false;
     W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#d8c090',r:240});for(const e of ts){damage(C,e,atkOf(C)*1.2);addBuff(e,'spd',-90,3,'net')}}
   S.cons[id]--;W.consCd=1.2;saveGame();return true};
@@ -308,5 +308,5 @@ BOSS_UNIQ.heukmadu={n:'언월도 돌격',d:'말처럼 달려들며 언월도로 
 const _updateB6b=update;update=function(dt){_updateB6b(dt);try{if(!W||W.over||W.bid!=='b6_10')return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx('hoofbeats');if(IMG.fx_r)spFx('fx_r',0,B.x,B.y-24,190,.6,{a:.9})}
   for(const z of W.zones||[]){if(z.team!==1||!z.fear)continue;if(!z._mv){z._mv=1;z.x=B.x;z.y=B.y}
-    if(z.t<.15&&!z._done){z._done=1;for(const u of W.units)if(!u.dead&&u.team===0&&dist(u,z)<z.r){addBuff(u,'spd',-60,2,'fear');addBuff(u,'atk',-30,2,'fear')}}}
+    if(z.t<.15&&!z._done){z._done=1;for(const u of W.units)if(!u.dead&&u.team===0&&dist(u,z)<z.r){addBuff(u,'spd',-60,2,'fear');addBuff(u,'atkPct',-30,2,'fear')}}}
 }catch(e){}};

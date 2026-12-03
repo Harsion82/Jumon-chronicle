@@ -269,7 +269,7 @@ const _updateB5=update;update=function(dt){_updateB5(dt);try{if(!W||W.over)retur
     if(u.npcGen==='mari'){u.knT=(u.knT==null?3:u.knT)-dt;if(u.knT<=0){const ts=W.units.filter(e=>!e.dead&&e.team===1&&dist(e,u)<170).sort((a,b)=>dist(a,u)-dist(b,u)).slice(0,3);
       if(ts.length){u.knT=5;u.skillAnim=.5;sfx('swordhit');if(IMG.fx_q)spFx('fx_q',1,u.x+30,u.y-20,150,.4,{a:.9});ts.forEach(t=>damage(u,t,atkOf(u)*1.4))}}}
     if(u.npcGen==='hyeopbo'){u.sgT=(u.sgT==null?6:u.sgT)-dt;if(u.sgT<=0){u.sgT=12;u.skillAnim=.5;sfx('heal');if(IMG.fx_q)spFx('fx_q',5,u.x,u.y-40,160,.7,{a:.8});
-      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)addBuff(a,'atk',12,8,'hyeopbo')}}}
+      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)addBuff(a,'atkPct',12,8,'hyeopbo')}}}
   /* 덫 장판 */
   if(W.traps5){for(const t of W.traps5){if(!t.armed)continue;for(const u of W.units){if(u.dead||u.team!==0||dist(u,t)>t.r)continue;t.armed=false;sfx('trapclank');
       W.fx.push({k:'ring',x:t.x,y:t.y,t:0,c:'#ff6a3a',r:t.r+10});damage(null,u,u.maxhp*.18,{dot:true});addBuff(u,'spd',-50,3,'trap');break}}}

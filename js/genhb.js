@@ -67,10 +67,10 @@ const _actIconHB=actIcon;actIcon=function(key,id,sz){if(key==='hyeopbo'){if(id==
 
 /* ---------- 패시브 효과: 책사의 눈(시작 30초 +6%) · 지휘(240 안 +5%) ---------- */
 const _newBattleHB=newBattle;newBattle=function(id){_newBattleHB(id);try{if(!W)return;const H=W.units.find(u=>u.team===0&&u.gen==='hyeopbo');if(!H)return;
-  for(const a of W.units)if(a.team===0&&!a.dead)addBuff(a,'atk',6,30,'hbeye');pushText(H.x,H.y-70,'책사의 눈!','#9fd8ff',1)}catch(e){}};
+  for(const a of W.units)if(a.team===0&&!a.dead)addBuff(a,'atkPct',6,30,'hbeye');pushText(H.x,H.y-70,'책사의 눈!','#9fd8ff',1)}catch(e){}};
 const _updateHB=update;update=function(dt){_updateHB(dt);try{if(!W||W.over)return;W._hbT=(W._hbT||0)-dt;if(W._hbT>0)return;W._hbT=.5;
   const H=W.units.find(u=>u.team===0&&u.gen==='hyeopbo'&&!u.dead);if(!H)return;
-  for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,H)<240)addBuff(a,'atk',5,.8,'hbcmd')}catch(e){}};
+  for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,H)<240)addBuff(a,'atkPct',5,.8,'hbcmd')}catch(e){}};
 
 /* ---------- 6막: 협보도 10진도 승리 때 합류 · 이미 깬 저장은 불러올 때 합류 ---------- */
 (function(){const P=BATTLES.b6_10&&BATTLES.b6_10.post;if(P){for(const L of P){if(L[0]==='hyeopbo'&&/뒤에서 돕겠습니다/.test(L[1]))L[1]='병법을 쓸 곳이 생겼습니다. 붓은 내려놓겠습니다. 오늘부터 이 쇠뇌로, 주몽님의 책사로 싸우지요.';

@@ -317,7 +317,7 @@ const _updateB7=update;update=function(dt){_updateB7(dt);try{if(!W||W.over)retur
   for(const u of W.units){if(u.dead||!u.npcAlly||u.npcGen!=='sosono')continue;
     /* 소서노: 12초마다 깃발 — 주변 아군 공격력 +10%, 체력 4% 회복 */
     u.bnT=(u.bnT==null?5:u.bnT)-dt;if(u.bnT<=0){u.bnT=12;u.skillAnim=.5;sfx('buff');if(typeof zoneFx==='function')zoneFx('banner',u.x,u.y,150,1.8,u);if(IMG.fx_s)spFx('fx_s',3,u.x,u.y-40,170,.7,{a:.85});
-      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260){addBuff(a,'atk',10,8,'sosono');a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.04)}}}
+      for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260){addBuff(a,'atkPct',10,8,'sosono');a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.04)}}}
 }catch(e){}};
 
 /* ---------- 아이템 ---------- */
