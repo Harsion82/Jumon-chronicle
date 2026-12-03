@@ -316,7 +316,7 @@ const _newBattleB7=newBattle;newBattle=function(id){_newBattleB7(id);const def=B
 const _updateB7=update;update=function(dt){_updateB7(dt);try{if(!W||W.over)return;
   for(const u of W.units){if(u.dead||!u.npcAlly||u.npcGen!=='sosono')continue;
     /* 소서노: 12초마다 깃발 — 주변 아군 공격력 +10%, 체력 4% 회복 */
-    u.bnT=(u.bnT==null?5:u.bnT)-dt;if(u.bnT<=0){u.bnT=12;u.skillAnim=.5;sfx('buff');if(IMG.fx_s)spFx('fx_s',3,u.x,u.y-40,170,.7,{a:.85});
+    u.bnT=(u.bnT==null?5:u.bnT)-dt;if(u.bnT<=0){u.bnT=12;u.skillAnim=.5;sfx('buff');if(typeof zoneFx==='function')zoneFx('banner',u.x,u.y,150,1.8,u);if(IMG.fx_s)spFx('fx_s',3,u.x,u.y-40,170,.7,{a:.85});
       for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260){addBuff(a,'atk',10,8,'sosono');a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.04)}}}
 }catch(e){}};
 
@@ -334,9 +334,9 @@ CONS.stakewall={name:'목책 말뚝 묶음',price:240,battle:true,desc:'가까�
 const _iconOfB7=iconOf;iconOf=function(id){if(id==='saltbag')return['icons_b7',1,1];if(id==='stakewall')return['icons_b7',3,1];return _iconOfB7(id)};
 const _useConsB7=useCons;useCons=function(id){if(id!=='saltbag'&&id!=='stakewall')return _useConsB7(id);
   if(!W||W.over||(S.cons[id]||0)<=0||W.consCd>0)return false;const C=ctrlGen();if(!alive(C))return false;
-  if(id==='saltbag'){sfx('heal');W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#f4f0e0',r:340});
+  if(id==='saltbag'){sfx('heal');if(typeof zoneFx==='function')zoneFx('heal',C.x,C.y,220,1.6,C);W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#f4f0e0',r:340});
     for(const a of W.units)if(!a.dead&&a.team===0){a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.25);addBuff(a,'dmgRed',10,10,'salt')}}
-  else{const ts=W.units.filter(e=>!e.dead&&e.team===1&&dist(e,C)<250);if(!ts.length)return false;sfx('logdrive');
+  else{const ts=W.units.filter(e=>!e.dead&&e.team===1&&dist(e,C)<250);if(!ts.length)return false;sfx('logdrive');if(typeof zoneFx==='function')zoneFx('spike',C.x,C.y,200,1.3);
     if(IMG.fx_s)spFx('fx_s',1,C.x,C.y-20,230,.7,{a:.9});W.fx.push({k:'ring',x:C.x,y:C.y-10,t:0,c:'#c8a070',r:250});
     for(const e of ts){damage(C,e,atkOf(C)*1.3);addBuff(e,'spd',-95,2.5,'stake')}}
   S.cons[id]--;W.consCd=1.2;saveGame();return true};
