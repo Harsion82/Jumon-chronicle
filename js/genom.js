@@ -48,7 +48,7 @@ for(const k of ['oi_true','mari_true']){ULT[k]={name:TRUE_ULT[k].name,cd:TRUE_UL
 const OM_ICO={om_flail:[0,0],om_gallop:[1,0],om_wall:[2,0],om_horse:[3,0],om_daggers:[0,1],om_shadow:[1,1],om_trap:[2,1],om_mark:[3,1],
   oiwall:[2,0],oirun:[3,0],oi_true:[1,0],mrtrap:[2,1],mrmark:[3,1],mari_true:[0,1]};
 const _skillIconOM=skillIcon;skillIcon=function(k,sz=32){const c=OM_ICO[k];
-  if(c&&IMG.icons_om)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:4px;background-image:url(${ASSET_LIST.icons_om});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
+  if(c&&ASSET_LIST.icons_om)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:4px;background-image:url(${ASSET_LIST.icons_om});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
   if(c)return _skillIconOM({om_flail:'cleave',om_gallop:'charge',om_wall:'ironwall',om_horse:'horn',om_daggers:'volley',om_shadow:'blink',om_trap:'snare',om_mark:'maze'}[k]||OM_ALIAS[k]||'cleave',sz);
   return _skillIconOM(k,sz)};
 const _actIconOM=actIcon;actIcon=function(key,id,sz){

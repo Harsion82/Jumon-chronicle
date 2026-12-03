@@ -49,7 +49,7 @@ Object.assign(SFX_GAIN,{lbswap:.6,lbdraw:.5,lbshot:.45,lbpierce:.6,lbrain:.55,lb
 /* ---------- 아이콘 (icons_lb 4×2) ---------- */
 const LB_ICO={lb_glaive:[0,0],lb_bowmode:[1,0],lb_aim:[2,0],lb_back:[3,0],lb_pierce:[0,1],lb_sunrain:[1,1],lb_crow:[2,1],lb_true:[3,1]};
 const _skillIconLB=skillIcon;skillIcon=function(k,sz=32){const c=LB_ICO[k];
-  if(c){if(IMG.icons_lb)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;background-image:url(${ASSET_LIST.icons_lb});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
+  if(c){if(ASSET_LIST.icons_lb)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;background-image:url(${ASSET_LIST.icons_lb});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
     return _skillIconLB({lb_glaive:'cleave',lb_bowmode:'eagle',lb_aim:'pierce',lb_back:'charge',lb_pierce:'pierceshot',lb_sunrain:'arrowrain',lb_crow:'eagle',lb_true:'arrowrain'}[k],sz)}
   return _skillIconLB(k,sz)};
 

@@ -36,7 +36,7 @@ const HB_ICO={hb_volley:[0,0],hb_eye:[1,0],hb_wing:[2,0],hb_flag:[3,0],hb_aim:[0
   hbwing:[2,0],hbmaze:[1,1],hyeopbo_true:[3,1]};
 const HB_FALL={hb_volley:'volley',hb_eye:'talisman',hb_wing:'oath',hb_flag:'horn',hb_aim:'aim',hb_maze:'maze',hb_rain:'arrowrain',hb_seal:'wind',hbwing:'oath',hbmaze:'maze',hyeopbo_true:'arrowrain'};
 const _skillIconHB=skillIcon;skillIcon=function(k,sz=32){const c=HB_ICO[k];if(!c)return _skillIconHB(k,sz);
-  if(IMG.icons_hb)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:4px;background-image:url(${ASSET_LIST.icons_hb});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
+  if(ASSET_LIST.icons_hb)return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:4px;background-image:url(${ASSET_LIST.icons_hb});background-position:-${c[0]*sz}px -${c[1]*sz}px;background-size:${4*sz}px auto"></i>`;
   return _skillIconHB(HB_FALL[k],sz)};
 const _actIconHB=actIcon;actIcon=function(key,id,sz){if(key==='hyeopbo'){if(id==='s1')return skillIcon('hb_volley',sz);if(id==='s2')return skillIcon('hb_eye',sz)}return _actIconHB(key,id,sz)};
 
