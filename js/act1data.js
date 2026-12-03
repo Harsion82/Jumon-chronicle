@@ -29,8 +29,9 @@ const MIL_NAME={sword:'부족 전사',archer:'사냥꾼',mage:'견습 무당',ca
 const isRoyal=()=>!!(typeof S!=='undefined'&&S&&S.flags&&S.flags.royal);
 function applyFaction(){const r=isRoyal();RECRUIT.forEach(c=>CLS[c].name=r?ROYAL_NAME[c]:MIL_NAME[c])}
 const allySheet=()=>isRoyal()?'t_daol':'t_militia';
-const hubName=()=>isRoyal()?'왕검성':'하랑 마을';
-const hubIcon=()=>isRoyal()?'🏰':'🏡';
+const isSanchae=()=>!!(typeof S!=='undefined'&&S&&S.flags&&S.flags.sanchae);
+const hubName=()=>isSanchae()?'비류수 산채':isRoyal()?'왕검성':'하랑 마을';
+const hubIcon=()=>isSanchae()?'⛺':isRoyal()?'🏰':'🏡';
 
 /* ---------- 새 장수 ---------- */
 Object.assign(GEN,{

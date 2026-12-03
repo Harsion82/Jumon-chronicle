@@ -10,7 +10,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{frontier:'bgm_act9#3,105.8',cavalry:'bgm_act9#108.9,207.3',fortress:'bgm_act9#210.3,313.1',ironarmor:'bgm_act9#316.2,422.8'});
+Object.assign(BGM_FILES,{frontier:'bgm_act9v3#3,105.857',cavalry:'bgm_act9v3#108.857,271.188',fortress:'bgm_act9v3#274.188,453.817',ironarmor:'bgm_act9v3#456.817,563.484'});
 Object.assign(SFXS,{hawkcry:['hawkcry'],cavalry:['cavalry'],beaconlight:['beaconlight'],stakehammer:['stakehammer'],bridgecrash:['bridgecrash'],shieldslam:['shieldslam'],volley:['volley'],armorclank:['armorclank']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{hawkcry:.55,cavalry:.55,beaconlight:.6,stakehammer:.6,bridgecrash:.7,shieldslam:.55,volley:.5,armorclank:.55});
 

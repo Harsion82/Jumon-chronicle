@@ -11,7 +11,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 (배경음악 4곡은 bgm_act7.mp3 한 파일 안의 구간) ---------- */
-Object.assign(BGM_FILES,{festival:'bgm_act7#3,102.31',arena:'bgm_act7#105.31,206.363',night7:'bgm_act7#209.363,310.008',final:'bgm_act7#313.008,416.792'});
+Object.assign(BGM_FILES,{festival:'bgm_act7v3#3,102.31',arena:'bgm_act7v3#105.31,206.363',night7:'bgm_act7v3#209.363,387.994',final:'bgm_act7v3#390.994,550.144'});
 Object.assign(SFXS,{cheer:['cheer'],boo:['boo'],targethit:['targethit'],bodyslam:['bodyslam'],drumroll:['drumroll'],poison:['poison'],knifethrow:['knifethrow'],hornopen:['hornopen']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{cheer:.45,boo:.45,targethit:.7,bodyslam:.8,drumroll:.55,poison:.6,knifethrow:.65,hornopen:.6});
 

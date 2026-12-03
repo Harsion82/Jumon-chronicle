@@ -10,7 +10,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{intrigue:'bgm_act8#3,123',sewer:'bgm_act8#126,246',fire8:'bgm_act8#249,369',shadow:'bgm_act8#372,492'});
+Object.assign(BGM_FILES,{intrigue:'bgm_act8v2#3,149.634',sewer:'bgm_act8v2#152.634,263.277',fire8:'bgm_act8v2#266.277,388.716',shadow:'bgm_act8v2#391.716,571.763'});
 Object.assign(SFXS,{ratsqueak:['ratsqueak'],waterdrip:['waterdrip'],coins:['coins'],fireroar:['fireroar'],alarmbell:['alarmbell'],hookthrow:['hookthrow'],doorcreak:['doorcreak'],crowdgasp:['crowdgasp']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{ratsqueak:.5,waterdrip:.45,coins:.55,fireroar:.6,alarmbell:.55,hookthrow:.6,doorcreak:.55,crowdgasp:.5});
 

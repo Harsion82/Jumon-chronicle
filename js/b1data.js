@@ -11,7 +11,7 @@
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
-Object.assign(BGM_FILES,{triumph:'bgm_b1#3,123',betrayal:'bgm_b1#126,246',flight:'bgm_b1#249,369',heukpungbgm:'bgm_b1#372,492'});
+Object.assign(BGM_FILES,{triumph:'bgm_b1v3#3,107.072',betrayal:'bgm_b1v3#110.072,220.343',flightb1:'bgm_b1v3#223.343,343.669',heukpungbgm:'bgm_b1v3#346.669,529.016'});
 Object.assign(SFXS,{triumphcheer:['triumphcheer'],cupbreak:['cupbreak'],deathbell:['deathbell'],alarmhorn:['alarmhorn'],ropecreak:['ropecreak'],gallop:['gallop'],oarsplash:['oarsplash'],blackwind:['blackwind']});
 if(typeof SFX_GAIN!=='undefined')Object.assign(SFX_GAIN,{triumphcheer:.5,cupbreak:.6,deathbell:.7,alarmhorn:.6,ropecreak:.55,gallop:.55,oarsplash:.55,blackwind:.6});
 
@@ -127,7 +127,7 @@ Object.assign(BATTLES,{
         ['sys','부루왕의 손이 힘없이 떨어졌다. 멀리서 커다란 청동 종이 한 번, 길게 울렸다.','bg_kingdeath'],
         ['sys','(둘은 끝내 알지 못했다. 한 사람은 단군의 핏줄, 한 사람은 해모수의 아들 — 어머니가 다른 형제였다는 것을.)','bg_kingdeath'],
         ['@aff',{elia:2}]]},
- b1_5:{...AGE2,mul:MB1,name:'누명',map:'m_banquethall',tint:'night',story:1,node:[820,420],enemyLv:9,count:2,start:'hallB1',bgm:'flight',survive:60,surviveTxt:'뒷문이 열리기까지',
+ b1_5:{...AGE2,mul:MB1,name:'누명',map:'m_banquethall',tint:'night',story:1,node:[820,420],enemyLv:9,count:2,start:'hallB1',bgm:'flightb1',survive:60,surviveTxt:'뒷문이 열리기까지',
   objective:'"왕을 죽인 역적!" — 근위대에 포위됐어요. 리아가 뒷문을 여는 동안 60초 버티세요',win:'survive',
   groups:[{at:[870,330],aggro:9999,units:['rg_spear','rg_spear','rg_sword','rg_archer']},{at:[600,560],delay:8,units:['rg_sword','rg_spear','rg_archer']},
           {at:[1140,560],delay:16,units:['rg_heavy','rg_spear','rg_archer']},{at:[870,330],delay:26,units:['rg_heavy','rg_sword','rg_sword','rg_shaman']},
@@ -145,7 +145,7 @@ Object.assign(BATTLES,{
         ['danhwa','리아, 왕궁 뒷문은 어떻게 알았어?','bg_kingdeath'],
         ['elia','……어릴 때부터 여기서 놀았으니까. 지하 수로로 가자. 거기라면 길을 알아.','bg_kingdeath'],
         ['@aff',{elia:1,danhwa:1}]]},
- b1_6:{...AGE2,mul:MB1,name:'왕궁 탈출',map:'m_sewer',story:1,node:[410,640],enemyLv:9,count:2,start:'sewerS',bgm:'flight',
+ b1_6:{...AGE2,mul:MB1,name:'왕궁 탈출',map:'m_sewer',story:1,node:[410,640],enemyLv:9,count:2,start:'sewerS',bgm:'flightb1',
   objective:'지하 수로를 따라 쫓아오는 횃불 추적대를 물리치세요',win:'allDead',
   groups:[{at:[700,640],aggro:280,units:['rg_torch','rg_torch','rg_archer']},{at:[780,290],aggro:280,units:['rg_torch','rg_spear','rg_shaman']},
           {at:[250,680],aggro:260,units:['rg_assassin','rg_assassin','rg_torch']},{at:[1250,680],aggro:260,units:['rg_torch','rg_torch','rg_sword']},
@@ -157,7 +157,7 @@ Object.assign(BATTLES,{
   post:[['sys','추적대의 횃불이 물에 떨어져 꺼졌다. 수로 끝에 성벽으로 오르는 돌계단이 보인다.','bg_banquet'],
         ['wolha','후후, 이 정도면 여우도 지칠 거야. 그런데 공주님, 길을 너무 잘 아시네?','bg_banquet'],
         ['elia','…….','bg_banquet'],['@aff',{wolha:1}]]},
- b1_7:{...AGE2,mul:MB1,name:'리아를 데리고 성벽 넘기',map:'m_wall',tint:'night',story:1,node:[820,780],enemyLv:9,count:2,start:'wallW',bgm:'flight',
+ b1_7:{...AGE2,mul:MB1,name:'리아를 데리고 성벽 넘기',map:'m_wall',tint:'night',story:1,node:[820,780],enemyLv:9,count:2,start:'wallW',bgm:'flightb1',
   objective:'성벽 위 순찰대를 물리치고 밧줄을 내릴 자리를 확보하세요',win:'allDead',
   groups:[{at:[900,420],aggro:300,units:['rg_spear','rg_spear','rg_archer','rg_archer']},{at:[1300,280],aggro:300,units:['rg_heavy','rg_sword','rg_archer']},
           {at:[600,600],delay:25,units:['rg_torch','rg_torch','rg_assassin']},{at:[1300,280],delay:45,units:['rg_heavy','rg_spear','rg_shaman','rg_archer']}],
@@ -176,7 +176,7 @@ Object.assign(BATTLES,{
         ['leon','…그래. 같이 가자, 아라.','bg_ropewall'],
         ['sys','리아의 진짜 이름은 아라 — 고조선의 왕녀였습니다. 이제부터 「아라」로 불러요.','bg_ropewall'],
         ['@aff',{elia:2,sera:1}]]},
- b1_8:{...AGE2,mul:MB1,name:'추격 기병',map:'m_nightfield',tint:'night',story:1,node:[1100,700],enemyLv:9,count:2,start:'fieldB1',bgm:'flight',survive:75,surviveTxt:'강가로 빠지기까지',
+ b1_8:{...AGE2,mul:MB1,name:'추격 기병',map:'m_nightfield',tint:'night',story:1,node:[1100,700],enemyLv:9,count:2,start:'fieldB1',bgm:'flightb1',survive:75,surviveTxt:'강가로 빠지기까지',
   objective:'성 밖 들판 — 쫓아오는 근위 기병대를 75초 동안 막아 내세요',win:'survive',
   groups:[{at:[1500,500],aggro:9999,units:['rg_cav','rg_cav','rg_cav']},{at:[900,250],delay:10,units:['rg_cav','rg_cav','rg_archer']},
           {at:[1500,900],delay:22,units:['rg_cav','rg_cav','rg_spear']},{at:[900,250],delay:34,units:['rg_cav','rg_cav','rg_cav','rg_archer']},
@@ -188,7 +188,7 @@ Object.assign(BATTLES,{
        ['sys','버티기 — 75초 동안 기병대를 막아 내면 강가로 빠져나가요.']],
   post:[['sys','기병대의 말들이 흩어지고, 어둠 속에서 강물 소리가 들려온다.','bg_ferryfire'],
         ['yul','대동강 나루예요! 배만 있으면 건널 수 있어요.','bg_ferryfire'],['@aff',{danhwa:1,hayun:1}]]},
- b1_9:{...AGE2,mul:MB1,name:'대동강 나루 탈출',map:'m_ferrynight',tint:'night',story:1,node:[1299,380],enemyLv:9,count:2,start:'ferryB1',bgm:'flight',
+ b1_9:{...AGE2,mul:MB1,name:'대동강 나루 탈출',map:'m_ferrynight',tint:'night',story:1,node:[1299,380],enemyLv:9,count:2,start:'ferryB1',bgm:'flightb1',
   objective:'나루를 지키던 근위대를 물리치고 배를 확보하세요',win:'allDead',
   groups:[{at:[1000,480],aggro:300,units:['rg_spear','rg_spear','rg_archer']},{at:[500,450],aggro:280,units:['rg_sword','rg_sword','rg_torch']},
           {at:[1400,650],aggro:280,units:['rg_heavy','rg_archer','rg_shaman']},{at:[870,1000],delay:30,units:['rg_cav','rg_cav','rg_torch','rg_torch']}],
@@ -222,12 +222,12 @@ Object.assign(BATTLES,{
         ['@aff',{elia:1,kasha:1,sera:1}],
         ['sys','2장 1막 「승전의 밤」 완료!\n부루왕이 시해되고, 주원 일행은 역적의 누명을 쓴 채 왕검성을 떠났습니다.\n2막 「쫓기는 길」은 준비 중이에요. 보조 전투로 계속 장수와 병사를 키울 수 있어요.','bg_ferryfire']]},
  /* 보조 전투 */
- s_b1_alley:{...AGE2,mul:MB1,name:'왕검성 뒷골목',map:'m_parade',tint:'night',side:1,unlock:'b1_1',node:[560,700],enemyLv:9,count:2,start:'paradeS',bgm:'flight',
+ s_b1_alley:{...AGE2,mul:MB1,name:'왕검성 뒷골목',map:'m_parade',tint:'night',side:1,unlock:'b1_1',node:[560,700],enemyLv:9,count:2,start:'paradeS',bgm:'flightb1',
   objective:'밤거리에 숨어든 자객 무리를 소탕하세요',win:'allDead',
   groups:[{at:[870,620],aggro:280,units:['rg_assassin','rg_assassin','rg_torch','rg_shaman']},{at:[620,760],aggro:260,units:['rg_assassin','rg_torch','rg_torch']},
           {at:[870,380],delay:30,units:['rg_assassin','rg_assassin','rg_sword','rg_shaman']}],
   pre:[['hayun','개선 행렬 때 놓친 놈들이 뒷골목에 숨어 있대. 한 번 쓸어 두자.']],post:[['hayun','깨끗해졌어. 이 해독초 주머니, 자객들이 가지고 있던 거야.']]},
- s_b1_river:{...AGE2,mul:MB1,name:'강변 패잔 자객',map:'m_nightfield',tint:'night',side:1,unlock:'b1_8',node:[1200,950],enemyLv:9,count:2,start:'fieldB1',bgm:'flight',
+ s_b1_river:{...AGE2,mul:MB1,name:'강변 패잔 자객',map:'m_nightfield',tint:'night',side:1,unlock:'b1_8',node:[1200,950],enemyLv:9,count:2,start:'fieldB1',bgm:'flightb1',
   objective:'강변 들판에 남은 근위 기병과 자객을 물리치세요',win:'allDead',
   groups:[{at:[1400,600],aggro:300,units:['rg_cav','rg_cav','rg_assassin','rg_archer']},{at:[1000,300],aggro:280,units:['rg_torch','rg_torch','rg_shaman']},
           {at:[1400,900],delay:30,units:['rg_cav','rg_cav','rg_heavy','rg_archer']}],
