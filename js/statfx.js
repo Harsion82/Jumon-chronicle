@@ -47,4 +47,19 @@ function setStatus(el,u,sz){if(!el)return;const k=u&&!u.dead?statusKey(u):'';if(
 
 const _updateHudS=updateHud;updateHud=function(){_updateHudS();if(scene!=='battle'||!W)return;
   const e=$('bossBig');if(e&&!e.classList.contains('hidden')&&W.boss){let s=e.querySelector('.bsts');if(!s){s=document.createElement('div');s.className='sts bsts';e.querySelector('.bb').appendChild(s)}setStatus(s,W.boss,24)}
-  W.gens.forEach((g,i)=>{const c=$('gc'+i);if(!c)return;let s=c.querySelector('.sts');if(!s){s=document.createElement('div');s.className='sts';c.querySelector('.gi').appendChild(s)}setStatus(s,g,14)})};
+  W.gens.forEach((g,i)=>{const c=$('gc'+i);if(!c)return;const s=c.querySelector('.sts');if(s)s.remove()})};
+/* 유닛 체력바 바로 밑에 약화(디버프)만 작은 아이콘으로 — 강화·아우라는 표시 안 함 */
+const DB_GLYPH={stun:'💫',frz:'❄',chill:'❄',ifrost:'❄',sleep:'💤',snare:'⛓',maze:'🌀',curse:'☠',psn:'🧪',nskv:'💢',xtaunt:'❗'};
+const DB_K={atkPct:'⚔',aspd:'⚡',spd:'🐌',dmgRed:'🛡',defPct:'🛡',vuln:'💢',eva:'💨',acc:'🎯',crit:'✷',rangePct:'➶',invul:'✦'};
+function debuffGlyphs(u){const out=[],seen={};
+  for(const b of u.buffs){if(!isBad(b.k,b.v))continue;const g=DB_GLYPH[b.tag]||DB_K[b.k]||'▼';const key=b.tag||b.k;if(seen[key])continue;seen[key]=1;out.push([g,b.n||1])}
+  if(u.burnT>0)out.push(['🔥',u.burnN||1]);if(u.tauntT>0&&u.tauntBy)out.push(['❗',1]);return out}
+function drawDebuffs(){const C=ctx;C.save();C.textAlign='center';C.textBaseline='middle';
+  for(const u of W.units){if(u.dead)continue;if(!(u.burnT>0||u.tauntT>0||u.buffs.some(b=>isBad(b.k,b.v))))continue;
+    const L=debuffGlyphs(u).slice(0,4);if(!L.length)continue;
+    const sz=u.isGen?11:8,y=u.y-(u.isGen?56:46)*(u.scale||1)+(u.isGen?3:2)+2+sz/2+1,x0=u.x-(L.length-1)*(sz+1)/2;
+    C.font=`${sz-2}px sans-serif`;
+    L.forEach(([g,n],i)=>{const x=x0+i*(sz+1);C.fillStyle='rgba(60,0,0,.85)';C.beginPath();C.arc(x,y,sz/2+.5,0,7);C.fill();
+      C.lineWidth=.8;C.strokeStyle='#ff6a5a';C.stroke();C.fillStyle='#fff';C.fillText(g,x,y+.5);
+      if(n>1&&u.isGen){C.font='bold 6px sans-serif';C.fillStyle='#ffd27a';C.fillText(n,x+sz/2,y+sz/2);C.font=`${sz-2}px sans-serif`}})}
+  C.restore()}

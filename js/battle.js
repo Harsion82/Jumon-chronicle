@@ -615,6 +615,7 @@ function renderBattle(){
     if(u.isGen){ctx.font='bold 8px sans-serif';ctx.fillStyle=u.team===1?'#ffd27a':'#cfe3ff';
       ctx.fillText((u.team===1?'적장 ':'')+GEN[u.gen].name+' Lv'+u.lv,u.x,y-4)}
     else if(u.bossName){ctx.font='bold 8px sans-serif';ctx.fillStyle='#ffd27a';ctx.fillText(u.bossName,u.x,y-4)}}
+  if(typeof drawDebuffs==='function')try{drawDebuffs()}catch(e){}
   ctx.font='bold 9px sans-serif';
   for(const u of W.units){if(u.dead||u.isGen||!u.tier)continue;ctx.fillStyle=u.tier===2?'#ffd24a':'#d8e4ff';ctx.strokeStyle='#000';ctx.lineWidth=2;
     const m=TIERS[u.tier].mark;ctx.strokeText(m,u.x,u.y-50);ctx.fillText(m,u.x,u.y-50)}
