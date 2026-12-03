@@ -4,7 +4,7 @@
    2장 6막 「엄리대수」에서 오이·마리와 함께 합류.
    전용 기술 아이콘 icons_hb(4×2) — 그림이 오기 전에는 비슷한 기존 아이콘으로 보임.
    ===================================================================== */
-(function(){const k='icons_hb';ASSET_LIST[k]='assets/icons_hb.png';const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ASSET_LIST[k]})();
+(function(){const k='icons_hb';ASSET_LIST[k]='assets/icons_hb.png?v=1';const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ASSET_LIST[k]})();
 
 GEN.hyeopbo={name:'협보',title:'붓을 놓은 병법가',img:'g_hyeopbo',pt:'p_hyeopbo',hp:720,atk:27,def:5,rng:235,cd:1.45,spd:78,kind:'ranged',proj:'bolt',
   skill:'volley',skillName:'쇠뇌 일제사격',skillCd:8,wtype:'bow',atype:'cloth',acc:98,eva:6,scale:1.18};
