@@ -232,7 +232,7 @@ const B6_IDS=['b6_1','b6_2','b6_3','b6_4','b6_5','b6_6','b6_7','b6_8','b6_9','b6
 B6_IDS.forEach(id=>{BATTLES[id].story=1});
 ['s_b6_patrol','s_b6_bank'].forEach(id=>{BATTLES[id].side=true});
 /* 합류한 장수는 아군 대장으로 다시 나오지 않게 */
-for(const id of B6_IDS){const d=BATTLES[id];if(!d.allies)continue;const all=d.allies;Object.defineProperty(d,'allies',{get(){return all.filter(a=>!a._k||a._k==='haeryeon'||a._k==='hyeopbo'||NOT_J(a._k))},configurable:true})}
+for(const id of B6_IDS){const d=BATTLES[id];if(!d.allies)continue;const all=d.allies;Object.defineProperty(d,'allies',{get(){return all.filter(a=>!a._k||a._k==='haeryeon'||NOT_J(a._k))},configurable:true})}
 CHAPTERS.push({jang:2,no:6,name:'엄리대수',map:'map_b6',hub:[230,190],age:'prime',story:B6_IDS.slice(),side:['s_b6_patrol','s_b6_bank'],extraGroups:['chb2','chb4','chb5']});
 if(typeof ACT_BOSS!=='undefined')ACT_BOSS.add('b6_10');
 (function(){if(typeof lvAtIdx!=='function')return;const base=150;
