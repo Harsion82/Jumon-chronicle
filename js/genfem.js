@@ -92,7 +92,7 @@ const FEM={
         ['산바람',[['가벼운 발',{spd:2}],['안개',{eva:2}],['걸음 강화',{skill2Dmg:10}],['숨기',{crit:3}],['하늬바람',{spd:4,eva:4}]],[['바람결',{spd:1}],['그림자',{eva:1}],['파고들기',{crit:1}],['끝내기',{execute:2}],['바람 걸음','blink','s2',9,{d:58}]]],
         ['척후',[['길 찾기',{acc:2}],['발자국',{goldBonus:3}],['매복 읽기',{dmgRed:2}],['척후대',{squadAtk:3}],['산의 눈',{acc:3,squadAtk:4}]],[['나무 타기',{eva:1}],['산나물',{regen:1}],['낌새',{dmgRed:1}],['신호',{squadAtk:2}],['산안개 장막','barrier','uB',15,{v:20,t:5,r:0,eva:20}]]]]},
 };
-(function(){for(const k of ['choa','hanui']){const L={['p_'+k]:'jpg',['pl_'+k]:'jpg',['st_'+k]:'webp'};for(const n in L){ASSET_LIST[n]=`assets/${n}.${L[n]}`;const im=new Image();im.onload=()=>{IMG[n]=im};im.src=ASSET_LIST[n]}}})();
+(function(){for(const k of Object.keys(FEM)){const L={['p_'+k]:'jpg',['pl_'+k]:'jpg',['st_'+k]:'webp'};for(const n in L){if(ASSET_LIST[n])continue;ASSET_LIST[n]=`assets/${n}.${L[n]}`;const im=new Image();im.onload=()=>{IMG[n]=im};im.src=ASSET_LIST[n]}}})();
 (function(){for(const g in FEM){const P=FEM[g];const k='icons_'+P.p;ASSET_LIST[k]=`assets/${k}.png?v=1`;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ASSET_LIST[k]}})();
 const FEM_ICO=[['s1',0,0],['s2',1,0],['uA',2,0],['uB',3,0],['n1',0,1],['n2',1,1],['tr',2,1],['ex',3,1]];
 const FEM_ICOMAP={},FEM_FALL={},FEM_ALIAS={};
