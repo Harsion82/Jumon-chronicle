@@ -1,9 +1,9 @@
 "use strict";
 /* =====================================================================
-   자유 편성 — 출전 25명(장수 최대 10명), 병사 개별 장비
+   자유 편성 — 출전 25명(장수만으로도 25명까지), 병사 개별 장비
    + 보스 큰 초상화·긴 체력바 · 무녀 치유 AI · 인물창 기술 표시 · 사용 아이템 6칸
    ===================================================================== */
-const ARMY_MAX=25,GEN_DEP_MAX=10;
+const ARMY_MAX=25,GEN_DEP_MAX=25;
 const fullParty=()=>{const a=BASE_PARTY.slice();(S.joined||[]).forEach(k=>{if(S.gens[k]&&GEN[k]&&!a.includes(k))a.push(k)});return a};
 function depGens(){const F=fullParty();if(!S.genDep)S.genDep=F.slice(0,GEN_DEP_MAX);
   let d=F.filter(k=>S.genDep.includes(k));if(!d.includes('leon'))d.unshift('leon');return d.slice(0,GEN_DEP_MAX)}

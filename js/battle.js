@@ -53,6 +53,7 @@ const HEAL_SCALE=1;
 /* 유닛 반지름(몸집) — 한 대상 주위에 근접 유닛이 6명 정도만 붙을 수 있게 */
 const UNIT_R={cav:24,heavy:22,wolf:21,direwolf:25,hobgob:23,slime:18,bat:17,eye:17,gob:18,garcher:18,gspear:18,gbomb:18,gshaman:18,oneeye:21};
 const SEP_Y=.8; // 세로로 더 띄워서 키 큰 스프라이트끼리 덜 겹치게
+const SEP_ALLY=14; // 같은 편끼리 더 띄우는 개인 영역(px)
 const MELEE_REACH=.35,MAX_ENGAGE=6;
 const ENEMY_COUNT=3;       // 적 수 배율
 const KILL_SHARE=1/ENEMY_COUNT; // 처치당 보상 배율
@@ -74,7 +75,7 @@ function makeUnit(o){
   return u;
 }
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function slotOff(i){const a=i*2.39996+.6,r=48+24*Math.sqrt(i);return{x:Math.cos(a)*r,y:Math.sin(a)*r*.75}}
+function slotOff(i){const a=i*2.39996+.6,r=58+29*Math.sqrt(i);return{x:Math.cos(a)*r,y:Math.sin(a)*r*.75}}
 const ctrlGen=()=>W.gens[W.ctrl];
 const alive=u=>u&&!u.dead;
 
@@ -88,7 +89,7 @@ function newBattle(id){
   const party={allAtk:0,healBonus:0};
   PARTY.forEach(k=>{const f=genFinal(k);W.gfin[k]=f;party.allAtk+=f.allAtk;party.healBonus+=f.healBonus});
   const st=START[def.start];
-  PARTY.forEach((k,i)=>{let [x,y]=st[i]||[st[0][0]+((i%2)?70:-70)*Math.ceil((i-2)/2),st[0][1]+60];if(!walkable(x,y)){const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));x=(cx+.5)*CELL;y=(cy+.5)*CELL}const u=makeUnit({team:0,gen:k,x,y,squad:i,stats:W.gfin[k]});
+  PARTY.forEach((k,i)=>{let [x,y]=st[i]||(()=>{const j=i-st.length;return[st[0][0]+((j%5)-2)*86,st[0][1]+96+Math.floor(j/5)*78]})();if(!walkable(x,y)){const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));x=(cx+.5)*CELL;y=(cy+.5)*CELL}const u=makeUnit({team:0,gen:k,x,y,squad:i,stats:W.gfin[k]});
     W.gens.push(u);W.units.push(u);W.squads.push({order:'follow',hold:null});W.genKills[k]=0;W.maxSkillHit[k]=0});
   W.hadTroops=!def.heroesOnly&&S.troops.some(t=>t.squad>=0);
   if(!def.heroesOnly)for(let s=0;s<PARTY.length;s++){const L=W.gens[s];const gf=W.gfin[PARTY[s]];
@@ -152,7 +153,7 @@ function stepDir(u,nx,ny,dt,mul,maxd=1e9){
 }
 function setFace(u,nx,ny){if(Math.abs(nx)>Math.abs(ny)*.6){u.face=nx>0?'right':'left';u.lastH=u.face}else u.face=ny>0?'down':'up'}
 function separate(){
-  const L=W.units.filter(u=>!u.dead);const C=ctrlGen();const B=72;
+  const L=W.units.filter(u=>!u.dead);const C=ctrlGen();const B=92;
   for(const u of L){u.eng=u.engN;u.engN=0}
   for(let pass=0;pass<3;pass++){
     const grid=new Map();
@@ -160,7 +161,7 @@ function separate(){
     for(const a of L){const gx=Math.floor(a.x/B),gy=Math.floor(a.y/B);
       for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const cell=grid.get((gx+dx)+','+(gy+dy));if(!cell)continue;
         for(const b of cell){if(b.id<=a.id)continue;
-          const ddx=b.x-a.x,ddy=(b.y-a.y)*SEP_Y,rr=a.r+b.r;if(Math.abs(ddx)>rr||Math.abs(ddy)>rr)continue;
+          const ddx=b.x-a.x,ddy=(b.y-a.y)*SEP_Y,rr=a.r+b.r+(a.team===b.team?SEP_ALLY:0);if(Math.abs(ddx)>rr||Math.abs(ddy)>rr)continue;
           const d=Math.hypot(ddx,ddy)||.01;if(d>=rr)continue;
           const p=(rr-d)/2,nx=ddx/d,ny=ddy/d/SEP_Y;
           const wa=a===C||a.escort?.25:a.isGen&&!b.isGen?.5:1,wb=b===C||b.escort?.25:b.isGen&&!a.isGen?.5:1;
