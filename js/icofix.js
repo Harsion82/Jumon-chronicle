@@ -20,7 +20,9 @@ updateHud=function(){_updateHudXF.apply(this,arguments);
 const PASS_FB={oi:['guard','charge','hold'],mari:['eagle','speed','oath'],hyeopbo:['maze','ord_charge','talisman'],
   haeryeon:['royalshield','ironwall','cleave'],sol:['pierceshot','wind','dance'],mulgyeol:['sanct','frostguard','echo'],
   dallae:['frenzy','dashstab','slash'],soi:['song','lullaby','talisman'],choa:['anthem','sanct','inferno'],hanui:['speed','follow','spin']};
-const PASS_SHEET={};   // k:['icons_pa',줄] — 전용 그림이 오면 채움
+const PASS_SHEET={oi:['icons_pa',0],mari:['icons_pa',1],hyeopbo:['icons_pb',0],haeryeon:['icons_pb',1],sol:['icons_pc',0],mulgyeol:['icons_pc',1],
+  dallae:['icons_pd',0],soi:['icons_pd',1],choa:['icons_pe',0],hanui:['icons_pe',1]};   // 전용 패시브 그림(칸 4개 중 앞 3개 = Ⅰ·Ⅱ·Ⅲ)
+['pa','pb','pc','pd','pe'].forEach(x=>{ASSET_LIST['icons_'+x]='assets/icons_'+x+'.png?v=1'});
 const _pIconXF=pIconHTML;
 pIconHTML=function(k,i,sz){const P=PASS_SHEET[k];
   if(P&&ASSET_LIST[P[0]])return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:50%;margin:0;background-image:url(${ASSET_LIST[P[0]]});background-size:${4*sz}px auto;background-position:-${i*sz}px -${P[1]*sz}px"></i>`;
