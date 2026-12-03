@@ -67,8 +67,32 @@ const FEM={
   tree:[['방울',[['방울 손질',{atkPct:3}],['맑은 소리',{rangePct:3}],['가락 강화',{skillDmg:8}],['울림',{critDmg:5}],['팔주령의 주인',{atkPct:4,skillDmg:6}]],[['흔들기',{aspd:1}],['소리 겨눔',{acc:2}],['여운',{crit:1}],['큰 울림',{skillDmg:4}],['방울 울림','nova','s2',8,{r:120,d:46}]]],
         ['제사',[['정화수',{regen:3}],['솟대',{eva:2}],['울림 강화',{skill2Dmg:10}],['하늘 제사',{ultCdr:2}],['천군의 몸',{regen:5,ultCdr:3}]],[['맑은 물',{regen:1}],['새의 눈',{eva:1}],['향',{hpPct:2}],['기다림',{ultCdr:1}],['거울 결계','barrier','n2',15,{v:22,t:6,r:200}]]],
         ['소도',[['방울 소리',{squadHp:3}],['신성한 땅',{squadDef:3}],['죄인의 쉼터',{lowHpRed:4}],['모두의 노래',{allAtk:.8}],['소도의 천군',{squadHp:4,squadDef:4}]],[['쉼터',{squadHp:2}],['울타리',{squadDef:2}],['보살핌',{lowHpRed:2}],['한 노래',{allAtk:.5}],['치유의 가락','rally','uA',16,{h:10,a:4,r:260}]]]]},
+ choa:{p:'ca',gen:{name:'초아',title:'옥지팡이의 의원',hp:740,atk:20,def:6,rng:210,cd:1.35,spd:80,kind:'ranged',proj:'orb',skill:'song',skillName:'옥빛 치유 파동',skillCd:8,wtype:'flute',atype:'cloth',acc:95,eva:7,scale:1.14},
+  s2:{k:'frostguard',name:'약초 연기',cd:13,desc:'약초 연기를 넓게 피워 주변 아군 받는 피해 -20% + 260 안 아군 체력 8% 회복'},
+  nsk:[{k:'mend',name:'옥빛 숨결',desc:'주변 아군 체력 6% 회복'},{k:'orb',name:'옥 구슬',desc:'옥빛 구슬로 적을 침'}],
+  pas:[{name:'단비',mods:{healBonus:10,regen:3},d:'초아에게서 280 안의 아군 2초마다 체력 2.5% 회복 — 가장 넓은 치유 오라'},{name:'옥의 의원',mods:{healBonus:8},d:'치유량이 크게 오르고, 기술마다 넓은 곳을 한꺼번에 치료한다'},{name:'해의 새',mods:{cdr:1,eva:2},d:'삼족오 머리장식 — 궁극기가 더 자주 돌아온다'}],
+  ae:[95,7],grow:'healer',st:{str:0,agi:2,vit:3,wis:4,spi:6,luk:1},join:{w:'w_flute1',a:'a_cloth1',troops:['priest','priest','priest','archer']},
+  alias:{carain:['anthem','해의 단비','모든 아군 체력 10% 회복 + 공격속도 증가 — 넓은 땅에 단비가 내림'],cajade:['sanct','옥의 결계','8초간 주변 아군을 매초 회복하는 옥빛 결계']},
+  tru:{name:'진·삼족오의 빛',cd:60,parts:[['anthem',4],['echo',4]],desc:'해의 새가 날아올라 — 모든 아군 회복 + 받는 피해 감소 결계'},
+  fall:{s1:'song',s2:'frostguard',uA:'anthem',uB:'sanct',n1:'mend',n2:'orb',tr:'anthem',ex:'song'},
+  aura:{r:280,k:'heal',v:2.5},
+  tree:[['옥빛',[['옥 손질',{healBonus:4}],['맑은 빛',{rangePct:3}],['파동 강화',{skillDmg:8}],['옥의 결',{healBonus:5}],['옥지팡이의 주인',{healBonus:8,skillDmg:6}]],[['손끝',{acc:2}],['숨',{regen:1}],['여운',{healBonus:2}],['큰 파동',{skillDmg:4}],['옥빛 단비','rally','uA',14,{h:14,a:0,r:320}]]],
+        ['약초',[['약초 주머니',{regen:3}],['쑥 연기',{hpPct:3}],['연기 강화',{skill2Dmg:10}],['해독',{dmgRed:2}],['아사달의 의술',{regen:5,healBonus:6}]],[['말린 풀',{regen:1}],['향',{hpPct:2}],['붕대',{lowHpRed:2}],['달임',{ultCdr:1}],['약초 장막','barrier','s2',14,{v:24,t:6,r:240}]]],
+        ['해의 새',[['새벽',{ultCdr:2}],['햇살',{squadHp:3}],['날갯짓',{eva:2}],['해의 뜻',{allAtk:.6}],['삼족오의 빛',{ultCdr:4,squadHp:4}]],[['아침',{ultCdr:1}],['볕',{squadHp:2}],['깃',{eva:1}],['한낮',{allAtk:.4}],['해 비추기','rally','tr',18,{h:10,a:6,r:300}]]]]},
+ hanui:{p:'hn',gen:{name:'하늬',title:'산바람 척후',hp:880,atk:30,def:8,rng:46,cd:.8,spd:112,kind:'melee',skill:'petal',skillName:'쌍검 엇베기',skillCd:7,wtype:'dagger',atype:'leather',acc:98,eva:12,scale:1.14},
+  s2:{k:'blink',name:'산바람 걸음',cd:10,desc:'가장 먼 적 뒤로 바람처럼 파고들어 첫 타 치명'},
+  nsk:[{k:'gust',name:'바람 베기',desc:'앞으로 짧게 파고들며 벤다'},{k:'petalc',name:'쌍검 휘두르기',desc:'주변 적을 두 칼로 벤다'}],
+  pas:[{name:'산바람',mods:{spd:4,eva:3},d:'전투가 시작되면 20초 동안 모든 아군 이동속도 +10%'},{name:'길잡이',mods:{acc:3,crit:2},d:'산길에서 길을 잃는 법이 없다'},{name:'쌍검',mods:{aspd:4},d:'두 칼이 쉬지 않는다'}],
+  ae:[98,12],grow:'atk',st:{str:3,agi:7,vit:2,wis:1,spi:1,luk:2},join:{w:'w_dagger1',a:'a_leather1',troops:['cav','cav','archer','sword']},
+  alias:{hnstorm:['blossom','칼바람 회오리','주변 적을 8번 연속 벰 — 쌍검의 회오리'],hnmist:['decoy','산안개','안개 속 분신 2개가 적의 공격을 끌어감']},
+  tru:{name:'진·하늬바람',cd:52,parts:[['blossom',4],['dance',4]],desc:'서쪽에서 부는 돌풍 — 쌍검 회오리에 이어 번개 같은 검무'},
+  fall:{s1:'petal',s2:'blink',uA:'blossom',uB:'decoy',n1:'gust',n2:'petalc',tr:'dance',ex:'blink'},
+  aura:{start:{k:'spd',v:10,t:20}},
+  tree:[['쌍검',[['칼날 벼리기',{atkPct:3}],['두 손',{aspd:2}],['엇베기 강화',{skillDmg:8}],['급소',{critDmg:6}],['쌍검의 바람',{atkPct:4,aspd:3}]],[['손목',{aspd:1}],['발놀림',{eva:1}],['노림',{crit:1}],['연속 베기',{skillDmg:4}],['칼바람','nova','s1',8,{r:105,d:56}]]],
+        ['산바람',[['가벼운 발',{spd:2}],['안개',{eva:2}],['걸음 강화',{skill2Dmg:10}],['숨기',{crit:3}],['하늬바람',{spd:4,eva:4}]],[['바람결',{spd:1}],['그림자',{eva:1}],['파고들기',{crit:1}],['끝내기',{execute:2}],['바람 걸음','blink','s2',9,{d:58}]]],
+        ['척후',[['길 찾기',{acc:2}],['발자국',{goldBonus:3}],['매복 읽기',{dmgRed:2}],['척후대',{squadAtk:3}],['산의 눈',{acc:3,squadAtk:4}]],[['나무 타기',{eva:1}],['산나물',{regen:1}],['낌새',{dmgRed:1}],['신호',{squadAtk:2}],['산안개 장막','barrier','uB',15,{v:20,t:5,r:0,eva:20}]]]]},
 };
-
+(function(){for(const k of ['choa','hanui']){const L={['p_'+k]:'jpg',['pl_'+k]:'jpg',['st_'+k]:'webp'};for(const n in L){ASSET_LIST[n]=`assets/${n}.${L[n]}`;const im=new Image();im.onload=()=>{IMG[n]=im};im.src=ASSET_LIST[n]}}})();
 (function(){for(const g in FEM){const P=FEM[g];const k='icons_'+P.p;ASSET_LIST[k]=`assets/${k}.png?v=1`;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ASSET_LIST[k]}})();
 const FEM_ICO=[['s1',0,0],['s2',1,0],['uA',2,0],['uB',3,0],['n1',0,1],['n2',1,1],['tr',2,1],['ex',3,1]];
 const FEM_ICOMAP={},FEM_FALL={},FEM_ALIAS={};
@@ -115,10 +139,15 @@ for(const g in FEM){const P=FEM[g],p=P.p;
 
 /* ---------- 패시브 효과(오라) ---------- */
 const _updateFEM=update;update=function(dt){_updateFEM(dt);try{if(!W||W.over)return;W._femT=(W._femT||0)-dt;if(W._femT>0)return;W._femT=.5;W._femH=(W._femH||0)+1;
-  for(const u of W.units){if(u.dead||u.team!==0||!FEM[u.gen])continue;const A=FEM[u.gen].aura;if(!A)continue;
+  for(const u of W.units){if(u.dead||u.team!==0||!FEM[u.gen])continue;const A=FEM[u.gen].aura;if(!A||(!A.r&&!A.lowHp))continue;
     if(A.lowHp){if(u.hp<u.maxhp*.5)addBuff(u,'atkPct',A.lowHp,.8,'femlow');const L=W.units.find(x=>x.gen==='leon'&&!x.dead);if(L&&dist(L,u)<240)addBuff(u,'crit',8,.8,'femprom');continue}
     for(const a of W.units){if(a.dead||a.team!==0||dist(a,u)>A.r)continue;
       if(A.k==='dmgRed')addBuff(a,'dmgRed',A.v,.8,'fem_'+u.gen);
       else if(A.k==='atk'){if(!A.ranged||a.kind==='ranged')addBuff(a,'atkPct',A.v,.8,'fem_'+u.gen)}
       else if(A.k==='heal'&&W._femH%4===0)a.hp=Math.min(a.maxhp,a.hp+a.maxhp*A.v/100)}}
 }catch(e){}};
+
+const _newBattleFEM=newBattle;newBattle=function(id){_newBattleFEM(id);try{if(!W)return;for(const u of W.units){if(u.dead||u.team!==0||!FEM[u.gen])continue;const A=FEM[u.gen].aura;if(!A||!A.start)continue;
+  for(const a of W.units)if(!a.dead&&a.team===0)addBuff(a,A.start.k,A.start.v,A.start.t,'fem_start_'+u.gen);pushText(u.x,u.y-70,FEM[u.gen].pas[0].name+'!','#bfe8ff',1)}}catch(e){}};
+const _useSkill2FEM=useSkill2;useSkill2=function(u){const r=_useSkill2FEM(u);try{if(r!==false&&u&&u.gen==='choa'&&W&&!W.over){const hb=1+((W.gfin&&W.gfin.choa&&W.gfin.choa.healBonus)||0)/100;
+  for(const a of W.units)if(!a.dead&&a.team===0&&dist(a,u)<260)a.hp=Math.min(a.maxhp,a.hp+a.maxhp*.08*hb);if(typeof zoneFx==='function')zoneFx('heal',u.x,u.y,260,1.6,u);W.fx.push({k:'ring',x:u.x,y:u.y-8,t:0,c:'#9fffb0',r:260})}}catch(e){}return r};
