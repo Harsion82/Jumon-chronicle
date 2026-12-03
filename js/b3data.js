@@ -268,12 +268,12 @@ const _updateB3=update;update=function(dt){_updateB3(dt);try{if(!W||W.over)retur
 
 /* ---------- 아이템 ---------- */
 (function(){const X=[['x_b3_gohanaxe','weapon','gsword','고한의 청동 도끼',{atkPct:14,crit:6,critDmg:18,hpPct:8,allAtk:2},'하랑 족장 고한이 평생 들었던 청동 도끼. 곰 발바닥이 새겨져 있다. 아버지의 유품.',5,[0,0]],
-  ['x_b3_headband','acc','amulet','하랑 족장의 머리띠',{hpPct:8,dmgRed:4,allAtk:2,threatUp:6},'곰 무늬가 새겨진 청동 머리띠. 하랑 족장의 표식. 이제 주원의 것이다.',5,[1,0]],
+  ['x_b3_headband','acc','amulet','하랑 족장의 머리띠',{hpPct:8,dmgRed:4,allAtk:2,counter:6},'곰 무늬가 새겨진 청동 머리띠. 하랑 족장의 표식. 이제 주원의 것이다.',5,[1,0]],
   ['r_b3_bearclaw','acc','amulet','곰발톱 목걸이',{atkPct:8,crit:5,lifesteal:4},'곰발톱 다섯 개를 가죽끈에 꿴 목걸이. 하랑 전사의 긍지.',4,[2,0]],
   ['x_b3_hammer','weapon','polearm','검은 뿔의 소뿔 망치',{atkPct:12,critDmg:20,armorPen:8,spd:-4},'검은 뿔이 휘두르던 청동 망치. 머리에 검은 소뿔이 박혀 있다. 무겁고 느리지만 맞으면 쓰러진다.',5,[3,0]],
-  ['x_b3_hornhelm','armor','plate','소 해골 투구',{hpPct:10,def:6,dmgRed:4,threatUp:5},'검은 소 해골로 만든 뿔 투구. 적의 눈길을 끈다.',4,[0,1]],
+  ['x_b3_hornhelm','armor','plate','소 해골 투구',{hpPct:10,def:6,dmgRed:4,counter:5},'검은 소 해골로 만든 뿔 투구. 적의 눈길을 끈다.',4,[0,1]],
   ['x_b3_woodsword','weapon','sword','무결의 목검',{atkPct:10,aspd:10,crit:8,eva:4},'스승 무결이 평생 쓴 참나무 목검. 날이 없는데도 쇠보다 아프다.',4,[1,1]],
-  ['r_b3_totem','acc','amulet','곰 토템 부적',{hpPct:6,healBonus:6,dmgRed:3},'곰 모양으로 깎은 나무 부적. 하랑의 산이 지켜 준다.',4,[3,1]]];
+  ['r_b3_totem','acc','amulet','곰 토템 부적',{hpPct:6,regen:6,dmgRed:3},'곰 모양으로 깎은 나무 부적. 하랑의 산이 지켜 준다.',4,[3,1]]];
   for(const [id,slot,type,name,mods,desc,grade,ic] of X){const B=itemBase(slot,type,12);const m={...mods};
     ITEMS[id]={name,slot,type,grade,price:0,mods:{...B.mods,...m},fixed:m,desc,special:true,ilvl:12,icon:['icons_b3',ic[0],ic[1]]}}})();
 CONS.burnsalve={name:'화상 연고',price:180,battle:true,desc:'아군 전체 화상을 풀고 체력 15% 회복 · 8초 동안 받는 불 피해 반감'};
