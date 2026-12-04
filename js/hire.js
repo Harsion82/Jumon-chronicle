@@ -12,6 +12,12 @@ const HIRE_TALK=['주사위가 시간 너머를 더듬고 있어요. 인연이 �
 function hireOwned(k){return !!(S.joined&&S.joined.includes(k))}
 function hireGrpLoad(){try{const gs=HIRE.map(h=>h.grp).filter(Boolean);if(window.ATL&&gs.length)ATL.loadGroups(gs)}catch(e){}}
 
+/* 영입 장수 보너스: 일반 장수보다 약 20% 강하게 + 기술 피해 크게 */
+const HIRE_BONUS={stat:1.2,skillDmg:25,cdr:5,crit:3};
+const _genFinalH=genFinal;genFinal=function(key,lv){const f=_genFinalH(key,lv);const G=GEN[key];if(!G||!G.hire)return f;const B=HIRE_BONUS;
+  f.hp=Math.round(f.hp*B.stat);f.atk=Math.round(f.atk*B.stat*10)/10;f.def=Math.round(f.def*B.stat*10)/10;
+  f.skillDmg=(f.skillDmg||0)+B.skillDmg;f.cdr=Math.min(40,(f.cdr||0)+B.cdr);f.crit=(f.crit||0)+B.crit;f.hireBonus=1;return f};
+
 /* 전투 그림판: 모신 장수 묶음도 함께 */
 (function(){if(typeof needGroups!=='function')return;const _ng=needGroups;needGroups=function(id){const g=_ng(id);
   try{for(const h of HIRE)if(h.grp&&hireOwned(h.k)&&!g.includes(h.grp))g.push(h.grp)}catch(e){}return g}})();
@@ -33,7 +39,7 @@ function hireTabs(){const d=gaBuild();let t=d.querySelector('.gtabs');if(!t){t=d
     #gacha .ghire .hb{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
     #gacha .ghire button{min-width:110px;padding:8px 12px;border-radius:8px;border:1px solid #c9a35a;background:linear-gradient(#5a3a1c,#3a2410);color:#ffe9b8;font-weight:bold}
     #gacha .ghire button.yes{background:linear-gradient(#a8701c,#6a4210)}#gacha .ghire button:disabled{opacity:.45}
-    #gacha .ghire .own{color:#9dff9a;font-weight:bold}
+    #gacha .ghire .hbn{font-size:12px;color:#ffd27a;font-weight:bold}#gacha .ghire .own{color:#9dff9a;font-weight:bold}
     #gacha .hrev{display:flex;gap:18px;align-items:flex-end;max-width:94%}
     #gacha .hrev img{height:min(70vh,520px);filter:drop-shadow(0 0 24px rgba(255,200,120,.55));animation:hrin .8s ease-out}
     #gacha .hrev .hq{max-width:360px;padding:14px 16px;border-radius:10px;background:rgba(20,14,10,.85);border:1px solid #c9a35a;margin-bottom:30px}
@@ -55,7 +61,7 @@ const _gaDrawH=gaDraw;gaDraw=function(){_gaDrawH();hireTabs();const d=GA.el;cons
       :ask?`<span>주사위 ${h.price}개를 바칠까요?</span><button class="yes" data-hy="${h.k}">모시기</button><button data-hn="1">그만두기</button>`
       :`<button data-hk="${h.k}" ${diceN()<h.price||GA.busy?'disabled':''}>모시기 · 🎲${h.price}</button>${diceN()<h.price?`<small class="dim">${h.price-diceN()}개 더 필요</small>`:''}`;
     return`<div class="ghire"><img src="assets/pl_${h.k}.jpg" alt=""><div class="hi"><h4>${G.name}<small>${esc(G.title)}</small></h4><span class="role">${h.role}</span>
-      <p>${esc(h.blurb)}</p><div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
+      <p>${esc(h.blurb)}</p><span class="hbn">🎲 영입 장수 — 체력·공격·방어 +20% · 기술 피해 +25% · 재사용 −5% · 치명 +3%</span>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 와요</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
   d.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=b.dataset.hk;gaDraw()});
   d.querySelectorAll('[data-hn]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=null;gaDraw()});
   d.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>hireGo(b.dataset.hy))};
@@ -75,7 +81,7 @@ async function hireGo(k){const h=HIRE.find(x=>x.k===k);if(!h||GA.busy||hireOwned
   sfx('dice_rattle');gaFx(0,1.2,.62,.5,.45,true);await gaWait(1100);sfx('dice_land');gaFx(4,1.3,.62,.5,.8);await gaWait(700);
   if(h.vid)await hireVideo(h.vid);
   const G=GEN[k];const box=GA.el.querySelector('.gres'),cards=box.querySelector('.gcards');
-  cards.innerHTML=`<div class="hrev"><img src="assets/st_${k}.webp" alt=""><div class="hq"><b>${G.name}</b><span>${esc(h.line)}</span><i>✓ ${G.name}${josa(G.name,'을','를')} 모셨어요 · Lv ${S.gens[k].lv} — 인물 탭 · 출전 명단에서 확인하세요</i></div></div>`;
+  cards.innerHTML=`<div class="hrev"><img src="assets/st_${k}.webp" alt=""><div class="hq"><b>${G.name}</b><span>${esc(h.line)}</span><i>✓ ${G.name}${josa(G.name,'을','를')} 모셨어요${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.values(HIRE_WPN).find(x=>x.gen===k);return w?` · ✦ ${w.name} 착용`:''})()} · Lv ${S.gens[k].lv} — 인물 탭 · 출전 명단에서 확인하세요</i></div></div>`;
   box.classList.remove('hidden');if(h.sfx)sfx(h.sfx);gaFx(5,1.4,.5,.5,.9);gaSayL(['인연이 이어졌어요. 이분은 이제 당신의 사람이에요.']);
   try{if(typeof achHook==='function')achHook('hire',{k})}catch(e){}}
 
