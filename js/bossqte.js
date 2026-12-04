@@ -26,6 +26,7 @@ const BQ={
  b6_10:{sk:'흑마 포위 돌격',g:'swipe',pen:'crush'},
  b7_10:{sk:'불화살 일제 사격',g:'rhythm',pen:'poison',jang:'hwimori'},
  b8_10:{sk:'흑요석 저주',g:'stroke',pen:'petrify'},
+ b9_10:{sk:'두 얼굴의 가면술',g:'pairs',pen:'seal'},
 };
 const BQ_GAME={
  stroke:{n:'획순 긋기',ic:'✍',d:'빛나는 점을 1 → 2 → 3… 순서대로 손가락으로 이어 그어요'},
