@@ -31,7 +31,7 @@ const BQ_GAME={
  stroke:{n:'획순 긋기',ic:'✍',d:'빛나는 점을 1 → 2 → 3… 순서대로 손가락으로 이어 그어요'},
  rhythm:{n:'세마치장단',ic:'🥁',d:'덩·따·쿵이 가운데 원에 닿을 때 장단에 맞춰 화면을 두드려요'},
  simon:{n:'부적 순서 기억',ic:'🧿',d:'부적이 빛나는 순서를 잘 보고, 똑같이 눌러요'},
- swipe:{n:'방향 베기',ic:'⚔',d:'화살표 방향대로 화면을 빠르게 그어요'},
+ swipe:{n:'방향 베기',ic:'⚔',d:'화살표 방향대로 화면을 그어요. 긋기 어려우면 가운데에서 그 방향 쪽을 톡 눌러도 돼요'},
  target:{n:'약점 찌르기',ic:'🎯',d:'나타나는 붉은 약점을 사라지기 전에 눌러요'},
  pairs:{n:'짝 맞추기',ic:'🃏',d:'카드 그림을 외운 뒤, 뒤집힌 카드에서 같은 그림 두 장씩 찾아요'},
  math:{n:'셈하기',ic:'➕',d:'두 자리 수 덧셈·뺄셈의 답을 숫자판으로 넣어요'},
@@ -111,6 +111,9 @@ if(typeof DB_GLYPH!=='undefined')Object.assign(DB_GLYPH,{petrify:'🗿',petrifyv
 const _isBadBQ=typeof isBad==='function'?isBad:null;
 
 function bqOverlay(){let o=document.getElementById('bqte');if(!o){o=document.createElement('div');o.id='bqte';document.body.appendChild(o)}return o}
+(function(){const st=document.createElement('style');st.textContent='html,body{overscroll-behavior:none}';document.head.appendChild(st);
+  const stop=e=>{const o=document.getElementById('bqte');if(o&&o.classList.contains('on')&&e.cancelable)e.preventDefault()};
+  document.addEventListener('touchmove',stop,{passive:false});document.addEventListener('touchstart',e=>{const o=document.getElementById('bqte');if(o&&o.classList.contains('on')&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})})();
 function bqPanel(ov,title,lv,secs){const sz=Math.round(Math.min(innerWidth*.92,innerHeight*.74,560));
   ov.innerHTML=`<div class="bq-play"><div class="bq-top"><b>${title}</b><span class="bq-lv">${lv}/3</span></div><div class="bq-bar"><i></i></div>
     <canvas class="bq-cv" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas><div class="bq-msg"></div></div>`;
@@ -225,7 +228,8 @@ const BQ_RUN={
   const pool=lv===1?DIR.slice(0,4):DIR;const seq=[];for(let i=0;i<N;i++){const d=pool[Math.floor(Math.random()*pool.length)];seq.push([d[0],d[1],lv>=2&&i>0&&Math.random()<.35])}let k=0,lives=qEasy()?2:1,st=null,slash=null;T.seq=seq.map(d=>[d[2]?1:0,d[0],d[1]]);
   const hasOpp=seq.some(d=>d[2]);
   T.cv.onpointerdown=e=>{e.preventDefault();st=T.pos(e);try{T.cv.setPointerCapture(e.pointerId)}catch(_){}};
-  T.cv.onpointerup=e=>{if(!st||T.done)return;const p=T.pos(e);const dx=p.x-st.x,dy=p.y-st.y,L=Math.hypot(dx,dy);const s0=st;st=null;if(L<sz*.12)return;
+  T.cv.onpointerup=e=>{if(!st||T.done)return;const p=T.pos(e);let dx=p.x-st.x,dy=p.y-st.y,L=Math.hypot(dx,dy);let s0=st;st=null;
+    if(L<sz*.06){const cx=sz/2,cy=sz*.58;dx=p.x-cx;dy=p.y-cy;L=Math.hypot(dx,dy);if(L<sz*.13)return;s0={x:cx+dx*.25,y:cy+dy*.25}}else if(L<sz*.09)return;
     const D=seq[k],sg=D[2]?-1:1;const ok=sg*(dx*D[0]+dy*D[1])/L>(D[0]&&D[1]?.8:.78);slash={a:s0,b:p,t:performance.now(),ok};
     if(ok){k++;sfx('hit');if(k>=N){T.done=true;setTimeout(()=>cb(true),220)}}else{lives--;sfx('hit');if(lives<=0){T.done=true;setTimeout(()=>cb(false),320)}}};
   bqLoop(T,()=>{const pn=performance.now();g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_swipe');
@@ -235,7 +239,7 @@ const BQ_RUN={
       if(D[2])qText(g,'반대로!',sz/2,sz*.86,sz*.06,'#ffb0a0')}
     if(slash&&pn-slash.t<320){const a=Math.atan2(slash.b.y-slash.a.y,slash.b.x-slash.a.x),L=Math.hypot(slash.b.x-slash.a.x,slash.b.y-slash.a.y),mx=(slash.a.x+slash.b.x)/2,my=(slash.a.y+slash.b.y)/2;
       const al=1-(pn-slash.t)/320;if(slash.ok)qSpr(g,10,mx,my,L*1.25,a+.6,al)||0;else qTintDraw(g,10,'#ff4a3a',mx,my,L*1.25,a+.6,al)}
-    T.msg.textContent=`${k} / ${N}${hasOpp?' · 붉은 화살표는 반대 방향으로!':''}${lives>1?' · 실수 '+(lives-1)+'번 더 괜찮아요':''}`},()=>cb(false))},
+    T.msg.textContent=`${k} / ${N} · 긋거나, 가운데서 그 방향 쪽을 톡${hasOpp?' · 붉은 화살표는 반대로!':''}${lives>1?' · 실수 '+(lives-1)+'번 더 괜찮아요':''}`},()=>cb(false))},
  /* 5) 약점 찌르기 */
  target(ov,lv,cb){const T=bqPanel(ov,'🎯 약점 찌르기 — 붉은 약점을 눌러요',lv,6+lv*.5),{g,sz}=T;const N=5+lv*2,life=(qEasy()?1.5:1.15)-lv*.08;let k=0,miss=0,tg=null,pops=[];
   let decoy=null;const mov=lv>=3;
@@ -365,7 +369,7 @@ if(typeof openSettings==='function'){const _osBQ=openSettings;openSettings=funct
   last.parentNode.insertBefore(d,last);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.qte=+b.dataset.q;saveGame();sfx('click');openSettings()})}catch(e){}}}
 
 (function(){const s=document.createElement('style');s.textContent=`
-#bqte{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);touch-action:none;user-select:none;-webkit-user-select:none}
+#bqte{overscroll-behavior:none;position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);touch-action:none;user-select:none;-webkit-user-select:none}
 #bqte.on{display:flex}
 #bqte .bq-in{max-width:min(94vw,600px);min-width:min(88vw,420px);text-align:center;padding:6px 14px;border-style:solid;border-width:30px 38px;border-image:url(assets/ui_qframe.png?v=1) 62 78 fill / 30px 38px stretch;background:none;filter:drop-shadow(0 0 26px rgba(255,120,40,.35));color:#f5e6c8}
 #bqte .bq-in::before{content:'';display:block;width:42px;height:42px;margin:-4px auto 2px;background:url(assets/ui_qte.png?v=1) -126px -84px/168px 168px no-repeat}

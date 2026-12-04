@@ -3,8 +3,9 @@
 const FS_EL=document.documentElement;
 const fsCan=()=>!!(FS_EL.requestFullscreen||FS_EL.webkitRequestFullscreen);
 const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-function toggleFS(){try{if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-  else{const p=(FS_EL.requestFullscreen||FS_EL.webkitRequestFullscreen).call(FS_EL,{navigationUI:'hide'});
+let fsWant=false;
+function toggleFS(){try{if(fsOn()){fsWant=false;(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{fsWant=true;const p=(FS_EL.requestFullscreen||FS_EL.webkitRequestFullscreen).call(FS_EL,{navigationUI:'hide'});
     const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
     if(p&&p.then)p.then(lock).catch(()=>toast('이 브라우저에서는 전체화면을 쓸 수 없어요'));else lock()}}catch(e){toast('이 브라우저에서는 전체화면을 쓸 수 없어요')}}
 function fsLabel(){document.querySelectorAll('.fsbtn').forEach(b=>{const on=fsOn();b.textContent=b.dataset.short?(on?'🗗':'⛶'):(on?'🗗 창 모드':'⛶ 전체화면');b.title=on?'전체화면 끄기':'전체화면'})}
@@ -22,3 +23,9 @@ if(fsCan()){
   const st=document.createElement('style');st.textContent=`
 .mapfs{position:fixed;left:calc(max(12px,env(safe-area-inset-left)) + 98px);top:max(12px,env(safe-area-inset-top));font-size:15px;padding:8px 12px}
 .fstitle{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));font-size:14px;padding:7px 12px;z-index:5}`;document.head.appendChild(st)}
+
+/* 손가락으로 아래로 쓸다가 전체화면이 풀리면 — 다음에 화면을 누를 때 다시 켬 */
+function fsBack(){if(!fsWant||fsOn())return;try{const p=(FS_EL.requestFullscreen||FS_EL.webkitRequestFullscreen).call(FS_EL,{navigationUI:'hide'});
+  const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};if(p&&p.then)p.then(lock).catch(()=>{});else lock()}catch(e){}}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsOn()&&fsWant&&typeof toast==='function')toast('화면을 누르면 다시 전체화면이 돼요')}));
+['pointerup','click','touchend'].forEach(ev=>document.addEventListener(ev,fsBack,true));
