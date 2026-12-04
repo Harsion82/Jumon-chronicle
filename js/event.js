@@ -35,7 +35,10 @@ Object.assign(BGM_FILES,{pigpen:'bgm_pigpen',gobfield:'bgm_gobfield'});
 const EVMAP={pig:()=>IMG.m_pigpen&&GRIDS.m_pigpen?['m_pigpen','pigpen']:['m_farm','farmGate'],gob:()=>IMG.m_gobfield&&GRIDS.m_gobfield?['m_gobfield','gobfield']:['m_caveent','caveentSW']};
 BATTLES.ev_pig={name:'비밀의 돼지우리',map:'m_farm',start:'farmGate',enemyLv:1,side:true,event:'pig',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
 BATTLES.ev_gob={name:'도깨비 방망이 수련터',map:'m_caveent',start:'caveentSW',enemyLv:1,side:true,event:'gob',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
-function evUnlocked(){return!!(S.clears&&S.clears.a1_10)}
+/* 이벤트 던전은 2장 3막 「마루 할머니 구출」(b3_5)을 깨면 열림 — 어느 게임 난도에서 깼든 */
+const EV_OPEN_ID='b3_5';
+function evUnlocked(){if(!S)return false;const real=(typeof TV_REAL!=='undefined'&&TV_REAL)||S.clears||{};if(real[EV_OPEN_ID])return true;
+  const J=S.jtc||{};for(const j in J)for(const t in J[j])if(J[j][t]&&J[j][t][EV_OPEN_ID])return true;return false}
 function evLv(){let m=1;PARTY.forEach(k=>m=Math.max(m,S.gens[k].lv));return Math.min(120,m)}
 
 /* ---------- 들어가기 ---------- */
@@ -47,7 +50,7 @@ function openEventPick(){const box=$('modalBox');
     <button class="evc" data-ev="gob"><b>👹 도깨비 방망이 수련터</b><small>150초 · 연속 처치 콤보 · 황금 도깨비</small><span>경험치 많이 (이야기 전투 약 4배) · 골드 조금<br>아이템은 안 나옴</span></button></div>
     <div class="btnrow"><button id="evx">닫기</button></div></div>`;show('modal');$('evx').onclick=()=>hide('modal');
   box.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{sfx('click');startEvent(b.dataset.ev)})}
-const _showMapEV=showMap;showMap=function(...a){const r=_showMapEV(...a);try{const M=$('mapui');if(M&&evUnlocked()&&!M.querySelector('#evBtn')){const b=document.createElement('button');b.id='evBtn';b.textContent='🎪 이벤트 전장';
+const _showMapEV=showMap;showMap=function(...a){const r=_showMapEV(...a);try{if(evUnlocked()&&S.flags&&!S.flags.evOpenMsg){S.flags.evOpenMsg=1;saveGame();setTimeout(()=>toast('🎪 이벤트 던전이 열렸어요! 지도의 이벤트 버튼을 눌러 보세요'),700)}const M=$('mapui');if(M&&evUnlocked()&&!M.querySelector('#evBtn')){const b=document.createElement('button');b.id='evBtn';b.textContent='🎪 이벤트 전장';
   b.onclick=e=>{e.stopPropagation();sfx('click');openEventPick()};M.appendChild(b)}}catch(e){console.error(e)}return r};
 
 /* ---------- 전투 시작 ---------- */
