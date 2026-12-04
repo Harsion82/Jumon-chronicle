@@ -89,7 +89,7 @@ function pigDrop(lv,minG,exact){const r=Math.random()*100;let g=r<4?5:r<13?4:r<3
 function evComboMul(){return Math.min(3,1+W.ev.combo*.05)}
 function gobPack(){const n=2+(Math.random()*3|0);const L=[];for(let i=0;i<n;i++)L.push(rnd(['gob','gob','gspear','garcher','gbomb','hobgob']));if(Math.random()<.25)L.push('gob_wrest');
   evSpawn(L,evSpawnPos(),{hp:.6,atk:.8})}
-function gobGolden(){const u=evSpawn(['gob_gold'],evSpawnPos(),{hp:2.2,atk:0,each:x=>{x.golden=true;x.goldEnd=W.time+12;x.bossName='황금 도깨비';x.scale=1.25}})[0];
+function gobGolden(){const u=evSpawn(['gob_gold'],evSpawnPos(),{hp:2.2,atk:0,each:x=>{x.golden=true;x.goldEnd=W.time+24;x.bossName='황금 도깨비';x.scale=1.25}})[0];
   evBanner('💰 황금 도깨비가 나타났다! 도망치기 전에 잡으세요!','#ffd54a');sfx(SFXS.gob_laugh?'gob_laugh':'coins');if(u)W.fx.push({k:'ring',x:u.x,y:u.y-10,t:0,c:'#ffd54a',r:90})}
 const _enemyAIEV=enemyAI;enemyAI=function(u,dt){if(!u.golden)return _enemyAIEV(u,dt);
   if(W.time>=u.goldEnd){u.dead=true;u.hp=0;u.deadT=0;pushText(u.x,u.y-40,'황금 도깨비가 도망쳤다…','#ffd54a',1);return}
