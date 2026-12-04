@@ -106,7 +106,7 @@ function chip(name){AU.track=name;AU.step=0;if(AU.timer)clearInterval(AU.timer);
 /* ---------------- CANVAS ---------------- */
 const cv=$('c'),ctx=cv.getContext('2d');let DPR=1,VW=0,VH=0;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR)}
-addEventListener('resize',()=>{resize();if(scene==='map')showMap()});resize();
+addEventListener('resize',()=>{resize();if(scene==='map'&&!$('mapui').classList.contains('hidden'))showMap()});resize();
 let scene='title',paused=false,dialogOpen=false;
 
 function render(){
@@ -184,7 +184,7 @@ $('dialog').addEventListener('pointerdown',e=>{e.stopPropagation();nextLine()});
 function startStage(id){hide('mapui');const d=BATTLES[id];
   const lines=d.side?[['sys',`보조 전투 「${d.name}」 — 적 Lv${battleLevel(d)}\n${d.objective}\n반복할 수 있어요. 경험치는 스토리 전투의 60%, 레벨 차이가 크면 줄어듭니다.`]]:(d.pre||[]);
   runDialog(lines,()=>beginBattle(id))}
-function beginBattle(id){newBattle(id);W.auto=S.auto;scene='battle';show('hud');buildHud();music(battleBgm(W.def));paused=false;
+function beginBattle(id){hide('mapui');newBattle(id);W.auto=S.auto;scene='battle';show('hud');buildHud();music(battleBgm(W.def));paused=false;
   hint(matchMedia('(pointer:coarse)').matches?'왼쪽을 끌어 이동 · 땅/적 탭 · 오른쪽 위 [자동]':'WASD 이동 · 클릭 이동/공격 · 1~4 명령 · Tab 교대 · E·F 일반스킬 · G 함성 · Space·Q 필살기 · R 궁극기 · Z X C 소모품')}
 function endBattle(win){
   W.over=win?'win':'lose';music(null);jingle(win?'jingle_win':'jingle_lose');const myW=W;
