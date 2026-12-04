@@ -112,7 +112,7 @@ function spawnGroup(gi){
     const b=makeUnit({team:1,gen:g.boss,x:g.at[0],y:g.at[1],group:gi,stats:f});b.boss=true;W.units.push(b);W.boss=b;out.push(b)}
   if(g.captain){const c=g.captain;const f=troopFinal(c.cls,lv+1,{},{},{});f.hp=Math.round(f.hp*mul[0]*c.hp);f.atk*=mul[1]*c.atk;f.def+=3;
     const u=makeUnit({team:1,cls:c.cls,x:g.at[0],y:g.at[1],group:gi,stats:f});u.boss=true;u.bossName=c.name;u.r=c.scale?(c.scale>=1.8?36:30):24;u.scale=c.scale||1;if(c.sheet){u.sheet=c.sheet;u.capSheet=true;u.bossPt=c.pt}if(c.mh)u.mh=c.mh;W.units.push(u);W.boss=u;out.push(u)}
-  const cnt=W.def.count||(W.def.heroesOnly?2:ENEMY_COUNT);const list=[];for(let k=0;k<cnt;k++)list.push(...g.units.filter(c=>k===0||(c!=='cannon'&&c!=='mage')));
+  const cnt=W.def.count||(W.def.heroesOnly?2:ENEMY_COUNT);const list=[];for(let k=0;k<cnt;k++)list.push(...g.units.filter(c=>k===0||(c!=='cannon'&&c!=='mage'&&!(CLS[c]&&CLS[c].once))));
   list.forEach((c,i)=>{const a=i*2.39996+gi,r=34+21*Math.sqrt(i);
     let x=g.at[0]+Math.cos(a)*r,y=g.at[1]+Math.sin(a)*r*.7;if(!walkable(x,y)){const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));x=(cx+.5)*CELL;y=(cy+.5)*CELL}
     const f=troopFinal(c,lv,{},{},{});const am=W.def.heroesOnly?[1,1]:[BAL.armyHp,BAL.armyAtk];f.hp=Math.round(f.hp*mul[0]*BAL.ehp*am[0]);f.atk*=mul[1]*BAL.eatk*am[1];f.def+=1;

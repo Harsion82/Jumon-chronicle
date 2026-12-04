@@ -5,7 +5,7 @@ function mfApplies(bid){try{for(const ch of CHAPTERS){const all=[].concat(ch.sto
 const _spawnGroupMF=spawnGroup;spawnGroup=function(gi){const out=_spawnGroupMF(gi);
   try{if(!W||!W.def||W.def.heroesOnly||!mfApplies(W.bid))return out;const g=W.def.groups[gi];if(!g||!g.units||!g.units.length)return out;
     const base=out.filter(u=>!u.boss).length;if(!base)return out;const extra=Math.max(1,Math.round(base*MF_RATE));
-    const lv=W.enemyLv,mul=W.mul,pool=g.units.filter(c=>c!=='cannon'&&c!=='mage');if(!pool.length)return out;
+    const lv=W.enemyLv,mul=W.mul,pool=g.units.filter(c=>c!=='cannon'&&c!=='mage'&&!(CLS[c]&&CLS[c].once));if(!pool.length)return out;
     for(let k=0;k<extra;k++){const c=pool[k%pool.length];const i=base+k;const a=i*2.39996+gi,r=34+21*Math.sqrt(i);
       let x=g.at[0]+Math.cos(a)*r,y=g.at[1]+Math.sin(a)*r*.7;if(!walkable(x,y)){const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));x=(cx+.5)*CELL;y=(cy+.5)*CELL}
       const f=troopFinal(c,lv,{},{},{});f.hp=Math.round(f.hp*mul[0]*BAL.ehp*BAL.armyHp);f.atk*=mul[1]*BAL.eatk*BAL.armyAtk;f.def+=1;

@@ -37,7 +37,7 @@ const _newBattleTV=newBattle;newBattle=function(id){const t=tierOf(id);if(!t){NB
   setTimeout(()=>{if(W&&W.tier===t)toast(`${T.ic} ${jangOfId(id)}장 ${T.n} — 적이 더 많고 강해요`)},1300);return r};
 /* 적 수 늘리기: 무리마다 보스가 아닌 적을 비율만큼 더 */
 const _spawnGroupTV=spawnGroup;spawnGroup=function(gi){const out=_spawnGroupTV(gi);const t=(W&&W.tier)||NB_TIER;if(!t||!out)return out;
-  const base=out.filter(u=>!u.boss&&!u.isGen);let n=Math.round(base.length*(TIER[t].cnt-1));
+  const base=out.filter(u=>!u.boss&&!u.isGen&&!(CLS[u.cls]&&CLS[u.cls].once));let n=Math.round(base.length*(TIER[t].cnt-1));
   for(let i=0;i<n&&base.length;i++){const s=base[i%base.length];let x=s.x+(Math.random()-.5)*60,y=s.y+(Math.random()-.5)*40;
     if(!walkable(x,y)){x=s.x;y=s.y}const c=Object.assign({},s,{id:UID++,x,y,buffs:[],target:null,path:null,pathGoal:null,home:{x,y},kills:0,animT:Math.random(),cdT:Math.random()*.5});
     W.units.push(c);out.push(c)}return out};
