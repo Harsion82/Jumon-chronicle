@@ -366,7 +366,7 @@ function bqCalc(ov,lv,cb,kind){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)
     T.msg.textContent=`${probs.length>1?`문제 ${Math.min(k+1,probs.length)} / ${probs.length} · `:''}${wrong?`틀림 ${wrong}번 (${qEasy()?3:2}번 틀리면 실패)`:''}`},()=>cb(false))}
 
 /* ---------- 설정: 보스 미니게임 난도 ---------- */
-if(typeof openSettings==='function'){const _osBQ=openSettings;openSettings=function(){_osBQ();try{const box=$('modalBox');const last=box.querySelector('.btnrow:last-of-type');if(!last||box.querySelector('#stQte'))return;
+if(typeof openSettings==='function'){const _osBQ=openSettings;openSettings=function(){_osBQ();try{const box=$('modalBox');const last=[...box.children].filter(e=>e.classList.contains('btnrow')).pop();if(!last||box.querySelector('#stQte'))return;
   const d=document.createElement('div');d.className='card setc';d.innerHTML=`<div class="ct">보스 미니게임 <span class="dim small">보스가 필살기를 쓸 때 나오는 회피 놀이</span></div>
     <div class="btnrow" style="justify-content:flex-start" id="stQte"><button data-q="0" class="${!qEasy()?'on':''}">보통</button><button data-q="1" class="${qEasy()?'on':''}">쉬움 — 시간 1.5배 · 벌칙 절반</button></div>`;
   last.parentNode.insertBefore(d,last);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.qte=+b.dataset.q;saveGame();sfx('click');openSettings()})}catch(e){}}}
