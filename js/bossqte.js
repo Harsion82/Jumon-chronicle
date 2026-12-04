@@ -124,7 +124,7 @@ function bqLoop(T,draw,finish){const f=()=>{if(T.done)return;const l=T.left();T.
 
 /* ---------- 미니게임 ---------- */
 /* ---------- 그림 ---------- */
-const QI={};(function(){const L={qbg_stroke:'jpg',qbg_rhythm:'jpg',qbg_simon:'jpg',qbg_swipe:'jpg',qbg_target:'jpg',qbg_math:'jpg',qbg_count:'jpg',qbg_cards:'jpg',ui_qte:'png',ui_bujeok:'png',ui_qframe:'png',ui_qte2:'png'};
+const QI={};(function(){const L={qbg_stroke:'jpg',qbg_rhythm:'jpg',qbg_simon:'jpg',qbg_swipe:'jpg',qbg_target:'jpg',qbg_math:'jpg',qbg_count:'jpg',qbg_cards:'jpg',ui_qte:'png',ui_bujeok:'png',ui_qframe:'png',ui_qte2:'png',ui_qfaces:'jpg'};
   for(const k in L){const src=`assets/${k}.${L[k]}?v=1`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{QI[k]=im};im.src=src}})();
 /* ui_qte 칸: 0 덩(빨강) 1 따(노랑) 2 쿵(파랑) 3 맞힘 원 · 4 옥구슬 5 빛나는 구슬 6 약점 7 붓 화살표 · 8 금가루 9 붉은 불꽃 10 베기 11 삼족오 · 12 북채 13 장구 14 매듭 15 거울 */
 function qSpr(g,i,x,y,s,rot,a){const im=QI.ui_qte;if(!im)return false;g.save();g.globalAlpha=a==null?1:a;g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,(i%4)*128,Math.floor(i/4)*128,128,128,-s/2,-s/2,s,s);g.restore();return true}
@@ -271,7 +271,11 @@ function qBtnHit(T,p){for(const b of (T.btns||[]))if(b.on&&p.x>=b.x&&p.x<=b.x+b.
 function qCard(g,x,y,w,h,face,txt,sym,red,suit){g.save();
   if(QI.ui_qte2){q2(g,face?1:0,x,y,w,h)}
   else{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,w*.1):g.rect(x,y,w,h);g.fillStyle=face?'#f3e2b8':'#5a1a14';g.fill();g.strokeStyle=face?'#8a5a20':'#d8b060';g.lineWidth=3;g.stroke();if(!face)qSpr(g,11,x+w/2,y+h/2,Math.min(w,h)*.55,0,.85)}
-  if(face){if(sym!=null&&QI.ui_bujeok){const s=Math.min(w,h)*.78;g.drawImage(QI.ui_bujeok,(sym%3)*128,Math.floor(sym/3)*128,128,128,x+(w-s)/2,y+(h-s)/2,s,s)}
+  if(face&&sym!=null&&sym>=100&&QI.ui_qfaces){const k=sym-100,mx=w*.1,my=h*.075,px=x+mx,py=y+my,pw=w-mx*2,ph=h-my*2;
+      let sw=240,sh=320;if(pw/ph>sw/sh)sh=sw*ph/pw;else sw=sh*pw/ph;
+      g.drawImage(QI.ui_qfaces,(k%5)*240+(240-sw)/2,Math.floor(k/5)*320+(320-sh)*.3,sw,sh,px,py,pw,ph);
+      g.strokeStyle='#6a1a10';g.lineWidth=Math.max(1.5,w*.025);g.strokeRect(px,py,pw,ph);sym=null}
+    if(face){if(sym!=null&&QI.ui_bujeok){const s=Math.min(w,h)*.78;g.drawImage(QI.ui_bujeok,(sym%3)*128,Math.floor(sym/3)*128,128,128,x+(w-s)/2,y+(h-s)/2,s,s)}
     if(suit!=null){q2c(g,8+suit,x+w/2,y+h*.62,Math.min(w,h)*.55,.35);q2c(g,8+suit,x+w*.24,y+h*.84,w*.26)}
     if(txt!=null)qText(g,txt,x+w/2,y+h*(suit!=null?.36:.5)+2,Math.min(w*.5,h*.38),red?'#a01818':'#2a1a0a')}
   g.restore()}
@@ -281,8 +285,8 @@ const qPick=a=>a[Math.floor(Math.random()*a.length)];
 Object.assign(BQ_RUN,{
  /* 6) 그림 카드 짝 맞추기 */
  pairs(ov,lv,cb){const P=[3,4,6][lv-1],cols=P<=3?3:4,rows=Math.ceil(P*2/cols);const T=bqPanel(ov,'🃏 짝 맞추기 — 그림을 외우고 같은 그림 두 장을 뒤집어요',lv,[9,12,17][lv-1]),{g,sz}=T;
-  const syms=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5).slice(0,P);const cards=syms.concat(syms).sort(()=>Math.random()-.5).map(s=>({s,open:0,done:0}));T.cards=cards;
-  const peek=(qEasy()?2.6:1.9)+lv*.4;let sel=[],lock=0;const gap=sz*.03,cw=(sz-gap*(cols+1))/cols,ch=Math.min(cw*1.3,(sz*.86-gap*(rows+1))/rows),top=sz*.1+(sz*.86-(ch*rows+gap*(rows+1)))/2;
+  const syms=(QI.ui_qfaces?[100,101,102,103,104,105,106,107,108,109]:[0,1,2,3,4,5,6,7,8]).sort(()=>Math.random()-.5).slice(0,P);const cards=syms.concat(syms).sort(()=>Math.random()-.5).map(s=>({s,open:0,done:0}));T.cards=cards;
+  const peek=(qEasy()?2.6:1.9)+lv*.4+(QI.ui_qfaces?.4:0);let sel=[],lock=0;const gap=sz*.03,cw=(sz-gap*(cols+1))/cols,ch=Math.min(cw*1.3,(sz*.86-gap*(rows+1))/rows),top=sz*.1+(sz*.86-(ch*rows+gap*(rows+1)))/2;
   const pos=i=>({x:gap+(i%cols)*(cw+gap),y:top+gap+Math.floor(i/cols)*(ch+gap)});T.cardPos=i=>{const p=pos(i);return[p.x+cw/2,p.y+ch/2]};T.peek=peek;
   T.cv.onpointerdown=e=>{e.preventDefault();if(T.done||lock||(performance.now()-T.t0)/1000<peek)return;const p=T.pos(e);
     const i=cards.findIndex((c,j)=>{const q=pos(j);return p.x>=q.x&&p.x<=q.x+cw&&p.y>=q.y&&p.y<=q.y+ch});if(i<0)return;const c=cards[i];if(c.open||c.done)return;c.open=1;sel.push(i);sfx('click');
