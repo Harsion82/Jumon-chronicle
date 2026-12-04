@@ -104,9 +104,11 @@ const _iconOfL=iconOf;iconOf=function(id){const it=ITEMS[id];if(it&&it.icon)retu
    막 보스·중간 보스 전투(보스 무리가 있는 전투): 전설 1% · 유니크 3% · 레어 15% · 희귀 36% · 노멀 나머지
    (전투 난도·적 규모·게임 난도는 여러 번 굴려 높은 것을 고르는 방식으로 그 위에 더해짐) */
 function rollIsBoss(boss){try{return !!(boss||(W&&W.def&&(W.def.win==='boss'||(typeof ACT_BOSS!=='undefined'&&ACT_BOSS.has(W.bid))||(W.def.groups||[]).some(g=>g.boss))))}catch(e){return !!boss}}
-function rollGrade(boss){const r=Math.random()*100;
-  if(rollIsBoss(boss)){if(r<1)return 5;if(r<4)return 4;if(r<19)return 3;if(r<55)return 2;return 1}
-  if(r<.01)return 5;if(r<.11)return 4;if(r<15.11)return 3;if(r<50.11)return 2;return 1}
+/* 고등급 발견(magicFind, js/mfind.js): 출전 장수 평균(장수마다 최대 100)을 0~100으로 보고 그만큼 최대치 쪽으로 올림
+   일반: 전설 0.01→0.5% · 유니크 0.1→1% / 보스: 전설 1→5% · 유니크 3→10% (최대치를 넘지 않음) */
+function rollGrade(boss){const r=Math.random()*100;const t=typeof partyMF==='function'?Math.max(0,Math.min(1,partyMF()/100)):0;
+  if(rollIsBoss(boss)){const L=1+4*t,U=3+7*t;if(r<L)return 5;if(r<L+U)return 4;if(r<L+U+15)return 3;if(r<L+U+51)return 2;return 1}
+  const L=.01+.49*t,U=.1+.9*t;if(r<L)return 5;if(r<L+U)return 4;if(r<L+U+15)return 3;if(r<L+U+50)return 2;return 1}
 function randomSlotType(){const r=Math.random();const own=Math.random()<.75;
   if(r<.45){const t=own?GEN[rnd(PARTY)].wtype:rnd(Object.keys(WTYPES));return['weapon',t]}
   if(r<.8){const t=own?GEN[rnd(PARTY)].atype:rnd(Object.keys(ATYPES));return['armor',t]}
