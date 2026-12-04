@@ -107,7 +107,7 @@ function runCheat(cmd){
     case'cons':Object.keys(CONS).forEach(k=>S.cons[k]=isNaN(n)?99:n);log('소모품 '+(isNaN(n)?99:n)+'개');break;
     case'holy':S.holy=isNaN(n)?99:n;log('성수 = '+S.holy);break;
     case'tier':S.troops.forEach(t=>t.tier=Math.max(0,Math.min(2,isNaN(n)?2:n)));log('병사 등급 '+TIERS[Math.max(0,Math.min(2,isNaN(n)?2:n))].name);break;
-    case'unlock':storyIds().forEach(id=>{if(!S.clears[id])S.clears[id]=1});if(!S.flags.troops)grantMilitia();['hayun','yul'].forEach(k=>joinGen(k));if(!S.flags.royal)grantRoyalTroops();log('모든 스토리 클리어 처리');break;
+    case'unlock':storyIds().forEach(id=>{if(!S.clears[id])S.clears[id]=1});if(typeof tierClears==='function'){[...new Set(CHAPTERS.map(c=>chJang(c)))].forEach(j=>{for(const t of [1,2]){const C=tierClears(j,t);jangStory(j).forEach(id=>{if(!C[id])C[id]=1})}})}if(!S.flags.troops)grantMilitia();['hayun','yul'].forEach(k=>joinGen(k));if(!S.flags.royal)grantRoyalTroops();log('모든 스토리 클리어 처리 (초보·숙련자·마스터 모두)');break;
     case'story':{const N=storyIds().length;const k=Math.max(0,Math.min(N,isNaN(n)?0:n));storyIds().forEach((id,i)=>{if(i<k)S.clears[id]=S.clears[id]||1;else delete S.clears[id]});
       if(k>=2&&!S.flags.troops)grantMilitia();if(k>=6)joinGen('hayun');if(k>=8)joinGen('yul');if(k>=12&&!S.flags.royal)grantRoyalTroops();viewCh=null;log('스토리 진행 = '+k+'/'+N);break}
     case'clears':CHAPTERS.flatMap(c=>c.side).forEach(id=>S.clears[id]=isNaN(n)?0:n);log('보조 전투 클리어 횟수 = '+n);break;
