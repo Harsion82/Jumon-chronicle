@@ -41,17 +41,31 @@ const BQ_PEN={
  seal:{n:'봉인',d:'12초 동안 기술 봉인 · 공격력 50% 감소',c:'#b07aff'},
 };
 const qEasy=()=>!!(S&&S.qte===1);
+function bqPenTxt(C){const h=(qEasy()?.5:1)*(C.mid?.5:1),tm=(qEasy()?.6:1)*(C.mid?.5:1),r=x=>Math.round(x*10)/10;
+  return {crush:`부대 전체가 체력의 ${Math.round(80*h)}% 피해`,petrify:`${r(10*tm)}초 동안 굳어 움직이지 못하고, 지속 피해 + 받는 피해 ${Math.round(30*h)}% 증가`,
+    poison:`${r(12*tm)}초 동안 매초 체력 ${r(4*h)}%씩 깎임`,seal:`${r(12*tm)}초 동안 기술 봉인 · 공격력 ${Math.round(50*h)}% 감소`}[C.pen]}
+/* 중간 대장 기술: 병종 성격에 따라 */
+const BQ_MID={melee:[{sk:'맹렬한 내려치기',g:'swipe',pen:'crush'},{sk:'회오리 베기',g:'rhythm',pen:'crush'}],cav:[{sk:'돌격',g:'swipe',pen:'crush'},{sk:'짓밟기',g:'target',pen:'crush'}],
+  ranged:[{sk:'집중 사격',g:'target',pen:'poison'},{sk:'독화살 세례',g:'rhythm',pen:'poison'}],caster:[{sk:'저주 주문',g:'stroke',pen:'petrify'},{sk:'홀림 주술',g:'simon',pen:'seal'}],
+  healer:[{sk:'홀림 주술',g:'simon',pen:'seal'},{sk:'결박 부적',g:'stroke',pen:'petrify'}],mon:[{sk:'광폭',g:'rhythm',pen:'crush'},{sk:'사나운 포효',g:'simon',pen:'seal'}]};
+function bqMidSkill(u){const c=CLS[u.cls]||{};let k=u.mon?'mon':c.kind==='healer'?'healer':c.kind==='ranged'?((c.proj==='orb'||c.proj==='fire')?'caster':'ranged'):(c.spd>=100?'cav':'melee');
+  if(u.gen)k='melee';const L=BQ_MID[k];let h=0;for(const ch of String(u.bossName||u.cls))h=(h*31+ch.charCodeAt(0))|0;return L[Math.abs(h)%L.length]}
+function bqMidLv(){const id=W&&W.bid;const ch=CHAPTERS.find(c=>(c.story||[]).includes(id)||(c.side||[]).includes(id));return ch&&ch.jang>=2?2:1}
 
 /* ---------- 언제 나오나 ---------- */
 const _updateBQ=update;update=function(dt){_updateBQ(dt);try{bqTick(dt)}catch(e){console.error(e)}};
 function bqTick(dt){if(!W||W.over)return;
   /* 벌칙 지속 효과 */
   for(const u of W.units){if(u.dead||u.team!==0)continue;
-    if(u.qPetT>0){u.qPetT-=dt;u.hp-=u.maxhp*(qEasy()?.012:.025)*dt;if(u.qPetT<=0){u.filt=u.qFilt0;u.qFilt0=undefined}}
-    if(u.qPsnT>0){u.qPsnT-=dt;u.hp-=u.maxhp*(qEasy()?.02:.04)*dt;if(Math.random()<dt*3)W.fx.push({k:'heal',x:u.x+(Math.random()-.5)*20,y:u.y-20,t:.1,c:'#7ad04a'})}
+    if(u.qPetT>0){u.qPetT-=dt;u.hp-=u.maxhp*.025*(u.qHalf||1)*dt;if(u.qPetT<=0){u.filt=u.qFilt0;u.qFilt0=undefined}}
+    if(u.qPsnT>0){u.qPsnT-=dt;u.hp-=u.maxhp*.04*(u.qHalf||1)*dt;if(Math.random()<dt*3)W.fx.push({k:'heal',x:u.x+(Math.random()-.5)*20,y:u.y-20,t:.1,c:'#7ad04a'})}
     if(u.qSealT>0)u.qSealT-=dt;
     if((u.qPetT>0||u.qPsnT>0)&&u.hp<=0){if(u.gen)u.hp=1;else kill(u,W.boss)}else if(u.gen&&u.hp<1&&(u.qPetT>0||u.qPsnT>0))u.hp=1}
-  const C=BQ[W.bid];if(!C||W.qteOn)return;const B=W.boss;if(!B||B.dead||!B.boss)return;
+  if(W.qteOn)return;
+  /* 중간 대장(적 대장): 체력 60% 아래에서 한 번 — 효과는 막 보스의 절반 */
+  if(W.time>=(W.qMidCd||0))for(const u of W.units){if(u.dead||u.team!==1||!u.boss||u.qDone||u.hp>u.maxhp*.6)continue;if(BQ[W.bid]&&u===W.boss)continue;
+    u.qDone=1;W.qMidCd=W.time+20;bqStart(u,bqMidSkill(u),bqMidLv(),true);return}
+  const C=BQ[W.bid];if(!C)return;const B=W.boss;if(!B||B.dead||!B.boss)return;
   const q=W.qte||(W.qte={n:0,wait:0});const p=(B.bp&&B.bp.p)||1;
   let want=0;if(q.n===0&&B.hp<=B.maxhp*.88)want=1;else if(q.n===1&&p>=2)want=2;else if(q.n===2&&p>=3)want=3;
   if(!want){q.wait=0;return}
@@ -62,28 +76,28 @@ for(const fn of ['useSkill','useSkill2','useUlt']){if(typeof window[fn]!=='funct
   window[fn]=function(u,...a){if(u&&u.team===0&&(u.qSealT>0||u.qPetT>0))return false;return o.call(this,u,...a)}}
 
 /* ---------- 시작 · 결과 ---------- */
-function bqStart(B,C,lv){W.qteOn=true;const G=BQ_GAME[C.g],P=BQ_PEN[C.pen];
+function bqStart(B,C,lv,mid){if(mid)C=Object.assign({},C,{mid:1});W.qteOn=true;const G=BQ_GAME[C.g],P=BQ_PEN[C.pen];
   pushText(B.x,B.y-130,`⚠ ${C.sk}`,'#ff6a4a',1);W.shake=.5;sfx('ult');
   /* 시험(자동 전투) 중에는 바로 결과 */
   if(window.__QTE_AUTO){bqEnd(B,C,window.__QTE_AUTO==='win');return}
   paused=true;const ov=bqOverlay();
   const bn=(B.bossName||B.name||'보스');
-  ov.innerHTML=`<div class="bq-in"><div class="bq-warn">⚠ ${esc(bn)}의 필살기</div><div class="bq-sk">「${esc(C.sk)}」</div>
-    <div class="bq-g">${G.ic} ${G.n} <span>${lv}/3</span></div><div class="bq-d">${G.d}</div>
-    <div class="bq-pen" style="color:${P.c}">실패하면 <b>${P.n}</b> — ${P.d}${qEasy()?' (쉬움: 절반)':''}</div><div class="bq-cnt">준비</div></div>`;
+  ov.innerHTML=`<div class="bq-in"><div class="bq-warn">⚠ ${C.mid?'적 대장 ':''}${esc(bn)}의 ${C.mid?'대장 기술':'필살기'}</div><div class="bq-sk">「${esc(C.sk)}」</div>
+    <div class="bq-g">${G.ic} ${G.n} <span>${C.mid?'대장 · 벌칙 절반':lv+'/3'}</span></div><div class="bq-d">${G.d}</div>
+    <div class="bq-pen" style="color:${P.c}">실패하면 <b>${P.n}</b> — ${bqPenTxt(C)}</div><div class="bq-cnt">준비</div></div>`;
   ov.classList.add('on');let c=3;const cnt=ov.querySelector('.bq-cnt');
   const tick=()=>{if(c>0){cnt.textContent=c;sfx('click');c--;setTimeout(tick,520)}else{BQ_RUN[C.g](ov,lv,ok=>bqResult(ov,B,C,ok))}};setTimeout(tick,700)}
 function bqResult(ov,B,C,ok){sfx(ok?'lvup':'hit');
-  ov.innerHTML=`<div class="bq-in"><div class="bq-res ${ok?'ok':'no'}">${ok?'✨ 회피 성공!':'💥 실패…'}</div><div class="bq-d">${ok?`「${esc(C.sk)}」을(를) 피했어요`:`${BQ_PEN[C.pen].n} — ${BQ_PEN[C.pen].d}`}</div></div>`;
+  ov.innerHTML=`<div class="bq-in"><div class="bq-res ${ok?'ok':'no'}">${ok?'✨ 회피 성공!':'💥 실패…'}</div><div class="bq-d">${ok?`「${esc(C.sk)}」을(를) 피했어요`:`${BQ_PEN[C.pen].n} — ${bqPenTxt(C)}`}</div></div>`;
   setTimeout(()=>{ov.classList.remove('on');ov.innerHTML='';paused=false;bqEnd(B,C,ok)},900)}
-function bqEnd(B,C,ok){W.qteOn=false;window.__bqLast=ok;if(!W||W.over)return;const allies=W.units.filter(u=>!u.dead&&u.team===0);const half=qEasy()?.5:1;
+function bqEnd(B,C,ok){W.qteOn=false;window.__bqLast=ok;if(!W||W.over)return;const allies=W.units.filter(u=>!u.dead&&u.team===0);const half=(qEasy()?.5:1)*(C.mid?.5:1),tm=(qEasy()?.6:1)*(C.mid?.5:1);
   if(ok){pushText(B.x,B.y-120,'회피!','#8affc0',1);for(const u of allies)if(u.gen)W.fx.push({k:'ring',x:u.x,y:u.y-10,t:0,c:'#8affc0',r:60});return}
   const P=C.pen;W.shake=1;W.fx.push({k:'ring',x:B.x,y:B.y-10,t:0,c:BQ_PEN[P].c,r:420});pushText(B.x,B.y-120,`${BQ_PEN[P].n}!`,BQ_PEN[P].c,1);
   if(P==='crush'){sfx('hit');for(const u of allies){const d=u.maxhp*.8*half;u.hp-=d;W.texts.length<60&&pushText(u.x,u.y-30,Math.round(d),'#ff5040');if(u.hp<=0){if(u.gen)u.hp=1;else kill(u,B)}else u.hurtT=.3}}
-  else if(P==='petrify'){const t=10*(qEasy()?.6:1);for(const u of allies){u.qPetT=t;if(u.qFilt0===undefined)u.qFilt0=u.filt;u.filt='grayscale(1) brightness(.85) contrast(1.1)';
-    addBuff(u,'spd',-100,t,'petrify');addBuff(u,'aspd',-100,t,'petrify');addBuff(u,'vuln',qEasy()?15:30,t,'petrifyv')}}
-  else if(P==='poison'){const t=12*(qEasy()?.6:1);for(const u of allies){u.qPsnT=t;addBuff(u,'spd',-15,t,'psn')}}
-  else if(P==='seal'){const t=12*(qEasy()?.6:1);for(const u of allies){u.qSealT=t;addBuff(u,'atkPct',qEasy()?-25:-50,t,'qseal')}}}
+  else if(P==='petrify'){const t=10*tm;for(const u of allies){u.qPetT=t;u.qHalf=half;if(u.qFilt0===undefined)u.qFilt0=u.filt;u.filt='grayscale(1) brightness(.85) contrast(1.1)';
+    addBuff(u,'spd',-100,t,'petrify');addBuff(u,'aspd',-100,t,'petrify');addBuff(u,'vuln',30*half,t,'petrifyv')}}
+  else if(P==='poison'){const t=12*tm;for(const u of allies){u.qPsnT=t;u.qHalf=half;addBuff(u,'spd',-15,t,'psn')}}
+  else if(P==='seal'){const t=12*tm;for(const u of allies){u.qSealT=t;addBuff(u,'atkPct',-50*half,t,'qseal')}}}
 if(typeof DB_GLYPH!=='undefined')Object.assign(DB_GLYPH,{petrify:'🗿',petrifyv:'🗿',qseal:'🔒',psn:'🧪'});
 const _isBadBQ=typeof isBad==='function'?isBad:null;
 
