@@ -35,10 +35,14 @@ Object.assign(BGM_FILES,{pigpen:'bgm_pigpen',gobfield:'bgm_gobfield'});
 const EVMAP={pig:()=>IMG.m_pigpen&&GRIDS.m_pigpen?['m_pigpen','pigpen']:['m_farm','farmGate'],gob:()=>IMG.m_gobfield&&GRIDS.m_gobfield?['m_gobfield','gobfield']:['m_caveent','caveentSW']};
 BATTLES.ev_pig={name:'비밀의 돼지우리',map:'m_farm',start:'farmGate',enemyLv:1,side:true,event:'pig',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
 BATTLES.ev_gob={name:'도깨비 방망이 수련터',map:'m_caveent',start:'caveentSW',enemyLv:1,side:true,event:'gob',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
-/* 이벤트 던전은 2장 3막 「마루 할머니 구출」(b3_5)을 깨면 열림 — 어느 게임 난도에서 깼든 */
-const EV_OPEN_ID='b3_5';
-function evUnlocked(){if(!S)return false;const real=(typeof TV_REAL!=='undefined'&&TV_REAL)||S.clears||{};if(real[EV_OPEN_ID])return true;
-  const J=S.jtc||{};for(const j in J)for(const t in J[j])if(J[j][t]&&J[j][t][EV_OPEN_ID])return true;return false}
+/* 이벤트 던전 열림 — 어느 게임 난도에서 깼든
+   · 도깨비 방망이 수련터(경험치): 2장 3막 「마루 할머니 구출」(b3_5)
+   · 비밀의 돼지우리(장비·금화): 2장을 끝내면(b10_10) — 가챠가 생겨서 장비 이벤트는 늦게 */
+const EV_OPEN_ID='b3_5',EV_PIG_ID='b10_10';
+function evCleared(id){if(!S)return false;const real=(typeof TV_REAL!=='undefined'&&TV_REAL)||S.clears||{};if(real[id])return true;
+  const J=S.jtc||{};for(const j in J)for(const t in J[j])if(J[j][t]&&J[j][t][id])return true;return false}
+function evUnlocked(){return evCleared(EV_OPEN_ID)}
+function evPigOpen(){return evCleared(EV_PIG_ID)}
 function evLv(){let m=1;PARTY.forEach(k=>m=Math.max(m,S.gens[k].lv));return Math.min(120,m)}
 
 /* ---------- 들어가기 ---------- */
@@ -46,11 +50,11 @@ function startEvent(kind){const id='ev_'+kind;const d=BATTLES[id];const [mp,st]=
 hide('mapui');hide('modal');beginBattle(id)}
 function openEventPick(){const box=$('modalBox');
   box.innerHTML=`<div class="picker evpick"><h3>🎪 이벤트 전장</h3><div class="dim small">적 레벨은 지금 부대의 최고 레벨(Lv${evLv()})에 맞춰져요. 여기서는 쓰러져도 무덤에 가지 않고, 나오면 모두 원래대로 돌아와요.</div>
-    <div class="evcards"><button class="evc" data-ev="pig"><b>🐷 비밀의 돼지우리</b><small>할버드 돼지 떼 · 10웨이브 · 돼지왕</small><span>아이템 약 3배 · 모든 장비가 나옴<br>✨ 드물게 황금돼지 (유니크 이상 확정)<br>경험치는 적게</span></button>
+    <div class="evcards"><button class="evc ${evPigOpen()?'':'evlock'}" data-ev="pig" ${evPigOpen()?'':'disabled'}><b>🐷 비밀의 돼지우리</b><small>할버드 돼지 떼 · 10웨이브 · 돼지왕</small><span>${evPigOpen()?'아이템 약 3배 · 모든 장비가 나옴<br>✨ 드물게 황금돼지 (유니크 이상 확정)<br>경험치는 적게':'🔒 2장을 끝내면 열려요'}</span></button>
     <button class="evc" data-ev="gob"><b>👹 도깨비 방망이 수련터</b><small>150초 · 연속 처치 콤보 · 황금 도깨비</small><span>경험치 많이 (이야기 전투 약 4배) · 골드 조금<br>아이템은 안 나옴</span></button></div>
     <div class="btnrow"><button id="evx">닫기</button></div></div>`;show('modal');$('evx').onclick=()=>hide('modal');
-  box.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{sfx('click');startEvent(b.dataset.ev)})}
-const _showMapEV=showMap;showMap=function(...a){const r=_showMapEV(...a);try{if(evUnlocked()&&S.flags&&!S.flags.evOpenMsg){S.flags.evOpenMsg=1;saveGame();setTimeout(()=>toast('🎪 이벤트 던전이 열렸어요! 지도의 이벤트 버튼을 눌러 보세요'),700)}const M=$('mapui');if(M&&evUnlocked()&&!M.querySelector('#evBtn')){const b=document.createElement('button');b.id='evBtn';b.textContent='🎪 이벤트 전장';
+  box.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{if(b.dataset.ev==='pig'&&!evPigOpen()){toast('비밀의 돼지우리는 2장을 끝내면 열려요');return}sfx('click');startEvent(b.dataset.ev)})}
+const _showMapEV=showMap;showMap=function(...a){const r=_showMapEV(...a);try{if(evUnlocked()&&S.flags&&!S.flags.evOpenMsg){S.flags.evOpenMsg=1;saveGame();setTimeout(()=>toast('🎪 이벤트 던전 「도깨비 방망이 수련터」가 열렸어요! 경험치를 많이 받아요'),700)}else if(evPigOpen()&&S.flags&&!S.flags.evPigMsg){S.flags.evPigMsg=1;saveGame();setTimeout(()=>toast('🐷 이벤트 던전 「비밀의 돼지우리」가 열렸어요! 장비가 많이 나와요'),700)}const M=$('mapui');if(M&&evUnlocked()&&!M.querySelector('#evBtn')){const b=document.createElement('button');b.id='evBtn';b.textContent='🎪 이벤트 전장';
   b.onclick=e=>{e.stopPropagation();sfx('click');openEventPick()};M.appendChild(b)}}catch(e){console.error(e)}return r};
 
 /* ---------- 전투 시작 ---------- */
@@ -173,3 +177,5 @@ const _openEventPickTK=openEventPick;openEventPick=function(){_openEventPickTK()
   if(b)b.insertAdjacentHTML('beforeend',`<br><b class="gobtk" style="color:${T.n?'#9fe7ff':'#ff9a9a'}">⚡ ${gobTkText()}</b><br><small class="dim">이야기·보조 전투 승리 +1 · 1시간마다 +1 · 최대 ${GOB_MAX}</small>`);
   const c=document.querySelector('.evc[data-ev="gob"]');if(c&&!T.n)c.style.opacity=.55};
 const _battleRewardsTK=battleRewards;battleRewards=function(win){const rep=_battleRewardsTK(win);try{if(win&&W&&!W.ev){const T=gobTk();if(T.n<GOB_MAX){T.n++;if(T.n>=GOB_MAX)T.t=Date.now();rep.drops.push('⚡ 수련 기운 +1 ('+T.n+'/'+GOB_MAX+')');saveGame()}}}catch(e){}return rep};
+
+(function(){const st=document.createElement('style');st.textContent='.evc.evlock{opacity:.5;filter:grayscale(.7);cursor:not-allowed}';document.head.appendChild(st)})();
