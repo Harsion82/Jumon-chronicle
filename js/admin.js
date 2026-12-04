@@ -162,7 +162,7 @@ function openGenPick(){
   const p=$('admin');const keys=Object.keys(JOIN).filter(k=>GEN[k]);
   const card=k=>{const g=GEN[k];const has=!!S.gens[k];const pt=g.img?('assets/p_'+(g.img.replace(/^g_/,''))+'.jpg'):'';
     const im=typeof ATL!=='undefined'&&ATL.has(pt)?`<img src="${ATL.tag(pt)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px">`:'';
-    return `<button class="adgen${has?' on':''}" data-k="${k}" ${has?'disabled':''}>${im}<span><b>${g.name}</b><small>${g.title||''}${has?' · 이미 합류':''}</small></span></button>`};
+    return `<button class="adgen${has?' on':''}" data-k="${k}" ${has?'disabled':''}>${im}<span><b>${g.name}</b><small>${g.hire?'🎲 모시는 장수 · ':''}${g.title||''}${has?' · 이미 합류':''}</small></span></button>`};
   p.innerHTML=`<div class="box wide"><h3>장수 영입 <span class="dim small">누르면 바로 합류해요 (레벨은 주원·세라·연화 평균)</span></h3>
    <style>.adgen{display:inline-flex;align-items:center;gap:8px;margin:4px;padding:5px 10px;font-size:13px;text-align:left}.adgen span{display:flex;flex-direction:column}.adgen small{opacity:.65;font-size:10px}.adgen.on{opacity:.45}</style>
    <div class="btnrow" style="justify-content:flex-start"><button id="adGenAll">아직 안 온 장수 전부</button></div>
