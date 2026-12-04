@@ -538,9 +538,9 @@ function openPicker(k,slot){
   const box=$('modalBox');
   const curIt=itemOf(cur);
   box.innerHTML=`<div class="picker"><h3>${GEN[k].name} — ${slotName[slot]}</h3>
-   ${curIt?`<div class="pkcur">${iconHTML(invItem(cur).id,36)}<span><small>지금 착용</small><b style="color:${GRADE_COLOR[curIt.grade]}">${esc(curIt.name)}</b><small>${esc(modText(curIt.mods))}</small></span></div>`:''}
+   ${curIt?`<div class="pkcur">${iconHTML(invItem(cur).id,36)}<span><small>지금 착용 · Lv${curIt.req||curIt.ilvl||1}</small><b style="color:${GRADE_COLOR[curIt.grade]}">${esc(curIt.name)}</b><small>${esc(modText(curIt.mods))}</small></span></div>`:''}
    <div class="list">${list.length?list.map(i=>{const it=ITEMS[i.id];
-    return`<button class="pkrow" data-uid="${i.uid}">${iconHTML(i.id,36)}<span><b style="color:${GRADE_COLOR[it.grade]}">${esc(it.name)}</b> <span class="tag">${GRADE[it.grade]}</span>
+    return`<button class="pkrow" data-uid="${i.uid}">${iconHTML(i.id,36)}<span><b style="color:${GRADE_COLOR[it.grade]}">${esc(it.name)}</b> <span class="tag">${GRADE[it.grade]} · Lv${it.req||it.ilvl||1}</span>
       <small>${esc(modText(it.mods))}</small><small class="diff">${eqDiff(k,slot,i.uid)}</small></span></button>`}).join(''):'<div class="dim">착용할 수 있는 남는 장비가 없어요. 장터에서 사거나 다른 인물의 장비를 먼저 해제하세요.</div>'}</div>
    <div class="btnrow">${cur?'<button id="pkNone">해제</button>':''}<button id="pkClose">닫기</button></div></div>`;
   show('modal');

@@ -32,7 +32,7 @@ const GV_GROUP=f=>{const sp=f.spirit;const r1=v=>Math.round((v||0)*10)/10;
   {n:'방어',c:'#8fd0ff',rows:[['체력',Math.round(f.hp),1],['물리방어력',r1(f.def)],['정령방어력',r1(f.mdef)],['회피',Math.round(f.eva||0)],['치명타 저항',r1(f.critRes)+'%']]},
   {n:'치명 · 기타',c:'#ffe07a',rows:[['치명타율',(f.crit||0).toFixed(1)+'%'],['치명타 피해',Math.round(f.critDmg)+'%'],['재사용 감소',r1(f.cdr)+'%'],['이동속도',Math.round(f.spd)]]}]};
 function gvEqSlot(k,sl){const g=S.gens[k];const uid=g.eq[sl];const it=itemOf(uid);
-  return`<button class="eqslot gvslot ${it?'full':''}" data-act="pick" data-slot="${sl}" ${it?`style="--gc:${GRADE_COLOR[it.grade]}"`:''}><span class="sl">${slotName[sl]}</span>
+  return`<button class="eqslot gvslot ${it?'full':''}" data-act="pick" data-slot="${sl}" ${it?`style="--gc:${GRADE_COLOR[it.grade]}"`:''}><span class="sl">${slotName[sl]}${it?` <i class="eqlv">Lv${it.req||it.ilvl||1}${it.enh?` · +${it.enh}`:""}</i>`:""}</span>
     ${it?`${iconHTML(invItem(uid).id,40)}<span class="en"><b style="color:${GRADE_COLOR[it.grade]}">${esc(it.name)}</b><small>${esc(modText(it.mods))}</small></span>`
       :`<span class="empty">＋</span><span class="en dim">비어 있음<small>눌러서 장착</small></span>`}</button>`}
 function gvEqSum(k){const g=S.gens[k],M={};for(const s in g.eq){const it=itemOf(g.eq[s]);if(it)addMods(M,it.mods)}
@@ -92,7 +92,7 @@ const _viewGenGV=viewGen;viewGen=function(){if(CT.gview==='skill')return _viewGe
 .gvattr .an{font-size:16px;color:#ddd}.gvattr.hi .an{color:var(--gold)}.gvattr .av{font-weight:bold;text-align:right}
 .gvattr .ab{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}.gvattr .ab i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#ffd24a)}
 .gvattr small{font-size:11px;opacity:.65;line-height:1.3}
-.gveq{display:flex;flex-direction:column}.gvsum{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px;flex:1}
+.gveq{display:flex;flex-direction:column}.gvslot .eqlv{font-style:normal;font-size:11px;padding:1px 6px;margin-left:4px;border-radius:8px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#ffe9a8}.gvsum{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px;flex:1}
 .gvgh2{font-size:12px;opacity:.7}.chip.gvq{background:rgba(232,196,106,.14);color:#ffe3a0}.gvbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;justify-content:flex-end}
 .who{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.who i{font-style:normal;font-size:10.5px;padding:0 6px;border-radius:8px;line-height:17px}
 .who .wg{background:rgba(232,196,106,.18);color:#ffe3a0;border:1px solid rgba(232,196,106,.45)}
