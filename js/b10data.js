@@ -355,3 +355,23 @@ const _battleRewardsB10=battleRewards;battleRewards=function(win){const id=W&&W.
   if(win&&first&&B10_GIFT[id]){B10_GIFT[id].forEach(it=>{grantItem(it);rep.drops.push('★ '+ITEMS[it].name)});saveGame()}
   if(win&&B10_CONS[id]&&(first||BATTLES[id].side)){for(const k in B10_CONS[id]){if(!CONS[k])continue;S.cons[k]=(S.cons[k]||0)+B10_CONS[id][k];rep.drops.push(`${CONS[k].name} ×${B10_CONS[id][k]}`)}saveGame()}return rep};
 window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITEM.b10_10='r_b10_plume'}catch(e){}});
+
+/* ---------- 대화 중 영상: ['@video','파일이름'] — assets/vid/<이름>.mp4, 소리 끔, 화면을 누르거나 「넘기기」로 건너뜀 ---------- */
+(function(){const st=document.createElement('style');st.textContent=`
+#dlgVid{position:fixed;inset:0;z-index:9500;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s}
+#dlgVid.on{opacity:1}#dlgVid video{position:static!important;width:100%;height:100%;object-fit:contain;background:#000}
+#dlgVid .vskip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:8px 14px;font-size:14px;border-radius:8px;border:1px solid #d8b060;background:rgba(20,12,6,.7);color:#ffe6b0}`;document.head.appendChild(st)})();
+function playDlgVideo(name,done){let ended=false;const box=document.createElement('div');box.id='dlgVid';
+  box.innerHTML=`<video muted playsinline preload="auto" poster="assets/vid/${name}.jpg?v=1" src="assets/vid/${name}.mp4?v=1"></video><button class="vskip">넘기기 ▶</button>`;
+  document.body.appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));const v=box.querySelector('video');v.muted=true;
+  const fin=()=>{if(ended)return;ended=true;box.classList.remove('on');setTimeout(()=>{box.remove();done&&done()},450)};
+  v.addEventListener('ended',fin);v.addEventListener('error',fin);box.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault()});
+  box.querySelector('.vskip').addEventListener('pointerdown',e=>{e.stopPropagation();fin()});
+  const p=v.play();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{if(!ended&&v.paused&&v.currentTime===0)fin()},4000);setTimeout(fin,30000)}
+const _nextLineVid=nextLine;nextLine=function(){if(window.__VID_ON)return;
+  while((typeof dlgTyping==='undefined'||!dlgTyping)&&dlgQueue.length&&dlgQueue[0][0]==='@sfx'&&dlgQueue.some(l=>l[0]==='@video')){const L=dlgQueue.shift();try{sfx(L[1])}catch(e){}}
+  if((typeof dlgTyping==='undefined'||!dlgTyping)&&dlgQueue.length&&dlgQueue[0][0]==='@video'){
+    if(window.__VID_ON)return;const L=dlgQueue.shift();window.__VID_ON=true;$('dialog').style.visibility='hidden';
+    playDlgVideo(L[1],()=>{window.__VID_ON=false;$('dialog').style.visibility='';nextLine()});return}
+  if(window.__VID_ON)return;return _nextLineVid()};
+(function(){const p=BATTLES.b10_10.post;const i=p.findIndex(l=>l[0]==='sys'&&/^새벽\. 강 건너 언덕/.test(l[1]));if(i>0)p.splice(i,0,['@video','vid_b10_end'])})();
