@@ -100,7 +100,13 @@ const _iconOfL=iconOf;iconOf=function(id){const it=ITEMS[id];if(it&&it.icon)retu
   if(it&&it.dyn&&it.slot==='armor')return['icons_a',Math.min(4,it.grade-1),AROW[it.type]];return _iconOfL(id)};
 
 /* ---------- 떨어뜨리기 ---------- */
-function rollGrade(boss){const r=Math.random()*100,b=boss?2:1;if(r<.4*b)return 5;if(r<2*b)return 4;if(r<12*b)return 3;if(r<40)return 2;return 1}
+/* 드랍 등급 (2026-12-05 짱쌤): 일반 전투 전설 0.01% · 유니크 0.1% · 레어 15% · 희귀 35% · 노멀 나머지
+   막 보스·중간 보스 전투(보스 무리가 있는 전투): 전설 1% · 유니크 3% · 레어 15% · 희귀 36% · 노멀 나머지
+   (전투 난도·적 규모·게임 난도는 여러 번 굴려 높은 것을 고르는 방식으로 그 위에 더해짐) */
+function rollIsBoss(boss){try{return !!(boss||(W&&W.def&&(W.def.win==='boss'||(typeof ACT_BOSS!=='undefined'&&ACT_BOSS.has(W.bid))||(W.def.groups||[]).some(g=>g.boss))))}catch(e){return !!boss}}
+function rollGrade(boss){const r=Math.random()*100;
+  if(rollIsBoss(boss)){if(r<1)return 5;if(r<4)return 4;if(r<19)return 3;if(r<55)return 2;return 1}
+  if(r<.01)return 5;if(r<.11)return 4;if(r<15.11)return 3;if(r<50.11)return 2;return 1}
 function randomSlotType(){const r=Math.random();const own=Math.random()<.75;
   if(r<.45){const t=own?GEN[rnd(PARTY)].wtype:rnd(Object.keys(WTYPES));return['weapon',t]}
   if(r<.8){const t=own?GEN[rnd(PARTY)].atype:rnd(Object.keys(ATYPES));return['armor',t]}

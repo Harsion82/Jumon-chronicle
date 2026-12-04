@@ -36,9 +36,9 @@ const EVMAP={pig:()=>IMG.m_pigpen&&GRIDS.m_pigpen?['m_pigpen','pigpen']:['m_farm
 BATTLES.ev_pig={name:'비밀의 돼지우리',map:'m_farm',start:'farmGate',enemyLv:1,side:true,event:'pig',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
 BATTLES.ev_gob={name:'도깨비 방망이 수련터',map:'m_caveent',start:'caveentSW',enemyLv:1,side:true,event:'gob',groups:[],win:'event',objective:'',gold:1,bgm:'battle'};
 /* 이벤트 던전 열림 — 어느 게임 난도에서 깼든
-   · 도깨비 방망이 수련터(경험치): 2장 3막 「마루 할머니 구출」(b3_5)
+   · 도깨비 방망이 수련터(경험치): 1장 1막 3전투 「약초 할머니 호위」(a1_3)
    · 비밀의 돼지우리(장비·금화): 2장을 끝내면(b10_10) — 가챠가 생겨서 장비 이벤트는 늦게 */
-const EV_OPEN_ID='b3_5',EV_PIG_ID='b10_10';
+const EV_OPEN_ID='a1_3',EV_PIG_ID='b10_10';
 function evCleared(id){if(!S)return false;const real=(typeof TV_REAL!=='undefined'&&TV_REAL)||S.clears||{};if(real[id])return true;
   const J=S.jtc||{};for(const j in J)for(const t in J[j])if(J[j][t]&&J[j][t][id])return true;return false}
 function evUnlocked(){return evCleared(EV_OPEN_ID)}

@@ -19,7 +19,7 @@ function stGroups(tab,B){const one=s=>[...B.querySelectorAll(s)];
       return[{k:'info',l:'📜 정보 · 기술',e:cs.filter(c=>!tree.includes(c))},{k:'tree',l:'🌳 스킬 나무',e:tree}]}
     case'bag':return[{k:'eq',l:'🛡 장비',e:stCards(B,/^장비/)},{k:'cons',l:'🧪 소모품',e:stCards(B,/^소모품/)},{k:'quick',l:'⌨ 전투 단축 칸',e:stCards(B,/전투 단축/)}];
     case'codex':return[...B.children].filter(c=>c.classList.contains('card')).map((c,i)=>{const t=(c.querySelector(':scope>.ct')||{}).textContent||'';
-      const m=t.match(/(\d+)막/);return{k:'c'+i,l:/유니크|전설/.test(t)?'💎 유니크 · 전설':/적 도감/.test(t)?`👹 적 ${m?m[1]+'막':''}`:/기록/.test(t)?'📖 기록':t.slice(0,8),e:[c]}});
+      const m=t.match(/(\d+)막/);return{k:'c'+i,l:/^🏆|업적/.test(t)&&!/유니크 ·/.test(t)?'🏆 업적':/도움말/.test(t)?'📖 도움말':/유니크|전설/.test(t)?'💎 유니크 · 전설':/적 도감/.test(t)?`👹 적 ${m?m[1]+'막':''}`:/기록/.test(t)?'📖 기록':t.slice(0,8),e:[c]}});
     case'save':return[{k:'slot',l:'💾 저장 슬롯',e:stCards(B,/저장 슬롯/)},{k:'auto',l:'⏱ 자동 저장',e:stCards(B,/자동 저장/)},{k:'code',l:'🔑 저장 코드',e:stCards(B,/저장 코드/)}];
   }return null}
 function applySubtabs(){const B=$('cBody');if(!B||$('castle').classList.contains('hidden'))return;
