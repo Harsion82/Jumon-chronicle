@@ -91,6 +91,19 @@ const FEM={
   tree:[['쌍검',[['칼날 벼리기',{atkPct:3}],['두 손',{aspd:2}],['엇베기 강화',{skillDmg:8}],['급소',{critDmg:6}],['쌍검의 바람',{atkPct:4,aspd:3}]],[['손목',{aspd:1}],['발놀림',{eva:1}],['노림',{crit:1}],['연속 베기',{skillDmg:4}],['칼바람','nova','s1',8,{r:105,d:56}]]],
         ['산바람',[['가벼운 발',{spd:2}],['안개',{eva:2}],['걸음 강화',{skill2Dmg:10}],['숨기',{crit:3}],['하늬바람',{spd:4,eva:4}]],[['바람결',{spd:1}],['그림자',{eva:1}],['파고들기',{crit:1}],['끝내기',{execute:2}],['바람 걸음','blink','s2',9,{d:58}]]],
         ['척후',[['길 찾기',{acc:2}],['발자국',{goldBonus:3}],['매복 읽기',{dmgRed:2}],['척후대',{squadAtk:3}],['산의 눈',{acc:3,squadAtk:4}]],[['나무 타기',{eva:1}],['산나물',{regen:1}],['낌새',{dmgRed:1}],['신호',{squadAtk:2}],['산안개 장막','barrier','uB',15,{v:20,t:5,r:0,eva:20}]]]]},
+ /* 강호 — 2장 8막 「범의 결투」 합류 (이름은 FEM이지만 같은 틀을 씀) */
+ gangho:{p:'gh',gen:{name:'강호',title:'범 부족의 도끼',hp:1150,atk:31,def:11,rng:50,cd:1.0,spd:86,kind:'melee',skill:'cleave',skillName:'범 발톱 도끼질',skillCd:8,wtype:'sword',atype:'leather',acc:96,eva:7,scale:1.18},
+  s2:{k:'tempo',name:'범의 포효',cd:13,desc:'포효로 주변 적을 3초 도발하고, 주변 아군 8초간 공격력 +15%'},
+  nsk:[{k:'thrust',name:'박치기 돌진',desc:'머리를 숙이고 들이받아 앞의 적을 꿰뚫음'},{k:'roar',name:'범 가죽 두르기',desc:'범 가죽을 두르고 으르렁 — 주변 적의 눈길을 끌어옴'}],
+  pas:[{name:'범의 피',mods:{lifesteal:3,atkPct:2},d:'체력이 절반 아래면 공격력 +15%'},{name:'사냥꾼의 눈',mods:{crit:3,critDmg:4},d:'눈밭에서 짐승의 숨결까지 읽는다'},{name:'형제의 맹세',mods:{hpPct:3,dmgRed:2},d:'곰 부족과 범 부족 — 도끼와 언월도의 맹세'}],
+  ae:[96,7],grow:'bruiser',st:{str:6,agi:3,vit:4,wis:1,spi:1,luk:1},join:{w:'w_sword1',a:'a_leather1',troops:['sword','sword','heavy','archer']},
+  alias:{ghfury:['frenzy','산군의 분노','산군의 혼이 깃들어 공격속도·공격력이 크게 오름'],ghaxe:['pierce','돌아오는 도끼','던진 도끼가 한 줄의 적을 꿰뚫고 돌아옴']},
+  tru:{name:'진·백호의 도끼',cd:54,parts:[['charge',4],['crescent',4]],desc:'백호의 혼과 함께 뛰어들어 — 돌격에 이어 하늘에서 내려찍는 거대한 참격'},
+  fall:{s1:'cleave',s2:'horn',uA:'frenzy',uB:'pierce',n1:'thrust',n2:'roar',tr:'crescent',ex:'cleave'},
+  aura:{lowHp:15},
+  tree:[['도끼',[['도끼날 벼리기',{atkPct:3}],['무거운 손',{armorPen:3}],['도끼질 강화',{skillDmg:8}],['범 발톱',{critDmg:6}],['범 부족의 도끼',{atkPct:4,armorPen:4}]],[['손목',{aspd:1}],['어깨',{atkPct:1}],['급소',{crit:1}],['연속 도끼질',{skillDmg:4}],['도끼 회오리','nova','s1',8,{r:110,d:60}]]],
+        ['범의 피',[['두꺼운 가죽',{hpPct:3}],['버티기',{lowHpRed:5}],['포효 강화',{skill2Dmg:10}],['피 냄새',{lifesteal:1.5}],['산군의 피',{hpPct:4,lifesteal:2}]],[['털가죽',{def:1}],['숨 고르기',{regen:1}],['물러서지 않음',{lowHpRed:2}],['되갚기',{counter:2}],['범 가죽 장막','barrier','n2',15,{v:22,t:5,r:0,eva:10}]]],
+        ['사냥',[['눈밭 걸음',{spd:2}],['사냥꾼의 눈',{crit:2}],['몰이',{squadAtk:3}],['기다림',{ultCdr:2}],['범 부족 사냥대',{squadAtk:4,crit:3}]],[['발자국',{goldBonus:3}],['몰이꾼',{squadAtk:2}],['덫',{acc:1}],['큰 짐승',{execute:2}],['범의 포효','rally','s2',16,{h:5,a:12,r:240}]]]]},
 };
 (function(){for(const k of Object.keys(FEM)){const L={['g_'+k]:'png',['p_'+k]:'jpg',['pl_'+k]:'jpg',['st_'+k]:'webp'};for(const n in L){if(ASSET_LIST[n])continue;ASSET_LIST[n]=`assets/${n}.${L[n]}`;const im=new Image();im.onload=()=>{IMG[n]=im};im.src=ASSET_LIST[n]}}})();
 (function(){for(const g in FEM){const P=FEM[g];const k='icons_'+P.p;ASSET_LIST[k]=`assets/${k}.png?v=1`;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=ASSET_LIST[k]}})();

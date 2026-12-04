@@ -21,10 +21,14 @@ const PASS_FB={oi:['guard','charge','hold'],mari:['eagle','speed','oath'],hyeopb
   haeryeon:['royalshield','ironwall','cleave'],sol:['pierceshot','wind','dance'],mulgyeol:['sanct','frostguard','echo'],
   dallae:['frenzy','dashstab','slash'],soi:['song','lullaby','talisman'],choa:['anthem','sanct','inferno'],hanui:['speed','follow','spin']};
 const PASS_SHEET={oi:['icons_pa',0],mari:['icons_pa',1],hyeopbo:['icons_pb',0],haeryeon:['icons_pb',1],sol:['icons_pc',0],mulgyeol:['icons_pc',1],
-  dallae:['icons_pd',0],soi:['icons_pd',1],choa:['icons_pe',0],hanui:['icons_pe',1]};   // 전용 패시브 그림(칸 4개 중 앞 3개 = Ⅰ·Ⅱ·Ⅲ)
-['pa','pb','pc','pd','pe'].forEach(x=>{ASSET_LIST['icons_'+x]='assets/icons_'+x+'.png?v=1'});
+  dallae:['icons_pd',0],soi:['icons_pd',1],choa:['icons_pe',0],hanui:['icons_pe',1],gangho:['icons_pf',0]};   // 전용 패시브 그림(칸 4개 중 앞 3개 = Ⅰ·Ⅱ·Ⅲ)
+['pa','pb','pc','pd','pe','pf'].forEach(x=>{ASSET_LIST['icons_'+x]='assets/icons_'+x+'.png?v=1'});
 const _pIconXF=pIconHTML;
 pIconHTML=function(k,i,sz){const P=PASS_SHEET[k];
   if(P&&ASSET_LIST[P[0]])return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;border-radius:50%;margin:0;background-image:url(${ASSET_LIST[P[0]]});background-size:${4*sz}px auto;background-position:-${i*sz}px -${P[1]*sz}px"></i>`;
   const F=PASS_FB[k];if(F&&F[i])return skillIcon(F[i],sz).replace(/border-radius:[^;"]*/,'border-radius:50%').replace('<i class="ico" style="','<i class="ico" style="margin:0;');
   return _pIconXF(k,i,sz)};
+/* 4) 적 대장 카드 초상: 그림판이 늦게 열리면 빈칸으로 남던 것 — 열리는 대로 바꿔 끼움 */
+if(typeof updateFoes==='function'){const _ufXF=updateFoes;updateFoes=function(){_ufXF.apply(this,arguments);
+  try{if(typeof ATL==='undefined')return;const box=$('foes');if(!box)return;box.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('src')||'';const j=s.indexOf('#atl=');if(j<0)return;const k=s.slice(j+5);
+    if(ATL.URLS[k])im.src=ATL.URLS[k];else if(ATL.ensure)try{ATL.ensure(k)}catch(e){}})}catch(e){}}}
