@@ -28,6 +28,7 @@ const BQ={
  b8_10:{sk:'흑요석 저주',g:'stroke',pen:'petrify'},
  b9_10:{sk:'두 얼굴의 가면술',g:'pairs',pen:'seal'},
  b10_10:{sk:'천군만마의 진',g:'br31',pen:'crush'},
+ k1_10:{sk:'흑요석 저주의 춤',g:'simon',pen:'poison'},
 };
 const BQ_GAME={
  stroke:{n:'획순 긋기',ic:'✍',d:'빛나는 점을 1 → 2 → 3… 순서대로 손가락으로 이어 그어요'},
