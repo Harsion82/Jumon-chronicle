@@ -7,7 +7,7 @@
    ===================================================================== */
 (function(){const L={map_b9:'jpg',m_mistpass:'jpg',m_council:'jpg',m_twoface:'jpg',
   bg_mistpass:'jpg',bg_loyalist:'jpg',bg_kingsword:'jpg',bg_council:'jpg',bg_oath:'jpg',
-  g_twoface:'png',p_twoface:'jpg',t_hanumguard:'png',fx_u:'jpg',icons_b9:'png'};
+  g_twoface:'png',p_twoface:'jpg',pl_twoface:'jpg',st_twoface:'webp',t_hanumguard:'png',fx_u:'jpg',icons_b9:'png'};
   for(const k in L){const src=`assets/${k}.${L[k]}`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{IMG[k]=im};im.src=src}})();
 
 /* ---------- 소리 ---------- */
