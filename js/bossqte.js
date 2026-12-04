@@ -97,7 +97,7 @@ function bqStart(B,C,lv,mid){if(mid)C=Object.assign({},C,{mid:1});W.qteOn=true;c
   ov.classList.add('on');let c=3;const cnt=ov.querySelector('.bq-cnt');
   const tick=()=>{if(c>0){cnt.textContent=c;sfx('click');c--;setTimeout(tick,520)}else{BQ_RUN[C.g](ov,lv,ok=>bqResult(ov,B,C,ok),C)}};setTimeout(tick,700)}
 function bqResult(ov,B,C,ok){sfx(ok?'lvup':'hit');
-  ov.innerHTML=`<div class="bq-in"><div class="bq-res ${ok?'ok':'no'}">${ok?'✨ 회피 성공!':'💥 실패…'}</div><div class="bq-d">${ok?`「${esc(C.sk)}」을(를) 피했어요`:`${BQ_PEN[C.pen].n} — ${bqPenTxt(C)}`}</div></div>`;
+  const r2=Q2R[ok?14:15];ov.innerHTML=`<div class="bq-in"><i class="bq-stamp" style="width:${r2[2]*.7}px;height:${r2[3]*.7}px;background-position:-${r2[0]*.7}px -${r2[1]*.7}px"></i><div class="bq-res ${ok?'ok':'no'}">${ok?'회피 성공!':'실패…'}</div><div class="bq-d">${ok?`「${esc(C.sk)}」을(를) 피했어요`:`${BQ_PEN[C.pen].n} — ${bqPenTxt(C)}`}</div></div>`;
   setTimeout(()=>{ov.classList.remove('on');ov.innerHTML='';paused=false;bqEnd(B,C,ok)},900)}
 function bqEnd(B,C,ok){W.qteOn=false;window.__bqLast=ok;if(!W||W.over)return;const allies=W.units.filter(u=>!u.dead&&u.team===0);const half=(qEasy()?.5:1)*(C.mid?.5:1),tm=(qEasy()?.6:1)*(C.mid?.5:1);
   if(ok){pushText(B.x,B.y-120,'회피!','#8affc0',1);for(const u of allies)if(u.gen)W.fx.push({k:'ring',x:u.x,y:u.y-10,t:0,c:'#8affc0',r:60});return}
@@ -124,7 +124,7 @@ function bqLoop(T,draw,finish){const f=()=>{if(T.done)return;const l=T.left();T.
 
 /* ---------- 미니게임 ---------- */
 /* ---------- 그림 ---------- */
-const QI={};(function(){const L={qbg_stroke:'jpg',qbg_rhythm:'jpg',qbg_simon:'jpg',qbg_swipe:'jpg',qbg_target:'jpg',ui_qte:'png',ui_bujeok:'png',ui_qframe:'png'};
+const QI={};(function(){const L={qbg_stroke:'jpg',qbg_rhythm:'jpg',qbg_simon:'jpg',qbg_swipe:'jpg',qbg_target:'jpg',qbg_math:'jpg',qbg_count:'jpg',qbg_cards:'jpg',ui_qte:'png',ui_bujeok:'png',ui_qframe:'png',ui_qte2:'png'};
   for(const k in L){const src=`assets/${k}.${L[k]}?v=1`;ASSET_LIST[k]=src;const im=new Image();im.onload=()=>{QI[k]=im};im.src=src}})();
 /* ui_qte 칸: 0 덩(빨강) 1 따(노랑) 2 쿵(파랑) 3 맞힘 원 · 4 옥구슬 5 빛나는 구슬 6 약점 7 붓 화살표 · 8 금가루 9 붉은 불꽃 10 베기 11 삼족오 · 12 북채 13 장구 14 매듭 15 거울 */
 function qSpr(g,i,x,y,s,rot,a){const im=QI.ui_qte;if(!im)return false;g.save();g.globalAlpha=a==null?1:a;g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,(i%4)*128,Math.floor(i/4)*128,128,128,-s/2,-s/2,s,s);g.restore();return true}
@@ -252,18 +252,30 @@ const BQ_RUN={
     T.msg.textContent=`${k} / ${N}${lv>=2?' · 청동 거울은 누르지 마세요!':''}`},()=>cb(false))},
 };
 
-/* ---------- 버튼 · 카드 그리기 도우미 ---------- */
+/* ---------- 버튼 · 카드 그리기 도우미 (ui_qte2) ----------
+   0 카드 뒷면 1 카드 앞면 2 엽전 3 엽전 더미 · 4 나무 단추 5 눌린 단추 6 옥 단추 7 붉은 칠 단추 · 8 해 9 달 10 범 11 용 · 12 향로 13 주판 14 붉은 인장 15 깨진 접시 */
+const Q2R=[[29,3,101,154],[187,3,106,154],[324,3,152,154],[483,8,154,143],[3,165,154,150],[163,165,154,150],[323,205,154,70],[483,205,154,70],[3,323,153,154],[166,323,147,154],[323,328,154,144],[485,323,149,154],[15,483,130,154],[163,502,154,116],[323,483,154,153],[483,493,154,134]];
+function q2(g,i,x,y,w,h,a){const im=QI.ui_qte2;if(!im)return false;const r=Q2R[i];g.save();g.globalAlpha=a==null?1:a;g.drawImage(im,r[0],r[1],r[2],r[3],x,y,w,h);g.restore();return true}
+function q2c(g,i,cx,cy,s,a){const r=Q2R[i],k=s/Math.max(r[2],r[3]);return q2(g,i,cx-r[2]*k/2,cy-r[3]*k/2,r[2]*k,r[3]*k,a)}
+function q9(g,i,x,y,w,h,c,a){const im=QI.ui_qte2;if(!im)return false;const [sx,sy,sw,sh]=Q2R[i];const d=Math.min(h*.42,w*.42,c*1.1);g.save();g.globalAlpha=a==null?1:a;
+  const X=[sx,sx+c,sx+sw-c,sx+sw],Y=[sy,sy+c,sy+sh-c,sy+sh],DX=[x,x+d,x+w-d,x+w],DY=[y,y+d,y+h-d,y+h];
+  for(let a1=0;a1<3;a1++)for(let b1=0;b1<3;b1++){const sw2=X[a1+1]-X[a1],sh2=Y[b1+1]-Y[b1],dw=DX[a1+1]-DX[a1],dh=DY[b1+1]-DY[b1];if(sw2>0&&sh2>0&&dw>0&&dh>0)g.drawImage(im,X[a1],Y[b1],sw2,sh2,DX[a1],DY[b1],dw,dh)}
+  g.restore();return true}
 function qBtn(g,T,id,label,x,y,w,h,on,col){(T.btns=T.btns||[]).push({id,x,y,w,h,on});const pr=T.press&&T.press.id===id&&performance.now()-T.press.t<140;
-  g.save();g.globalAlpha=on?1:.4;g.fillStyle=pr?'#5a3a18':(col||'#3a2814');g.strokeStyle='#d8b060';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h*.22):g.rect(x,y,w,h);g.fill();g.stroke();
+  const kind=col==='#3a4a18'?6:col==='#4a2a18'?7:(pr?5:4);
+  g.save();g.globalAlpha=on?1:.4;const ok=QI.ui_qte2?q9(g,kind===6||kind===7?kind:(pr?5:4),x,y,w,h,kind>=6?32:34):false;
+  if(!ok){g.fillStyle=pr?'#5a3a18':(col||'#3a2814');g.strokeStyle='#d8b060';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h*.22):g.rect(x,y,w,h);g.fill();g.stroke()}
+  if(kind>=6&&pr){g.fillStyle='rgba(255,230,150,.25)';g.fillRect(x+4,y+4,w-8,h-8)}
   qText(g,label,x+w/2,y+h/2+1,Math.min(h*.42,w*.3),'#ffe6b0');g.restore()}
 function qBtnHit(T,p){for(const b of (T.btns||[]))if(b.on&&p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){T.press={id:b.id,t:performance.now()};return b.id}return null}
-function qCard(g,x,y,w,h,face,txt,sym,red){g.save();g.beginPath();g.roundRect?g.roundRect(x,y,w,h,w*.1):g.rect(x,y,w,h);
-  if(face){g.fillStyle='#f3e2b8';g.fill();g.strokeStyle='#8a5a20';g.lineWidth=3;g.stroke();
-    if(sym!=null&&QI.ui_bujeok){const s=Math.min(w,h)*.86;g.drawImage(QI.ui_bujeok,(sym%3)*128,Math.floor(sym/3)*128,128,128,x+(w-s)/2,y+(h-s)/2,s,s)}
-    if(txt!=null)qText(g,txt,x+w/2,y+h/2+2,Math.min(w*.5,h*.42),red?'#c02020':'#2a1a0a')}
-  else{g.fillStyle='#5a1a14';g.fill();g.strokeStyle='#d8b060';g.lineWidth=3;g.stroke();g.strokeStyle='rgba(216,176,96,.45)';g.lineWidth=1.5;g.strokeRect(x+w*.12,y+h*.1,w*.76,h*.8);qSpr(g,11,x+w/2,y+h/2,Math.min(w,h)*.55,0,.85)}
+function qCard(g,x,y,w,h,face,txt,sym,red,suit){g.save();
+  if(QI.ui_qte2){q2(g,face?1:0,x,y,w,h)}
+  else{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,w*.1):g.rect(x,y,w,h);g.fillStyle=face?'#f3e2b8':'#5a1a14';g.fill();g.strokeStyle=face?'#8a5a20':'#d8b060';g.lineWidth=3;g.stroke();if(!face)qSpr(g,11,x+w/2,y+h/2,Math.min(w,h)*.55,0,.85)}
+  if(face){if(sym!=null&&QI.ui_bujeok){const s=Math.min(w,h)*.78;g.drawImage(QI.ui_bujeok,(sym%3)*128,Math.floor(sym/3)*128,128,128,x+(w-s)/2,y+(h-s)/2,s,s)}
+    if(suit!=null){q2c(g,8+suit,x+w/2,y+h*.62,Math.min(w,h)*.55,.35);q2c(g,8+suit,x+w*.24,y+h*.84,w*.26)}
+    if(txt!=null)qText(g,txt,x+w/2,y+h*(suit!=null?.36:.5)+2,Math.min(w*.5,h*.38),red?'#a01818':'#2a1a0a')}
   g.restore()}
-function qCoin(g,x,y,r,a){g.save();g.globalAlpha=a==null?1:a;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#c8a040';g.fill();g.lineWidth=2;g.strokeStyle='#6a4a10';g.stroke();g.beginPath();g.arc(x,y,r*.78,0,7);g.strokeStyle='rgba(90,60,10,.6)';g.stroke();
+function qCoin(g,x,y,r,a){if(q2c(g,2,x,y,r*2.1,a))return;g.save();g.globalAlpha=a==null?1:a;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#c8a040';g.fill();g.lineWidth=2;g.strokeStyle='#6a4a10';g.stroke();
   g.fillStyle='#2a1a08';g.fillRect(x-r*.26,y-r*.26,r*.52,r*.52);g.restore()}
 const qPick=a=>a[Math.floor(Math.random()*a.length)];
 Object.assign(BQ_RUN,{
@@ -276,7 +288,7 @@ Object.assign(BQ_RUN,{
     const i=cards.findIndex((c,j)=>{const q=pos(j);return p.x>=q.x&&p.x<=q.x+cw&&p.y>=q.y&&p.y<=q.y+ch});if(i<0)return;const c=cards[i];if(c.open||c.done)return;c.open=1;sel.push(i);sfx('click');
     if(sel.length===2){const [a,b]=sel;sel=[];if(cards[a].s===cards[b].s){cards[a].done=cards[b].done=1;sfx('handbell');if(cards.every(c=>c.done)){T.done=true;setTimeout(()=>cb(true),300)}}
       else{lock=1;setTimeout(()=>{cards[a].open=cards[b].open=0;lock=0},550)}}};
-  bqLoop(T,()=>{const t=(performance.now()-T.t0)/1000;g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_simon');
+  bqLoop(T,()=>{const t=(performance.now()-T.t0)/1000;g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_cards');
     cards.forEach((c,i)=>{const p=pos(i);qCard(g,p.x,p.y,cw,ch,t<peek||c.open||c.done,null,c.s);if(c.done){g.fillStyle='rgba(120,255,170,.18)';g.fillRect(p.x,p.y,cw,ch)}});
     T.msg.textContent=t<peek?`외우세요… ${Math.ceil(peek-t)}`:`짝 ${cards.filter(c=>c.done).length/2} / ${P}`},()=>cb(false))},
  /* 7) 두 자리 수 덧셈·뺄셈  8) 곱셈 — 숫자판 */
@@ -290,10 +302,10 @@ Object.assign(BQ_RUN,{
   const finish=()=>{phase='boss';const step=()=>{if(val(bo)<17&&val(me)<=21){bo.push(draw());sfx('click');setTimeout(step,450)}else{phase='end';const a=val(me),b=val(bo);res=a>21?0:b>21?1:a>=b?1:0;T.bjRes=res;setTimeout(()=>{if(!T.done){T.done=true;cb(!!res)}},1100)}};setTimeout(step,500)};
   T.onBtn=id=>{if(phase!=='me')return;if(id==='hit'){me.push(draw());sfx('click');if(val(me)>21){phase='end';res=0;T.bjRes=0;setTimeout(()=>{if(!T.done){T.done=true;cb(false)}},1000)}else if(val(me)===21)finish()}else if(id==='stand')finish()};
   T.cv.onpointerdown=e=>{e.preventDefault();const id=qBtnHit(T,T.pos(e));if(id&&T.onBtn)T.onBtn(id)};
-  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_rhythm',.25);T.btns=[];const cw=sz*.15,chh=cw*1.4;
-    const row=(h,y,hide)=>h.forEach((v,i)=>{const x=sz/2-(h.length*(cw+8)-8)/2+i*(cw+8);qCard(g,x,y,cw,chh,!(hide&&i===1),nm(v),null,v===1||v>10)});
-    qText(g,`보스 ${phase==='me'?'?':val(bo)}`,sz/2,sz*.09,sz*.05,'#ffb0a0');row(bo,sz*.13,phase==='me');
-    qText(g,`나 ${val(me)}`,sz/2,sz*.5,sz*.055,val(me)>21?'#ff6a5a':'#ffe6b0');row(me,sz*.54,false);
+  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_cards');T.btns=[];const cw=sz*.14,chh=cw*1.5;
+    const row=(h,y,hide,o)=>h.forEach((v,i)=>{const x=sz/2-(h.length*(cw+8)-8)/2+i*(cw+8);qCard(g,x,y,cw,chh,!(hide&&i===1),nm(v),null,v===1||v>10,(v*7+i*3+o)%4)});
+    qText(g,`보스 ${phase==='me'?'?':val(bo)}`,sz/2,sz*.09,sz*.05,'#ffb0a0');row(bo,sz*.13,phase==='me',1);
+    qText(g,`나 ${val(me)}`,sz/2,sz*.5,sz*.055,val(me)>21?'#ff6a5a':'#ffe6b0');row(me,sz*.54,false,2);
     if(phase==='me'){qBtn(g,T,'hit','한 장 더',sz*.1,sz*.84,sz*.36,sz*.11,true,'#3a4a18');qBtn(g,T,'stand','멈춤',sz*.54,sz*.84,sz*.36,sz*.11,true,'#4a2a18')}
     else if(phase==='end')qText(g,res?'이겼다!':'졌다…',sz/2,sz*.9,sz*.08,res?'#8affc0':'#ff6a5a');
     T.msg.textContent=phase==='me'?'한 장 더 받거나 멈춰요':phase==='boss'?'보스가 카드를 받아요…':''},()=>cb(false))},
@@ -305,9 +317,9 @@ Object.assign(BQ_RUN,{
     if(left===0){end=1;T.done=true;setTimeout(()=>cb(true),900)}else turn='me'};
   T.onBtn=id=>{if(turn!=='me'||end!==null)return;const m=+id;if(m>left)return;left-=m;log.push(`나 ${m}`);sfx('coinpour');if(left===0){end=0;T.done=true;setTimeout(()=>cb(false),900);return}turn='boss';setTimeout(bossMove,750)};
   T.cv.onpointerdown=e=>{e.preventDefault();const id=qBtnHit(T,T.pos(e));if(id&&T.onBtn)T.onBtn(id)};
-  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_stroke');T.btns=[];const r=sz*.038,per=7;
-    for(let i=0;i<left;i++){const cx=sz/2+((i%per)-(per-1)/2)*r*2.5,cy=sz*.16+Math.floor(i/per)*r*2.5;qCoin(g,cx,cy,r)}
-    qText(g,`남은 동전 ${left}`,sz/2,sz*.58,sz*.06,'#3a1a08');qText(g,log.slice(-4).join('  ·  '),sz/2,sz*.66,sz*.035,'#5a3010');
+  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_count');T.btns=[];const per=6,r=sz*.026;
+    for(let i=0;i<left;i++){const cx=sz*.475+((i%per)-(per-1)/2)*r*2.35,cy=sz*.405+Math.floor(i/per)*r*2.35;qCoin(g,cx,cy,r)}
+    qText(g,`남은 동전 ${left}`,sz/2,sz*.1,sz*.06,'#ffe6b0');qText(g,log.slice(-4).join('  ·  '),sz/2,sz*.17,sz*.035,'#f0d8a8');
     const bw=(sz*.8-(K-1)*sz*.03)/K;for(let m=1;m<=K;m++)qBtn(g,T,String(m),`${m}개`,sz*.1+(m-1)*(bw+sz*.03),sz*.78,bw,sz*.12,turn==='me'&&m<=left&&end===null);
     T.msg.textContent=end!==null?(end?'보스가 마지막 동전을 가져갔어요!':'마지막 동전을 가져갔어요…'):turn==='me'?'내 차례 — 몇 개 가져갈까요?':'보스 차례…'},()=>cb(false))},
  /* 11) 베스킨라빈스 — 마지막 수를 부르면 짐 */
@@ -318,11 +330,11 @@ Object.assign(BQ_RUN,{
   const bossMove=()=>{const want=(L-1-cur)%(M+1);const m=(Math.random()<smart&&want>=1)?want:1+Math.floor(Math.random()*M);if(say('boss',Math.min(m,L-cur))){end=1;T.done=true;setTimeout(()=>cb(true),900)}else turn='me'};
   T.onBtn=id=>{if(turn!=='me'||end!==null)return;if(say('me',+id)){end=0;T.done=true;setTimeout(()=>cb(false),900);return}turn='boss';setTimeout(bossMove,800)};
   T.cv.onpointerdown=e=>{e.preventDefault();const id=qBtnHit(T,T.pos(e));if(id&&T.onBtn)T.onBtn(id)};
-  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_simon',.2);T.btns=[];
-    qText(g,`${L}을(를) 부르는 쪽이 져요`,sz/2,sz*.1,sz*.045,'#ffb0a0');qText(g,String(cur),sz/2,sz*.27,sz*.16,cur>=L?'#ff6a5a':'#ffd24a');
-    said.slice(-4).forEach(([w,a],i)=>qText(g,`${w==='me'?'나':'보스'}: ${a.join(', ')}`,sz/2,sz*.43+i*sz*.06,sz*.038,w==='me'?'#cfe8ff':'#ffc0b0'));
+  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_math');T.btns=[];
+    qText(g,`${L}을(를) 부르는 쪽이 져요`,sz/2,sz*.34,sz*.04,'#7a1a10');qText(g,String(cur),sz/2,sz*.46,sz*.13,cur>=L?'#b01818':'#2a1a0a');
+    said.slice(-3).forEach(([w,a],i)=>qText(g,`${w==='me'?'나':'보스'}: ${a.join(', ')}`,sz/2,sz*.58+i*sz*.05,sz*.034,w==='me'?'#1a3a6a':'#7a1a10'));
     const bw=(sz*.84-(M-1)*sz*.025)/M;for(let m=1;m<=M;m++){const nums=[];for(let i=1;i<=m;i++)if(cur+i<=L)nums.push(cur+i);
-      qBtn(g,T,String(m),nums.length?(nums.length>2?`${nums[0]}~${nums[nums.length-1]}`:nums.join(',')):'-',sz*.08+(m-1)*(bw+sz*.025),sz*.8,bw,sz*.12,turn==='me'&&end===null&&cur+m<=L)}
+      qBtn(g,T,String(m),nums.length?(nums.length>2?`${nums[0]}~${nums[nums.length-1]}`:nums.join(',')):'-',sz*.08+(m-1)*(bw+sz*.025),sz*.86,bw,sz*.11,turn==='me'&&end===null&&cur+m<=L)}
     T.msg.textContent=end!==null?(end?`보스가 ${L}을 불렀어요!`:`${L}을 불렀어요…`):turn==='me'?`내 차례 — 1~${M}개를 이어서 불러요`:'보스 차례…'},()=>cb(false))},
 });
 function bqCalc(ov,lv,cb,kind){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const probs=[];
@@ -333,12 +345,13 @@ function bqCalc(ov,lv,cb,kind){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)
   T.onBtn=id=>{if(T.done)return;if(id==='del')inp=inp.slice(0,-1);else if(id==='ok'){if(!inp)return;if(+inp===probs[k][1]){k++;inp='';sfx('handbell');flash={ok:1,t:performance.now()};if(k>=probs.length){T.done=true;setTimeout(()=>cb(true),300)}}
       else{wrong++;inp='';sfx('hit');flash={ok:0,t:performance.now()};if(wrong>=(qEasy()?3:2)){T.done=true;setTimeout(()=>cb(false),400)}}}else if(inp.length<5){inp+=id;sfx('click')}};
   T.cv.onpointerdown=e=>{e.preventDefault();const id=qBtnHit(T,T.pos(e));if(id)T.onBtn(id)};
-  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_stroke');T.btns=[];const fl=flash&&performance.now()-flash.t<300;
-    qText(g,k<probs.length?`${probs[k][0]} = ?`:'',sz/2,sz*.11,sz*.085,'#3a1a08');
-    g.fillStyle=fl?(flash.ok?'rgba(120,255,170,.5)':'rgba(255,80,60,.5)'):'rgba(255,248,225,.75)';g.fillRect(sz*.25,sz*.18,sz*.5,sz*.1);g.strokeStyle='#8a5a20';g.lineWidth=2;g.strokeRect(sz*.25,sz*.18,sz*.5,sz*.1);
-    qText(g,inp||' ',sz/2,sz*.235,sz*.07,'#fff');
-    const keys=['1','2','3','4','5','6','7','8','9','del','0','ok'],kw=sz*.22,kh=sz*.12,x0=sz/2-kw*1.5-sz*.02;
-    keys.forEach((c,i)=>qBtn(g,T,c,c==='del'?'←':c==='ok'?'확인':c,x0+(i%3)*(kw+sz*.02),sz*.33+Math.floor(i/3)*(kh+sz*.02),kw,kh,true,c==='ok'?'#3a4a18':c==='del'?'#4a2a18':null));
+  bqLoop(T,()=>{g.clearRect(0,0,sz,sz);qBg(g,sz,'qbg_math');T.btns=[];const fl=flash&&performance.now()-flash.t<300;
+    q2c(g,12,sz*.86,sz*.86,sz*.1);
+    qText(g,k<probs.length?`${probs[k][0]} = ?`:'',sz/2,sz*.3,sz*.075,'#2a1a0a');
+    g.fillStyle=fl?(flash.ok?'rgba(120,220,150,.55)':'rgba(230,80,60,.5)'):'rgba(255,252,240,.65)';g.fillRect(sz*.3,sz*.355,sz*.4,sz*.085);g.strokeStyle='#8a5a20';g.lineWidth=2;g.strokeRect(sz*.3,sz*.355,sz*.4,sz*.085);
+    qText(g,inp||' ',sz/2,sz*.4,sz*.06,'#2a1a0a');
+    const keys=['1','2','3','4','5','6','7','8','9','del','0','ok'],kw=sz*.145,kh=sz*.075,gp=sz*.012,x0=sz/2-kw*1.5-gp;
+    keys.forEach((c,i)=>qBtn(g,T,c,c==='del'?'←':c==='ok'?'확인':c,x0+(i%3)*(kw+gp),sz*.46+Math.floor(i/3)*(kh+gp),kw,kh,true,c==='ok'?'#3a4a18':c==='del'?'#4a2a18':null));
     T.msg.textContent=`${probs.length>1?`문제 ${Math.min(k+1,probs.length)} / ${probs.length} · `:''}${wrong?`틀림 ${wrong}번 (${qEasy()?3:2}번 틀리면 실패)`:''}`},()=>cb(false))}
 
 /* ---------- 설정: 보스 미니게임 난도 ---------- */
@@ -363,4 +376,6 @@ if(typeof openSettings==='function'){const _osBQ=openSettings;openSettings=funct
 #bqte .bq-bar{width:min(92vw,560px);height:10px;border-radius:5px;border:1px solid #8a6a30;background:rgba(0,0,0,.5);overflow:hidden}#bqte .bq-bar i{display:block;height:100%;width:100%;background:#ffd24a}
 #bqte .bq-cv{position:static!important;inset:auto!important;display:block;border-radius:10px;border:4px solid #6a4a22;outline:2px solid #d8b060;outline-offset:-1px;box-shadow:0 0 0 2px #1a1008,0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(255,170,60,.25);touch-action:none}
 #bqte .bq-msg{color:#ffe6b0;font-weight:700;min-height:1.2em;text-shadow:0 2px 0 #000}
+#bqte .bq-stamp{display:block;margin:0 auto 4px;background-image:url(assets/ui_qte2.png?v=1);background-size:448px 448px;animation:bqStamp .35s ease-out}
+@keyframes bqStamp{0%{transform:scale(2.2) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 #stQte button.on{border-color:#ffd24a;background:rgba(255,210,74,.18)}`;document.head.appendChild(s)})();
