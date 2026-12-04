@@ -1,7 +1,7 @@
 "use strict";
 /* =====================================================================
    영입 장수 전용 전설 무기 — 장수를 모실 때 함께 들고 옴(자동 착용)
-   · 아이템 레벨 = 그 장수 레벨(최대 120), 기본 능력 = 같은 레벨 전설 100% + 고정 옵션 + 전용 고유 발동
+   · 아이템 레벨 = 그 장수 레벨(최대 120), 기본 능력 = 같은 레벨 전설 100% + 고정 옵션(Lv60 기준값, fixScale로 레벨 따라 성장) + 전용 고유 발동
    · 그 장수만 쓸 수 있음 · 팔기 불가
    · 새 장수: HIRE_WPN에 한 줄 + WPROC에 발동 하나
    ===================================================================== */
@@ -14,8 +14,8 @@ function hwLv(id){const g=S&&S.gens&&S.gens[HIRE_WPN[id].gen];return Math.max(1,
 function hwRefresh(){if(!S)return;for(const id in HIRE_WPN){const P=HIRE_WPN[id];const lv=hwLv(id);const B=itemBase(P.slot,P.type,lv);const base={};
   for(const k in B.mods)base[k]=Math.round(B.mods[k]*10)/10;const nm=GEN[P.gen]?GEN[P.gen].name:'';
   const T=ITEMS[id]||(ITEMS[id]={});Object.assign(T,{name:'✦ '+P.name,slot:P.slot,type:P.type,grade:5,price:0,special:true,hireItem:P.gen,ilvl:lv,
-    mods:{...base,...P.fixed},fixed:null,icon:P.icon,wproc:P.proc,wpm:1,base:`Lv${lv} ${nm} 전용`,
-    desc:P.desc+`\n✦ ${nm} 전용 전설 · ${nm} 레벨과 함께 성장 · 팔 수 없음`})}}
+    mods:{...base,...fixScale(P.fixed,lv)},fixed:null,icon:P.icon,wproc:P.proc,wpm:1,base:`Lv${lv} ${nm} 전용`,
+    desc:P.desc+`\n✦ ${nm} 전용 전설 · ${nm} 레벨과 함께 성장(기본 능력·고정 옵션 모두) · 팔 수 없음`})}}
 try{hwRefresh()}catch(e){}
 /* 아이콘(장수 아이콘 시트의 칸) */
 const _iconHTMLHW=iconHTML;iconHTML=function(id,sz=32){const ic=typeof id==='string'?iconOf(id):id;
