@@ -19,12 +19,12 @@ const SET_PIECES={
     desc:'초록 곡옥에 돋는 해 메달을 단 목걸이.'}};
 const SET_BONUS=[[2,{acc:5},'적중 +5'],[3,{lifesteal:2,aspd:6},'흡혈 +2% · 공속 +6%'],[4,{atkPct:8,killHeal:2},'「해돋이 비상」 공격력 +8% · 처치 시 체력 2% 회복']];
 /* 고정 옵션·세트 효과도 레벨과 함께 성장: 적은 값 = Lv60 기준, 옵션 종류별 성장 곡선(affix 식)을 따름 (Lv1 약 1/3 · Lv120 약 1.7배) */
-const FIX_REF=60;
+const FIX_REF=60,SET_FULL_LV=20;/* 4부위 세트 효과는 주원 Lv20부터 */
 function fixScale(fx,lv){const o={};for(const k in fx){const A=typeof AFF_BY!=='undefined'&&AFF_BY[k];const r=A&&A[3]>0?(A[2]+A[3]*lv)/(A[2]+A[3]*FIX_REF):.3+.7*lv/FIX_REF;
   const v=fx[k]*r;o[k]=v>=10?Math.round(v):Math.round(v*10)/10}return o}
 const SET_BNAME=['','','','','「해돋이 비상」 '];
 function setBonusAt(lv){return SET_BONUS.map(([c,m])=>[c,fixScale(m,lv)])}
-function setTail(lv){return'\n◈ 주원 전용 · 주원 레벨과 함께 성장(기본 능력·고정 옵션·세트 효과 모두) · 팔 수 없음\n◈ 해돋이 세트 — '+setBonusAt(lv).map(([c,m])=>`${c}부위: ${SET_BNAME[c]||''}${modText(m)}`).join(' / ')}
+function setTail(lv){return'\n◈ 주원 전용 · 주원 레벨과 함께 성장(기본 능력·고정 옵션·세트 효과 모두) · 팔 수 없음\n◈ 해돋이 세트 — '+setBonusAt(lv).map(([c,m])=>`${c}부위${c>=4?'(주원 Lv'+SET_FULL_LV+'부터)':''}: ${SET_BNAME[c]||''}${modText(m)}`).join(' / ')}
 (function(){const src='assets/icons_set.png';ASSET_LIST.icons_set=src;const im=new Image();im.onload=()=>{IMG.icons_set=im};im.src=src;
   const s2='assets/icons_ach.png';ASSET_LIST.icons_ach=s2;const i2=new Image();i2.onload=()=>{IMG.icons_ach=i2};i2.src=s2})();
 const _iconHTMLSET=iconHTML;iconHTML=function(id,sz=32){const ic=typeof id==='string'?iconOf(id):id;
@@ -43,7 +43,7 @@ function setGrantAll(){setRefresh();const got=[];for(const id in SET_PIECES)if(!
 const _canEquipSET=canEquip;canEquip=function(key,id){const P=SET_PIECES[id];if(P){setRefresh();return P.who.includes(key)}return _canEquipSET(key,id)};
 function setCount(key){const g=S.gens[key];if(!g||!g.eq)return 0;let n=0;for(const s of ['weapon','armor','acc1','acc2']){const i=invItem(g.eq[s]);if(i&&SET_PIECES[i.id])n++}return n}
 const _genModsSET=genMods;genMods=function(key){if(key==='leon'||key==='leon_bow')setRefresh();const M=_genModsSET(key);
-  if(key==='leon'||key==='leon_bow'){const n=setCount(key);for(const [c,m] of setBonusAt(setLv()))if(n>=c)addMods(M,m)}return M};
+  if(key==='leon'||key==='leon_bow'){const n=setCount(key);for(const [c,m] of setBonusAt(setLv()))if(n>=c&&(c<4||setLv()>=SET_FULL_LV))addMods(M,m)}return M};
 /* 팔기·분해 막기 */
 const _sellItemSET=sellItem;sellItem=function(uid){const i=invItem(uid);if(i&&SET_PIECES[i.id]){toast('해돋이 세트는 팔 수 없어요');return false}return _sellItemSET(uid)};
 /* 화면에서 세트 표시를 최신 레벨로 */

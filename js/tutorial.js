@@ -3,7 +3,7 @@
    첫 튜토리얼 「하랑의 첫걸음」 — 안내역 족장 고한
    · 1부 전투(1장 1막 「성년식 시험」 시작 직후) · 2부 마을(마을이 처음 열릴 때)
    · "해 보세요" 단계는 그 행동을 하면 저절로 넘어감 (언제든 [다음]으로도 넘어감)
-   · 끝까지 보면 선물: 해돋이 세트 5개 + 운수 주사위 30개 (한 번만) — 건너뛰면 선물 없음
+   · 끝까지 보면 선물: 해돋이 언월도·맥궁·찰갑 + 운수 주사위 50개 (한 번만) — 건너뛰면 선물 없음 (가락지·곡옥은 따로 얻음)
    · 설정 ⚙ → 「튜토리얼 다시 보기」: 카드로 다시 보고, 선물을 못 받았으면 받음
    · 이미 마을을 쓰던 저장 파일은 다음 마을 방문 때 2부부터(선물 포함)
    ===================================================================== */
@@ -24,7 +24,7 @@ const TUT_P2=[
   {t:'「촌장의 집」(인물)에서 장수를 고르고 장비 칸을 누르면 갑옷과 무기를 입힐 수 있다. 바뀌는 능력치도 같이 보여 준다.',hl:['#castle .tabs button[data-tab=gen]']},
   {t:'레벨이 오르면 특성 포인트(힘·체력…)와 스킬 포인트(특성 나무·기술)가 생긴다. 「자동 찍기」로 성향을 골라도 되고, 마음에 들면 [확정]을 눌러라.'},
   {t:'「훈련소」에서 병사를 고용하고, 전투 중 F1~F4로 부대에 명령을 내린다. 병사가 많을수록 든든하다.',hl:['#castle .tabs button[data-tab=barracks]']},
-  {t:'잘 따라왔다, 주원아. 아비가 준비한 선물이다 — 해를 새긴 「해돋이」 장비 다섯 점과 운수 주사위 서른 개. 장비는 너와 함께 자란다.',gift:1},
+  {t:'잘 따라왔다, 주원아. 아비가 준비한 선물이다 — 해를 새긴 「해돋이」 언월도와 맥궁, 찰갑, 그리고 운수 주사위 쉰 개. 장비는 너와 함께 자란다. 가락지와 곡옥은… 네 길 위에서 스스로 찾게 될 게다.',gift:1},
   {t:'주사위는 신당의 「점복 천막」에서 굴린다. 무녀 별님이 장비를 점지해 줄 게다. 한번 굴려 보거라!',hl:['#castle .tabs button[data-tab=church]'],gacha:1}];
 /* ---------- 상자 ---------- */
 function tutBox(){if(TUT.box)return TUT.box;const b=document.createElement('div');b.id='tutBox';b.className='hidden';
@@ -70,11 +70,15 @@ function tutEndPart(){const T=TS();if(TUT.part===1){T.p1=1}else if(TUT.part===2)
 function tutStop(){TUT.on=false;tutHide();clearInterval(TUT.chk);TUT.chk=0;if(typeof paused!=='undefined'&&scene==='battle'&&W&&!W.over)paused=false}
 function tutSkip(){const T=TS();if(TUT.part===1)T.p1skip=1;else T.p2skip=1;saveGame();tutStop();
   toast('튜토리얼을 건너뛰었어요 — 설정 ⚙ → 「튜토리얼 다시 보기」로 다시 보고 선물을 받을 수 있어요')}
-function tutGift(){const T=TS();if(T.gift)return;T.gift=1;try{if(typeof lbLink==='function')lbLink()}catch(e){}const got=setGrantAll();S.dice=(S.dice||0)+30;saveGame();sfx('ach_unlock');
+function tutGift(){const T=TS();if(T.gift)return;T.gift=1;try{if(typeof lbLink==='function')lbLink()}catch(e){}const got=setGrantSome(TUT_GIFT_IDS);S.dice=(S.dice||0)+TUT_GIFT_DICE;T.gift50=1;saveGame();sfx('ach_unlock');
   try{const L=S.gens.leon;if(L){const by=id=>{const i=S.inv.find(x=>x.id===id);return i&&i.uid};
-    [['weapon','set_glaive'],['armor','set_armor'],['acc1','set_ring'],['acc2','set_amulet']].forEach(([s,id])=>{const u=by(id);if(u&&canEquip('leon',id))equip('leon',s,u)});
+    [['weapon','set_glaive'],['armor','set_armor']].forEach(([s,id])=>{const u=by(id);if(u&&canEquip('leon',id))equip('leon',s,u)});
     if(S.gens.leon_bow){const u=by('set_bow');if(u)S.gens.leon_bow.eq.weapon=u}saveGame()}}catch(e){console.error(e)}
-  toast('🎁 해돋이 세트 5개를 주원에게 입혔어요 · 🎲 운수 주사위 +30')}
+  toast('🎁 해돋이 언월도·맥궁·찰갑을 주원에게 입혔어요 · 🎲 운수 주사위 +'+TUT_GIFT_DICE)}
+const TUT_GIFT_IDS=['set_glaive','set_bow','set_armor'],TUT_GIFT_DICE=50;
+function setGrantSome(ids){setRefresh();const got=[];for(const id of ids)if(SET_PIECES[id]&&!setOwned(id)){grantItem(id);got.push(id)}saveGame();return got}
+/* 예전에 주사위 30개만 받은 저장: 20개 더 */
+window.addEventListener('load',()=>setTimeout(()=>{try{const T=TS();if(T.gift&&!T.gift50){T.gift50=1;S.dice=(S.dice||0)+20;saveGame();toast('🎲 튜토리얼 선물이 주사위 50개로 늘었어요 — 20개를 더 드려요')}}catch(e){}},2500));
 function tutStart(part){if(TUT.on)return;TUT.on=true;TUT.part=part;TUT.i=0;tutBox();tutShow();clearInterval(TUT.chk);TUT.chk=setInterval(tutTick,200)}
 /* 행동 알아채기 */
 if(typeof useSkill==='function'){const _usTUT=useSkill;useSkill=function(u){const r=_usTUT(u);try{if(TUT.on&&u&&u.team===0)TUT.f.skill=1}catch(e){}return r}}
@@ -97,7 +101,7 @@ function tutReplay(){const all=[...TUT_P1,...TUT_P2].map(s=>typeof s.t==='functi
     show('modal');$('trPrev').onclick=()=>{i--;sfx('tut_tick');draw()};$('trX').onclick=()=>hide('modal');
     $('trNext').onclick=()=>{sfx('tut_tick');if(i<all.length-1){i++;draw();return}const T=TS();T.p1=T.p1||1;T.p2=1;if(!T.gift)tutGift();saveGame();hide('modal')}};draw()}
 if(typeof openSettings==='function'){const _osTUT=openSettings;openSettings=function(){_osTUT();try{const box=$('modalBox');if(box.querySelector('#stTut'))return;const last=[...box.children].filter(e=>e.classList.contains('btnrow')).pop();
-  const d=document.createElement('div');d.className='card setc';d.id='stTut';d.innerHTML=`<div class="ct">🎓 튜토리얼 <span class="dim small">${TS().gift?'다시 보기':'끝까지 보면 해돋이 세트 + 운수 주사위 30개'}</span></div><div class="btnrow" style="justify-content:flex-start"><button id="stTutGo">튜토리얼 다시 보기</button></div>`;
+  const d=document.createElement('div');d.className='card setc';d.id='stTut';d.innerHTML=`<div class="ct">🎓 튜토리얼 <span class="dim small">${TS().gift?'다시 보기':'끝까지 보면 해돋이 언월도·맥궁·찰갑 + 운수 주사위 50개'}</span></div><div class="btnrow" style="justify-content:flex-start"><button id="stTutGo">튜토리얼 다시 보기</button></div>`;
   if(last&&last.parentNode)last.parentNode.insertBefore(d,last);else box.appendChild(d);$('stTutGo').onclick=()=>{sfx('click');tutReplay()};
   if(typeof tipMark==='function')tipMark('settings')}catch(e){console.error(e)}}}
 (function(){const st=document.createElement('style');st.textContent=`.tutrp .tutrow{display:flex;gap:12px;align-items:center;max-width:560px;font-size:15px;line-height:1.5}.tutrp img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #d9b06a;flex:none}`;document.head.appendChild(st)})();

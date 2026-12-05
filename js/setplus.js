@@ -26,8 +26,8 @@ const _autoEquipEX=autoEquip;autoEquip=function(mode){const lock={};
 /* ---------- 해돋이 세트 고유 효과: 삼족오 강림 ---------- */
 const SUN_FULL={n:'삼족오 강림',first:8,cd:25,r:220,mul:2.5,heal:8,buff:12,buffT:8,
   d:'전투 8초 뒤부터 25초마다 삼족오가 내려와 둘레 220의 적에게 공격력 ×2.5 불 피해 + 3초 화상, 둘레 아군 체력 8% 회복 · 8초 동안 공격력 +12%.\n또 전투마다 한 번, 주원의 체력이 30% 아래로 떨어지면 「해의 가호」 — 체력 30% 회복 · 3초 동안 피해를 받지 않음.'};
-function sunFull(key){try{return(key==='leon'||key==='leon_bow')&&setCount(key)>=4}catch(e){return false}}
-const _setTailEX=setTail;setTail=function(lv){return _setTailEX(lv)+`\n◈ 4부위 세트 고유 효과 「${SUN_FULL.n}」 — `+SUN_FULL.d.replace('\n',' ')};
+function sunFull(key){try{return(key==='leon'||key==='leon_bow')&&setCount(key)>=4&&setLv()>=SET_FULL_LV}catch(e){return false}}
+const _setTailEX=setTail;setTail=function(lv){return _setTailEX(lv)+`\n◈ 4부위 세트 고유 효과 「${SUN_FULL.n}」 (주원 Lv${SET_FULL_LV}부터) — `+SUN_FULL.d.replace('\n',' ')};
 function sunCast(u){if(!W||W.over||u.dead)return;const P=SUN_FULL,A=atkOf(u);
   sfx('pr_firebird');sfx('ult');W.shake=.5;pushText(u.x,u.y-104,'☀ '+P.n+'!','#ffcf4a',1);
   spFx('fx_proc',3,u.x,u.y-70,340,1.1,{a:.95});W.fx.push({k:'ring',x:u.x,y:u.y-10,t:0,c:'#ffb02a',r:P.r});
