@@ -23,7 +23,8 @@ function hudArc(){const c=document.querySelector('#hud .cmds');if(!c)return;c.cl
     const m=mmEl.getBoundingClientRect(),cx=innerWidth-ax,cy=innerHeight-ay,hw=(($('n2Btn')||{}).offsetWidth||40)/2+4;
     const hit=m.width&&['n1Btn','n2Btn','n3Btn','ultBtn','skill2Btn'].some(id=>{const [r,a]=P[id];const x=cx+Math.cos(rad(a))*r,y=cy-Math.sin(rad(a))*r;
       return x+hw>m.left&&x-hw<m.right&&y+hw+12>m.top&&y-hw<m.bottom});
-    if(hit){const g=$('gens').getBoundingClientRect();mmEl.classList.add('mmside');mmEl.style.left=Math.max(8,g.left)+'px';mmEl.style.top=Math.round(g.bottom+6)+'px'}}
+    if(hit){const g=$('gens').getBoundingClientRect();mmEl.classList.add('mmside');mmEl.style.left=Math.max(8,g.left)+'px';mmEl.style.top=Math.round(g.bottom+6)+'px'}
+    const bb=$('bijbar');if(bb)bb.style.top=hit&&matchMedia('(max-height:520px)').matches?Math.round(mmEl.getBoundingClientRect().bottom+6)+'px':''}
   /* 왼쪽 아래: 로고 옆으로 명령 4개, 그 위에 장수 교대 */
   const L=small?54:64,B=small?8:12;let x=L;
   c.querySelectorAll('button[data-ord]').forEach(b=>{b.style.left=x+'px';b.style.bottom=B+'px';b.style.top='auto';b.style.right='auto';x+=b.offsetWidth+(small?5:7)});

@@ -23,7 +23,7 @@ ULT_UNLOCK[3]=BIJ_LV;
 function bijOpen(k){const g=S.gens[k];return!!(BIJ[k]&&g&&g.lv>=BIJ_LV)}
 function bijReady(u){return u&&!u.dead&&u.isGen&&u.team===0&&bijOpen(u.gen)&&W&&!W.over&&!(W.bijUsed&&W.bijUsed[u.gen])}
 
-/* ---------- 연출: 전신 그림이 스쳐 지나감 ---------- */
+/* ---------- 연출: 화면 왼쪽 아래에 전신 그림이 작게 들어왔다 나감 ---------- */
 function bijCutin(k,name){let d=document.getElementById('bijcut');if(!d){d=document.createElement('div');d.id='bijcut';d.innerHTML='<img alt=""><b></b>';document.body.appendChild(d)}
   const im=d.querySelector('img');im.src=`assets/st_${k}.webp?v=${(window.STV||{})[k]||1}`;d.querySelector('b').textContent=name;
   d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}
@@ -79,11 +79,13 @@ addEventListener('keydown',e=>{if(e.code!=='KeyB'||!W||W.over||typeof scene!=='u
 #bijbar .bijb i{position:absolute;right:6px;bottom:-2px;font-style:normal;font-size:9px;color:#ccc}
 @keyframes bijPulse{50%{box-shadow:0 0 20px rgba(255,220,120,.95)}}
 @media (max-height:520px){#bijbar{top:142px;right:auto;left:8px;flex-direction:row;gap:4px}#bijbar .bijb span{display:none}#bijbar .bijb{padding:2px!important}#bijbar .bijb img{width:30px;height:30px}#bijbar .bijb i{display:none}}
-#bijcut{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;overflow:hidden;background:rgba(10,0,20,.5);opacity:0;will-change:opacity}
-#bijcut.go{display:block;animation:bijBg 1.5s forwards}
-#bijcut img{position:absolute;bottom:0;height:92vh;left:50%;will-change:transform;animation:bijSlide 1.5s forwards}
-#bijcut b{position:absolute;left:0;right:0;top:40%;text-align:center;font:900 clamp(30px,6vw,72px)/1 'Noto Sans KR',sans-serif;color:#fff1a8;
-  text-shadow:2px 2px 0 #3a1606,-2px -2px 0 #3a1606,2px -2px 0 #3a1606,-2px 2px 0 #3a1606;will-change:transform;animation:bijTxt 1.5s forwards}
-@keyframes bijBg{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
-@keyframes bijSlide{0%{transform:translateX(30%)}20%{transform:translateX(-50%)}75%{transform:translateX(-58%)}100%{transform:translateX(-120%)}}
-@keyframes bijTxt{0%,15%{transform:scale(1.6)}30%,100%{transform:scale(1)}}`;document.head.appendChild(st)})();
+#bijcut{position:fixed;left:0;bottom:92px;width:min(40vw,400px);height:42vh;z-index:60;pointer-events:none;display:none;overflow:hidden;opacity:0;will-change:opacity}
+#bijcut::before{content:'';position:absolute;left:0;right:0;bottom:0;height:70%;background:radial-gradient(ellipse at 30% 100%,rgba(255,200,90,.45),rgba(60,20,90,.25) 45%,transparent 72%)}
+#bijcut.go{display:block;animation:bijBg 1.6s forwards}
+#bijcut img{position:absolute;bottom:0;left:4%;height:100%;will-change:transform;filter:drop-shadow(0 0 10px rgba(255,210,120,.55));animation:bijSlide 1.6s forwards}
+#bijcut b{position:absolute;left:10px;bottom:6px;white-space:nowrap;font:900 clamp(16px,2.2vw,26px)/1 'Noto Sans KR',sans-serif;color:#fff1a8;
+  text-shadow:2px 2px 0 #3a1606,-2px -2px 0 #3a1606,2px -2px 0 #3a1606,-2px 2px 0 #3a1606;will-change:transform;transform-origin:left bottom;animation:bijTxt 1.6s forwards}
+@media (max-height:520px){#bijcut{bottom:78px;height:46vh;width:min(36vw,300px)}}
+@keyframes bijBg{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0}}
+@keyframes bijSlide{0%{transform:translateX(-90%)}18%{transform:translateX(0)}75%{transform:translateX(4%)}100%{transform:translateX(-30%)}}
+@keyframes bijTxt{0%,12%{transform:scale(1.5)}28%,100%{transform:scale(1)}}`;document.head.appendChild(st)})();
