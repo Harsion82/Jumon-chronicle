@@ -7,7 +7,10 @@
 const HIRE=[
   {k:'kimsin',price:100,vid:'vid_ks_join',sfx:'ks_join',grp:'gks',role:'근접 칼잡이 · 장검 · 판금',
    blurb:'고려의 성문 앞에서 홀로 끝까지 버틴 칼잡이. 말수는 적고 덤덤하지만, 등 뒤의 사람은 끝까지 지킨다.',
-   line:'…여기가 어디든 상관없소. 등 뒤에 지킬 사람이 있다면, 칼을 들겠소.'}];
+   line:'…여기가 어디든 상관없소. 등 뒤에 지킬 사람이 있다면, 칼을 들겠소.'},
+  {k:'saja',price:100,vid:'vid_sj_join',sfx:'sj_join',grp:'gsj',role:'원거리 술사 · 쇠사슬 · 묶고 끌어오고 거둠',
+   blurb:'명부의 왕이 내린 뜻을 전하는 저승차사. 늘 공손하고 담담하지만, 한 번 부른 이름은 놓치지 않는다.',
+   line:'왕명을 받들고 왔습니다. …당신의 이름은, 아직 명부에 없군요.'}];
 const HIRE_TALK=['주사위가 시간 너머를 더듬고 있어요. 인연이 닿은 장수가 보여요.','이 장수들은 우리 시대 사람이 아니에요. 그래도 칼끝은 같은 곳을 향하죠.','주사위 백 개면… 먼 세상의 영웅 한 분을 모셔 올 수 있어요.'];
 function hireOwned(k){return !!(S.joined&&S.joined.includes(k))}
 function hireGrpLoad(){try{const gs=HIRE.map(h=>h.grp).filter(Boolean);if(window.ATL&&gs.length)ATL.loadGroups(gs)}catch(e){}}

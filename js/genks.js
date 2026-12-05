@@ -43,6 +43,7 @@ const _skillIconKS=skillIcon;skillIcon=function(k,sz=32){const c=KS_ICO[k];if(!c
 const _actIconKS=actIcon;actIcon=function(key,id,sz){if(key==='kimsin'){if(id==='s1')return skillIcon('ks_flash',sz);if(id==='s2')return skillIcon('ks_whirl',sz)}return _actIconKS(key,id,sz)};
 
 /* ---------- 효과 도우미 ---------- */
+function ccStun(e,s,tag){if(!e||e.dead||e.boss)return;tag=tag||'stun';addBuff(e,'spd',-95,s,tag);if(tag!=='snare')addBuff(e,'aspd',-95,s,tag)}
 const ksFoes=u=>W.units.filter(e=>!e.dead&&e.team!==u.team);
 function ksFx(row,x,y,sz,dur,o){spFx('fx_ks',row,x,y,sz,dur,Object.assign({a:.95},o||{}))}
 
@@ -61,7 +62,7 @@ const _useSkill2KS=useSkill2;useSkill2=function(u){if(!u||u.gen!=='kimsin')retur
   if(u.dead||!u.isGen||W.over||skill2Left(u)>0)return false;
   u.s2At=W.time+skill2Max(u);u.skillAnim=.55;sfx('ks_whirl');W.shake=.3;const sd=1+.04*(u.lv-1),m={skill:true,mult:1+(u.skill2Dmg||0)/100};
   pushText(u.x,u.y-92,'검기 회오리!','#aef0ff',0);ksFx(1,u.x,u.y-10,290,1.0,{follow:u,oy:-10});
-  const cut=last=>{if(u.dead||!W||W.over)return;for(const e of ksFoes(u))if(dist(e,u)<125+(e.r||10)){damage(u,e,(last?90:68)*sd,m);if(last&&!e.boss)e.stunT=Math.max(e.stunT||0,.8)}};
+  const cut=last=>{if(u.dead||!W||W.over)return;for(const e of ksFoes(u))if(dist(e,u)<125+(e.r||10)){damage(u,e,(last?90:68)*sd,m);if(last)ccStun(e,.8)}};
   cut();W.delayed.push({t:.3,f:()=>cut()});W.delayed.push({t:.6,f:()=>{cut(1);W.shake=.35}});return true};
 
 /* 일반 기술 E·F: 발도 · 칼막기 */
@@ -105,7 +106,7 @@ const _useUltKS=useUlt;useUlt=function(u){if(!u||u.gen!=='kimsin'||u._forceUlt||
   else{sfx('ult');sfx('ks_ult');W.fx.push({k:'ring',x:u.x,y:u.y-10,t:0,c:'#ffd24a',r:260});const [b]=bestCluster(u,360,200);const c=b||nearestEnemy(u,420)||u;const cx=c.x,cy=c.y;
     ksFx(4,cx,cy-40,380,1.0);
     W.delayed.push({t:.9,f:()=>{if(!W||W.over||u.dead)return;ksFx(5,cx,cy-120,400,1.2);W.shake=.9;W.fx.push({k:'ring',x:cx,y:cy,t:0,c:'#e8f0ff',r:260});
-      for(const e of ksFoes(u))if(Math.hypot(e.x-cx,e.y-cy)<260+(e.r||10)){damage(u,e,A*7,{skill:true});if(!e.boss)e.stunT=Math.max(e.stunT||0,3)}}})}
+      for(const e of ksFoes(u))if(Math.hypot(e.x-cx,e.y-cy)<260+(e.r||10)){damage(u,e,A*7,{skill:true});ccStun(e,3)}}})}
   return true};
 
 /* ---------- 특성 트리 ---------- */
