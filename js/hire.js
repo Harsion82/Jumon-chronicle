@@ -47,6 +47,27 @@ function hireTabs(){const d=gaBuild();let t=d.querySelector('.gtabs');if(!t){t=d
     #gacha .hrev img{height:min(70vh,520px);filter:drop-shadow(0 0 24px rgba(255,200,120,.55));animation:hrin .8s ease-out}
     #gacha .hrev .hq{max-width:360px;padding:14px 16px;border-radius:10px;background:rgba(20,14,10,.85);border:1px solid #c9a35a;margin-bottom:30px}
     #gacha .hrev .hq b{display:block;font-size:22px;color:#ffe2a0;margin-bottom:6px}#gacha .hrev .hq i{display:block;margin-top:8px;font-size:12px;color:#9dff9a;font-style:normal}
+    #gacha .gpools.hp{display:flex;flex-direction:column;gap:8px}
+    #gacha .hlist{display:flex;gap:6px;overflow-x:auto;flex:none;padding-bottom:2px}
+    #gacha .htile{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:8px;border:1px solid rgba(220,180,110,.4);background:rgba(18,12,8,.75);color:#f3e6c8;font-size:12px}
+    #gacha .htile img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #8a6a3a}
+    #gacha .htile i{font-style:normal;font-size:11px;color:#ffd27a}#gacha .htile i.ok{color:#9dff9a}
+    #gacha .htile.on{border-color:#ffd27a;background:rgba(70,45,15,.85);box-shadow:0 0 10px rgba(255,200,100,.45)}
+    #gacha .hdet{position:relative;flex:1;min-height:0;display:flex;gap:12px;padding:10px 10px 52px;border-radius:12px;background:rgba(18,12,8,.85);border:1px solid rgba(220,180,110,.45)}
+    #gacha .hdet>img{height:100%;max-height:320px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:2px solid #c9a35a;flex:none}
+    #gacha .hdet .hi{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+    #gacha .hdet h4{margin:0;font-size:22px;color:#ffe2a0}#gacha .hdet h4 small{font-size:13px;color:#e8d2a8;margin-left:8px;font-weight:normal}
+    #gacha .hdet .role{font-size:13px;color:#aee0ff}#gacha .hdet p{margin:0;font-size:14px;line-height:1.5}
+    #gacha .hdet .hbn{font-size:13px;color:#ffd27a;font-weight:bold}
+    #gacha .hsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 8px}
+    #gacha .hsk span{display:flex;align-items:center;gap:5px;font-size:12px;color:#f0e2c4;min-width:0}#gacha .hsk em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #gacha .hdet .hb{position:absolute;left:10px;right:10px;bottom:8px;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+    #gacha .hdet .hb button{min-width:120px;padding:8px 14px;border-radius:8px;border:1px solid #c9a35a;background:linear-gradient(#5a3a1c,#3a2410);color:#ffe9b8;font-weight:bold}
+    #gacha .hdet .hb button.yes{background:linear-gradient(#a8701c,#6a4210)}#gacha .hdet .hb button:disabled{opacity:.45}#gacha .hdet .own{color:#9dff9a;font-weight:bold}
+    @media (max-height:500px){#gacha .gpools.hp{flex-direction:row}#gacha .hlist{flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:0 2px 0 0}#gacha .htile{width:58px;font-size:11px;padding:2px}#gacha .htile img{width:38px;height:38px}#gacha .hdet{padding:6px 6px 42px;gap:8px}
+      #gacha .hdet h4{font-size:16px}#gacha .hdet p{font-size:12px}#gacha .hsk{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#gacha .hdet .hb button{padding:5px 10px;min-width:100px}}
+    #gacha .gtabs button,#gacha .ghead b{white-space:nowrap}
+    @media (max-width:620px){#gacha .gpools.hp{left:3%}#gacha .hdet{flex-direction:column;align-items:center}#gacha .hdet>img{height:150px;max-height:none}#gacha .hdet .hi{width:100%}}
     @keyframes hrin{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
     @media (max-height:500px){#gacha .ghire img{width:96px;height:128px}#gacha .ghire p{font-size:11px}#gacha .ghire h4{font-size:16px}#gacha .gtabs button{padding:3px 8px;font-size:12px}
       #gacha .hrev img{height:62vh}#gacha .hrev .hq{font-size:12px;margin-bottom:10px}}`;document.head.appendChild(st)}
@@ -55,19 +76,30 @@ function hireTabs(){const d=gaBuild();let t=d.querySelector('.gtabs');if(!t){t=d
 function josa(w,a,b){const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?a:b}
 function gaSayL(L){const el=GA.el&&GA.el.querySelector('.gtalk span');if(el)el.textContent=rnd(L)}
 
-const _gaDrawH=gaDraw;gaDraw=function(){_gaDrawH();hireTabs();const d=GA.el;const prob=d.querySelector('.gprob');
+GA.hireSel=null;
+function hireSkills(k){const G=GEN[k];const L=[[G.skill,G.skillName],[G.skill2,G.skill2Name],...(NSK[k]||[]).map(s=>[s.ico,s.name]),...(GEN_ULTS[k]||[]).map(u=>[u,ULT[u]&&ULT[u].name])];
+  return L.filter(x=>x[0]).map(([ic,n])=>`<span title="${esc(n||'')}">${skillIcon(ic,24)}<em>${esc(n||'')}</em></span>`).join('')}
+const _gaDrawH=gaDraw;gaDraw=function(){_gaDrawH();hireTabs();const d=GA.el;const prob=d.querySelector('.gprob');const pools=d.querySelector('.gpools');
+  pools.classList.toggle('hp',GA.tab==='gen');
   if(GA.tab!=='gen'){prob.textContent='전설 3% · 유니크 10% · 레어 35% · 희귀 52% · 10번 뽑기는 레어 이상 1개 보장 · 같은 점 60번째는 전설 확정';return}
   prob.textContent='운수 주사위 100개로 한 분씩, 한 번만 모실 수 있음 · 모신 장수는 출전 장수 평균 레벨로 합류';
-  d.querySelector('.gpools').innerHTML=HIRE.map(h=>{const G=GEN[h.k];if(!G)return'';const own=hireOwned(h.k);const ask=GA.hireAsk===h.k;
-    const sk=[skillIcon(G.skill,26),skillIcon(G.skill2,26),...(NSK[h.k]||[]).map(s=>skillIcon(s.ico,26)),...(GEN_ULTS[h.k]||[]).map(u=>skillIcon(u,26))].join('');
-    const btn=own?`<span class="own">✓ 모심 — 출전 명단에 넣을 수 있음</span>`
-      :ask?`<span>주사위 ${h.price}개를 바칠까요?</span><button class="yes" data-hy="${h.k}">모시기</button><button data-hn="1">그만두기</button>`
-      :`<button data-hk="${h.k}" ${diceN()<h.price||GA.busy?'disabled':''}>모시기 · 🎲${h.price}</button>${diceN()<h.price?`<small class="dim">${h.price-diceN()}개 더 필요</small>`:''}`;
-    return`<div class="ghire"><img src="assets/pl_${h.k}.jpg" alt=""><div class="hi"><h4>${G.name}<small>${esc(G.title)}</small></h4><span class="role">${h.role}</span>
-      <p>${esc(h.blurb)}</p>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 옴</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
-  d.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=b.dataset.hk;gaDraw()});
-  d.querySelectorAll('[data-hn]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=null;gaDraw()});
-  d.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>hireGo(b.dataset.hy))};
+  const list=HIRE.filter(h=>GEN[h.k]);if(!GA.hireSel||!list.some(h=>h.k===GA.hireSel))GA.hireSel=(list.find(h=>!hireOwned(h.k))||list[0]||{}).k;
+  const h=list.find(x=>x.k===GA.hireSel);if(!h){pools.innerHTML='';return}const G=GEN[h.k];const own=hireOwned(h.k);const ask=GA.hireAsk===h.k;
+  const tiles=list.map(x=>`<button class="htile ${x.k===h.k?'on':''}" data-hs="${x.k}"><img src="assets/p_${x.k}.jpg" alt=""><b>${GEN[x.k].name}</b>${hireOwned(x.k)?'<i class="ok">✓ 모심</i>':`<i>🎲${x.price}</i>`}</button>`).join('');
+  const w=typeof HIRE_WPN!=='undefined'&&Object.values(HIRE_WPN).find(x=>x.gen===h.k);
+  const btn=own?`<span class="own">✓ 모심 — 출전 명단에 넣을 수 있음</span>`
+    :ask?`<span>주사위 ${h.price}개를 바칠까요?</span><button class="yes" data-hy="${h.k}">모시기</button><button data-hn="1">그만두기</button>`
+    :`<button data-hk="${h.k}" ${diceN()<h.price||GA.busy?'disabled':''}>모시기 · 🎲${h.price}</button>${diceN()<h.price?`<small class="dim">${h.price-diceN()}개 더 필요</small>`:''}`;
+  pools.innerHTML=`<div class="hlist">${tiles}</div>
+    <div class="hdet"><img src="assets/pl_${h.k}.jpg" alt=""><div class="hi">
+      <h4>${G.name}<small>${esc(G.title)}</small></h4><span class="role">${h.role}</span><p>${esc(h.blurb)}</p>
+      ${w?`<span class="hbn">✦ 전용 전설 무기 「${w.name}」${WPROC[w.proc]?` · ${WPROC[w.proc].n}`:''}</span>`:''}
+      <div class="hsk">${hireSkills(h.k)}</div></div>
+      <div class="hb">${btn}</div></div>`;
+  pools.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireSel=b.dataset.hs;GA.hireAsk=null;gaDraw()});
+  pools.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=b.dataset.hk;gaDraw()});
+  pools.querySelectorAll('[data-hn]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=null;gaDraw()});
+  pools.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>hireGo(b.dataset.hy))};
 const _openGachaH=openGacha;openGacha=function(tab){GA.tab=tab==='gen'?'gen':'item';GA.hireAsk=null;_openGachaH();if(GA.tab==='gen'){hireGrpLoad();gaSayL(HIRE_TALK)}};
 
 function hireVideo(name){return new Promise(ok=>{const box=GA.el.querySelector('.gvid'),v=box.querySelector('video');let done=false;
