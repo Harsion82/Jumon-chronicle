@@ -35,7 +35,6 @@ const ACH=[
   {id:'tier2',cat:'ch',n:'마스터로 한 장 끝내기',t:[[1,20]],v:()=>acTierJang(2)},
   {id:'side',cat:'ch',n:'보조 전투 클리어',t:[[50,3],[200,5]],v:sideSum},
   {id:'pig10',cat:'ev',n:'돼지우리 10웨이브 버티기',t:[[1,5]],v:()=>acC('pig10')},
-  {id:'gob100',cat:'ev',n:'도깨비 수련터 연속 처치 100',t:[[1,5]],v:()=>acC('gob100')},
   {id:'golden',cat:'ev',n:'황금 도깨비·황금 돼지 잡기',t:[[10,3]],v:()=>acC('golden')},
   {id:'sa1',cat:'tr',n:'노멀 방어구 팔기',t:[[100,5]],v:()=>acC('sell_armor_1')},
   {id:'sw1',cat:'tr',n:'노멀 무기 팔기',t:[[100,5]],v:()=>acC('sell_weapon_1')},
