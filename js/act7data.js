@@ -395,7 +395,8 @@ function nearW7(x,y){if(walkable(x,y))return[x,y];const [cx,cy]=nearestWalkCell(
 const ARENA7=new Set(['a7_2','a7_4','a7_7','a7_10']);
 const _newBattleA7=newBattle;newBattle=function(id){_newBattleA7(id);const def=BATTLES[id];if(!W)return;
   if(def.race){W.race={need:def.race,p:0,d:0,q:[]};const used=new Set();
-    for(const u of W.units)if(u.target7){u.slot7=TGT7.findIndex((p,i)=>!used.has(i)&&Math.hypot(p[0]-u.x,p[1]-u.y)<80);if(u.slot7<0)u.slot7=TGT7.findIndex((p,i)=>!used.has(i));used.add(u.slot7);[u.x,u.y]=nearW7(...TGT7[u.slot7])}
+    for(const u of W.units)if(u.target7){u.slot7=TGT7.findIndex((p,i)=>!used.has(i)&&Math.hypot(p[0]-u.x,p[1]-u.y)<80);if(u.slot7<0)u.slot7=TGT7.findIndex((p,i)=>!used.has(i));if(u.slot7<0){u.extra7=1;continue}used.add(u.slot7);[u.x,u.y]=nearW7(...TGT7[u.slot7])}
+    W.units=W.units.filter(u=>!u.extra7);   /* 적 규모 설정으로 과녁이 자리(8곳)보다 많이 생기면 남는 과녁은 뺌 */
     for(let i=0;i<TGT7.length;i++)if(!used.has(i))W.race.q.push({t:.5+i*.3,slot:i})}
   if(id==='a7_9'){W.tl7=150}
   if(ARENA7.has(id))setTimeout(()=>{sfx('drumroll');setTimeout(()=>sfx('cheer'),1600)},500);
