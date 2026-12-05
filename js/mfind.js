@@ -13,6 +13,6 @@ function mfRates(){const t=Math.min(1,partyMF()/100);return{mf:Math.round(partyM
 /* 설정 창에 지금 확률 보이기 */
 if(typeof openSettings==='function'){const _osMF=openSettings;openSettings=function(){_osMF();try{const box=$('modalBox');if(box.querySelector('#stMF'))return;const last=[...box.children].filter(e=>e.classList.contains('btnrow')).pop();
   const R=mfRates();const f=v=>v<1?v.toFixed(2):v.toFixed(1);const d=document.createElement('div');d.className='card setc';d.id='stMF';
-  d.innerHTML=`<div class="ct">🍀 고등급 발견 <span class="dim small">출전 장수 평균 ${R.mf} / 100 — 장비 옵션 「고등급 발견 %」로 올라가요</span></div>
+  d.innerHTML=`<div class="ct">🍀 고등급 발견 <span class="dim small">출전 장수 평균 ${R.mf} / 100 — 장비 옵션 「고등급 발견 %」로 올라감</span></div>
     <div class="dim small">일반 전투: 전설 ${f(R.nL)}% · 유니크 ${f(R.nU)}% (최대 0.5% · 1%)<br>보스 전투: 전설 ${f(R.bL)}% · 유니크 ${f(R.bU)}% (최대 5% · 10%)</div>`;
   if(last&&last.parentNode)last.parentNode.insertBefore(d,last);else box.appendChild(d)}catch(e){console.error(e)}}}

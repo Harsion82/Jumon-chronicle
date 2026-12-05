@@ -39,11 +39,11 @@ ROW.spy={sp_dagger:0,sp_xbow:1,sp_needle:2,sp_hook:3,sp_spear:4,sp_shield:5,sp_d
 ROW.mon8={m8_rat:0,m8_centi:1,m8_moss:2,m8_bat:3,m8_fire:4,m8_armor:5};
 Object.assign(UNIT_R,{sp_shield:21,m8_armor:23,m8_centi:21,m8_rat:18});
 Object.assign(CLS_INFO,{
-  sp_dagger:{role:'근접',desc:'회색 복면을 쓴 한나라 첩자. 단검이 빨라요.'},sp_xbow:{role:'원거리',desc:'작은 손 쇠뇌를 쏘는 첩자.'},sp_needle:{role:'원거리',desc:'대롱으로 독침을 쏴요. 맞으면 느려져요.'},
-  sp_hook:{role:'근접',desc:'갈고리 밧줄로 끌어당기며 싸우는 척후.'},sp_spear:{role:'근접',desc:'한음 집안 사병. 긴 창을 써요.'},sp_shield:{role:'방어',desc:'큰 나무 방패를 든 한음 집안 사병.'},
+  sp_dagger:{role:'근접',desc:'회색 복면을 쓴 한나라 첩자. 단검이 빠름.'},sp_xbow:{role:'원거리',desc:'작은 손 쇠뇌를 쏘는 첩자.'},sp_needle:{role:'원거리',desc:'대롱으로 독침을 쏨. 맞으면 느려짐.'},
+  sp_hook:{role:'근접',desc:'갈고리 밧줄로 끌어당기며 싸우는 척후.'},sp_spear:{role:'근접',desc:'한음 집안 사병. 긴 창을 씀.'},sp_shield:{role:'방어',desc:'큰 나무 방패를 든 한음 집안 사병.'},
   sp_dancer:{role:'치유',desc:'방울을 흔들어 자객들을 치료하는 가면 무희.'},
-  m8_rat:{role:'근접',desc:'개만 한 수로 쥐. 떼로 몰려와요.'},m8_centi:{role:'근접',desc:'큰 집게턱을 가진 수로 지네.'},m8_moss:{role:'근접',desc:'이끼 낀 물귀신. 길게 뻗은 팔에 잡히면 느려져요.'},
-  m8_bat:{role:'원거리',desc:'흑요석 날개의 박쥐.'},m8_fire:{role:'원거리',desc:'횃불을 든 불 도깨비. 불을 던져요.'},m8_armor:{role:'방어',desc:'보랏빛이 깃든 빈 갑옷. 녹슨 극을 휘둘러요.'},
+  m8_rat:{role:'근접',desc:'개만 한 수로 쥐. 떼로 몰려옴.'},m8_centi:{role:'근접',desc:'큰 집게턱을 가진 수로 지네.'},m8_moss:{role:'근접',desc:'이끼 낀 물귀신. 길게 뻗은 팔에 잡히면 느려짐.'},
+  m8_bat:{role:'원거리',desc:'흑요석 날개의 박쥐.'},m8_fire:{role:'원거리',desc:'횃불을 든 불 도깨비. 불을 던짐.'},m8_armor:{role:'방어',desc:'보랏빛이 깃든 빈 갑옷. 녹슨 극을 휘두름.'},
 });
 const _makeUnitA8=makeUnit;makeUnit=function(o){const u=_makeUnitA8(o);const c=o.cls;
   if(!o.gen&&c){
@@ -318,19 +318,19 @@ const _battleRewardsA8=battleRewards;battleRewards=function(win){const id=W&&W.b
 
 /* ---------- 보스 단계 패턴 ---------- */
 Object.assign(BP,{
- a8_3:[{n:'비단 칼날',t:'빛나는 원에 칼날 비단이 돌아요 — 원 밖으로'},{n:'무희 부르기',t:'11초마다 가면 무희 둘 — 치유하는 무희 먼저',summon:{every:11,list:['sp_dancer','sp_dagger'],max:6}},
-       {n:'마지막 칼춤',t:'빨라지고 받는 피해 +25% — 몰아치세요',berserk:1}],
- a8_6:[{n:'마름쇠 뿌리기',t:'달아나며 마름쇠를 뿌려요'},{n:'쥐 떼',t:'10초마다 큰 쥐 둘 — 길을 막아요',summon:{every:10,list:['m8_rat','m8_rat'],max:6}},
-       {n:'막다른 쥐',t:'궁지에 몰려 빨라져요 — 궁수·술사로 마무리',berserk:1}],
- a8_8:[{n:'녹슨 극',t:'극을 크게 휘둘러요'},{n:'보랏빛 맥동',t:'9초마다 흑요석 저주 2곳 — 원에서 비키세요',zones:{every:9,n:2,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
+ a8_3:[{n:'비단 칼날',t:'빛나는 원에 칼날 비단이 회전 — 원 밖으로'},{n:'무희 부르기',t:'11초마다 가면 무희 둘 — 치유하는 무희 먼저',summon:{every:11,list:['sp_dancer','sp_dagger'],max:6}},
+       {n:'마지막 칼춤',t:'빨라지고 받는 피해 +25% — 몰아치기',berserk:1}],
+ a8_6:[{n:'마름쇠 뿌리기',t:'달아나며 마름쇠를 뿌림'},{n:'쥐 떼',t:'10초마다 큰 쥐 둘 — 길을 막음',summon:{every:10,list:['m8_rat','m8_rat'],max:6}},
+       {n:'막다른 쥐',t:'궁지에 몰려 빨라짐 — 궁수·술사로 마무리',berserk:1}],
+ a8_8:[{n:'녹슨 극',t:'극을 크게 휘두름'},{n:'보랏빛 맥동',t:'9초마다 흑요석 저주 2곳 — 원에서 비키기',zones:{every:9,n:2,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
        {n:'빈 갑옷의 분노',t:'가까이 있으면 저주 피해 · 받는 피해 +25%',aura:{r:110,mul:.16,slow:20},berserk:1}],
- a8_10:[{n:'그림자 손아귀',t:'멀리 있는 아군을 그림자 손으로 끌어당겨요 — 끌려가면 빨리 빠져나오세요'},
-        {n:'그림자 분신',t:'12초마다 분신 둘 — 분신은 약하지만 아프게 때려요',summon:{every:12,list:['sp_dagger','sp_needle'],max:6}},
-        {n:'그림자 걸음',t:'9초마다 뒷줄로 순간 이동 + 광폭 — 뒷줄과 부루왕을 지키세요',blink:{every:9,mul:1.35},berserk:1}],
+ a8_10:[{n:'그림자 손아귀',t:'멀리 있는 아군을 그림자 손으로 끌어당김 — 끌려가면 빨리 빠져나오기'},
+        {n:'그림자 분신',t:'12초마다 분신 둘 — 분신은 약하지만 아프게 때림',summon:{every:12,list:['sp_dagger','sp_needle'],max:6}},
+        {n:'그림자 걸음',t:'9초마다 뒷줄로 순간 이동 + 광폭 — 뒷줄과 부루왕을 지키기',blink:{every:9,mul:1.35},berserk:1}],
 });
-BOSS_UNIQ.juinun={n:'연막 도주',d:'가까이 오면 연막을 뿌리고 달아나요',g:'🐀'};
-BOSS_UNIQ.redfan={n:'비단 칼날',d:'8초마다 빛나는 원에 칼날 비단이 돌아요',g:'🪭'};
-BOSS_UNIQ.shadowhand={n:'그림자 손아귀',d:'7초마다 먼 아군을 끌어당겨 할퀴어요',g:'🖐'};
+BOSS_UNIQ.juinun={n:'연막 도주',d:'가까이 오면 연막을 뿌리고 달아남',g:'🐀'};
+BOSS_UNIQ.redfan={n:'비단 칼날',d:'8초마다 빛나는 원에 칼날 비단이 회전',g:'🪭'};
+BOSS_UNIQ.shadowhand={n:'그림자 손아귀',d:'7초마다 먼 아군을 끌어당겨 할큄',g:'🖐'};
 
 /* ---------- 전투 준비 ---------- */
 function nearW8(x,y){if(walkable(x,y))return[x,y];const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));return[(cx+.5)*CELL,(cy+.5)*CELL]}

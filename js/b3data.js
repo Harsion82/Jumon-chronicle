@@ -30,9 +30,9 @@ Object.assign(CLS,{
 ROW.blackhorn={bk_axe:0,bk_sling:1,bk_spear:2,bk_archer:3,bk_berserk:4,bk_shaman:5,bk_heavy:6};
 Object.assign(UNIT_R,{bk_heavy:24,geomppul:26,gohan_t:22});
 Object.assign(CLS_INFO,{
-  bk_axe:{role:'근접',desc:'뿔 달린 가죽 모자를 쓴 검은 뿔 부족 전사.'},bk_sling:{role:'원거리',desc:'가죽 투석구로 돌을 던져요.'},
+  bk_axe:{role:'근접',desc:'뿔 달린 가죽 모자를 쓴 검은 뿔 부족 전사.'},bk_sling:{role:'원거리',desc:'가죽 투석구로 돌을 던짐.'},
   bk_spear:{role:'근접',desc:'찰갑 조끼를 입은 창병.'},bk_archer:{role:'원거리',desc:'검은 털 두건을 쓴 궁수.'},
-  bk_berserk:{role:'근접',desc:'붉은 칠을 하고 쇠몽둥이 둘을 휘두르는 광전사. 빠르고 아파요.'},bk_shaman:{role:'치유',desc:'소뿔 지팡이로 제 편을 치료하는 뿔 무당. 먼저 잡으세요.'},
+  bk_berserk:{role:'근접',desc:'붉은 칠을 하고 쇠몽둥이 둘을 휘두르는 광전사. 빠르고 아픔.'},bk_shaman:{role:'치유',desc:'소뿔 지팡이로 제 편을 치료하는 뿔 무당. 먼저 잡기.'},
   bk_heavy:{role:'방어',desc:'뿔 투구에 큰 청동 망치. 검은 뿔의 친위병.'},
 });
 const _makeUnitB3=makeUnit;makeUnit=function(o){const u=_makeUnitB3(o);const c=o.cls;
@@ -295,12 +295,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b3_10:[{n:'망치 내려찍기',t:'5초마다 망치를 내리찍어 둘레에 충격파를 일으켜요 — 붉은 원에서 비키세요',zones:{every:5,n:1,r:95,mul:1.6,col:'#ffb060',fx:['fx_o',0],onBoss:1}},
-        {n:'소뿔 나팔 · 방패진',t:'소뿔 나팔로 20초마다 전사를 불러요 — 뿔 투구 중장병 둘이 지키는 동안 받는 피해 70% 감소. 중장병부터!',summon:{every:20,list:['bk_berserk','bk_axe','bk_shaman'],max:4},guard:{cls:'bk_heavy',n:2}},
-        {n:'광폭 뿔 돌진',t:'광폭 — 6초마다 일직선 뿔 돌진(붉은 선) + 망치 충격파가 계속돼요',berserk:1,charge:{every:6,mul:1.7},zones:{every:7,n:2,r:80,mul:1.3,col:'#ffb060',fx:['fx_o',0]}}],
+ b3_10:[{n:'망치 내려찍기',t:'5초마다 망치를 내리찍어 둘레에 충격파를 일으킴 — 붉은 원에서 비키기',zones:{every:5,n:1,r:95,mul:1.6,col:'#ffb060',fx:['fx_o',0],onBoss:1}},
+        {n:'소뿔 나팔 · 방패진',t:'소뿔 나팔로 20초마다 전사를 부름 — 뿔 투구 중장병 둘이 지키는 동안 받는 피해 70% 감소. 중장병부터!',summon:{every:20,list:['bk_berserk','bk_axe','bk_shaman'],max:4},guard:{cls:'bk_heavy',n:2}},
+        {n:'광폭 뿔 돌진',t:'광폭 — 6초마다 일직선 뿔 돌진(붉은 선) + 망치 충격파가 계속됨',berserk:1,charge:{every:6,mul:1.7},zones:{every:7,n:2,r:80,mul:1.3,col:'#ffb060',fx:['fx_o',0]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b3_10='hammerslam';
-BOSS_UNIQ.geomppul={n:'소뿔 돌진',d:'검은 소뿔 기운을 두르고 일직선으로 들이받아요',g:'🐂'};
+BOSS_UNIQ.geomppul={n:'소뿔 돌진',d:'검은 소뿔 기운을 두르고 일직선으로 들이받음',g:'🐂'};
 /* 충격파 장판이 보스 발밑에 생기도록 · 돌진 효과 */
 const _updateB3b=update;update=function(dt){_updateB3b(dt);try{if(!W||W.over||W.bid!=='b3_10')return;const B=W.boss;if(!B||B.dead)return;
   for(const z of W.zones){if(z.team===1&&!z._b3&&z.r>=80&&dist(z,B)<260){z._b3=1;if((B.bp&&B.bp.p||1)===1){z.x=B.x;z.y=B.y}}}

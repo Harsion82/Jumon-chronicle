@@ -50,7 +50,7 @@ if(typeof TIP_BTN!=='undefined')TIP_BTN.n3Btn='n3';
 /* ---------- 인물창 기술 칸: G(함성) 칸 추가 ---------- */
 SK_SLOTS.splice(3,0,['n3','G']);
 const _skSlotInfoSH=skSlotInfo;skSlotInfo=function(k,slot){if(slot!=='n3')return _skSlotInfoSH(k,slot);const sid=nskSlotId(k,2);
-  if(!sid)return{id:'n3',ico:'<span class="dim" style="font-size:22px">📯</span>',name:'(비어 있음)',desc:'함성·보조 기술이 생기면 여기에 넣어요',rank:0,max:5,open:false,swap:false};
+  if(!sid)return{id:'n3',ico:'<span class="dim" style="font-size:22px">📯</span>',name:'(비어 있음)',desc:'함성·보조 기술이 생기면 여기에 넣음',rank:0,max:5,open:false,swap:false};
   const d=nskDef(k,sid);return{id:'n3',ico:skillIcon(d.ico,40),name:d.name,desc:`재사용 ${d.cd}초 · ${d.desc||''}`,rank:actRank(k,'n3'),max:5,open:true,swap:shoutChoices(k).length>1}};
 const _skCandsSH=skCands;skCands=function(k,slot){if(slot!=='n3')return _skCandsSH(k,slot);const cur=nskSlotId(k,2);const ef=[nskSlotId(k,0),nskSlotId(k,1)];
   return shoutChoices(k).map(sid=>{const d=nskDef(k,sid);return{v:sid,ico:skillIcon(d.ico,34),name:d.name,desc:`재사용 ${d.cd}초 · ${d.desc||''}`,on:sid===cur,

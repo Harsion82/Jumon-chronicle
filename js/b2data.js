@@ -35,11 +35,11 @@ ROW.bounty={bh_chain:0,bh_net:1,bh_hound:2,bh_jav:3,bh_xbow:4,bh_trap:5,bh_axe:6
 ROW.monb2={mb2_hound:0,mb2_hawk:1,mb2_deer:2,mb2_wolf:3,mb2_bear:4,mb2_tiger:5};
 Object.assign(UNIT_R,{bh_axe:23,mb2_bear:26,mb2_tiger:26,mb2_deer:22});
 Object.assign(CLS_INFO,{
-  bh_chain:{role:'근접',desc:'쇠사슬 낫을 휘두르는 현상금 사냥꾼.'},bh_net:{role:'원거리',desc:'그물을 던져요. 맞으면 잠깐 묶여요.'},
-  bh_hound:{role:'근접',desc:'사냥개를 부리는 조련사.'},bh_jav:{role:'원거리',desc:'투창을 던지는 사냥꾼.'},bh_xbow:{role:'원거리',desc:'멀리서 노리는 쇠뇌 저격수. 아파요.'},
-  bh_trap:{role:'근접',desc:'쇠덫을 놓는 사냥꾼. 맞으면 느려져요.'},bh_axe:{role:'방어',desc:'큰 도끼를 든 덩치 큰 사냥꾼.'},
-  mb2_hound:{role:'근접',desc:'냄새를 쫓는 추적견. 아주 빨라요.'},mb2_hawk:{role:'근접',desc:'한나라 밀정이 부리는 사냥매.'},mb2_deer:{role:'과녁',desc:'큰 뿔사슴. 사람을 보면 달아나요.'},
-  mb2_wolf:{role:'근접',desc:'봄 산의 굶주린 늑대.'},mb2_bear:{role:'방어',desc:'겨울잠에서 깬 산곰. 아주 단단해요.'},mb2_tiger:{role:'근접',desc:'쇠사슬 범이 부리는 범. 사납고 빨라요.'},
+  bh_chain:{role:'근접',desc:'쇠사슬 낫을 휘두르는 현상금 사냥꾼.'},bh_net:{role:'원거리',desc:'그물을 던짐. 맞으면 잠깐 묶임.'},
+  bh_hound:{role:'근접',desc:'사냥개를 부리는 조련사.'},bh_jav:{role:'원거리',desc:'투창을 던지는 사냥꾼.'},bh_xbow:{role:'원거리',desc:'멀리서 노리는 쇠뇌 저격수. 아픔.'},
+  bh_trap:{role:'근접',desc:'쇠덫을 놓는 사냥꾼. 맞으면 느려짐.'},bh_axe:{role:'방어',desc:'큰 도끼를 든 덩치 큰 사냥꾼.'},
+  mb2_hound:{role:'근접',desc:'냄새를 쫓는 추적견. 아주 빠름.'},mb2_hawk:{role:'근접',desc:'한나라 밀정이 부리는 사냥매.'},mb2_deer:{role:'과녁',desc:'큰 뿔사슴. 사람을 보면 달아남.'},
+  mb2_wolf:{role:'근접',desc:'봄 산의 굶주린 늑대.'},mb2_bear:{role:'방어',desc:'겨울잠에서 깬 산곰. 아주 단단함.'},mb2_tiger:{role:'근접',desc:'쇠사슬 범이 부리는 범. 사납고 빠름.'},
 });
 const _makeUnitB2=makeUnit;makeUnit=function(o){const u=_makeUnitB2(o);const c=o.cls;
   if(!o.gen&&c){
@@ -285,12 +285,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 패턴 (쇠사슬 범) ---------- */
 Object.assign(BP,{
- b2_10:[{n:'사슬 휘두르기',t:'사슬낫으로 멀리서 휩쓸어요'},
-        {n:'끌어당기는 사슬 · 범 풀기',t:'7초마다 멀리 있는 장수를 사슬로 끌어당겨요 — 묶여 있던 범이 풀려나요',summon:{every:30,list:['mb2_tiger'],max:1}},
-        {n:'덫 골짜기',t:'광폭 — 8초마다 덫이 깔려요. 붉은 원에서 비키세요',berserk:1,zones:{every:8,n:3,r:66,mul:1.2,col:'#ff5a3a',fx:['fx_n',3]}}],
+ b2_10:[{n:'사슬 휘두르기',t:'사슬낫으로 멀리서 휩씀'},
+        {n:'끌어당기는 사슬 · 범 풀기',t:'7초마다 멀리 있는 장수를 사슬로 끌어당김 — 묶여 있던 범이 풀려남',summon:{every:30,list:['mb2_tiger'],max:1}},
+        {n:'덫 골짜기',t:'광폭 — 8초마다 덫이 깔림. 붉은 원에서 비키기',berserk:1,zones:{every:8,n:3,r:66,mul:1.2,col:'#ff5a3a',fx:['fx_n',3]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b2_10='trapsnap';
-BOSS_UNIQ.soesasul={n:'끌어당기는 사슬',d:'멀리 있는 장수를 쇠사슬로 끌어와 내리쳐요',g:'⛓'};
+BOSS_UNIQ.soesasul={n:'끌어당기는 사슬',d:'멀리 있는 장수를 쇠사슬로 끌어와 내리침',g:'⛓'};
 /* 2단계부터: 7초마다 가장 먼 장수를 끌어당김 */
 const _updateB2b=update;update=function(dt){_updateB2b(dt);try{if(!W||W.over||W.bid!=='b2_10')return;const B=W.boss;if(!B||B.dead||!B.bp||(B.bp.p||1)<2)return;
   B._pullT=(B._pullT==null?3:B._pullT)-dt;if(B._pullT>0)return;B._pullT=7;

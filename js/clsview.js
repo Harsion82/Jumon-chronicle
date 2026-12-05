@@ -3,13 +3,13 @@
    병종 탭(병종별 스킬 나무) · 병사 기술 아이콘(마우스 올리기/터치로 설명) · 병사 장비 팝업
    ===================================================================== */
 const CLS_SKILL={
-  sword:{name:'검과 방패',ico:'t:sera:0:0',d:'근접 기본병. 앞줄에서 적을 막아 서요.'},
-  archer:{name:'사격',ico:'t:hayun:0:0',d:'멀리서 화살을 쏴요. 사거리가 길어요.'},
-  mage:{name:'폭발 주술',ico:'t:yeonhwa:0:0',d:'맞은 자리 주변의 적까지 함께 피해를 줘요.'},
-  cav:{name:'돌격',ico:'t:kasha:0:2',d:'원거리·무녀를 상대로 피해 ×1.5. 이동이 빨라요.'},
-  priest:{name:'치유',ico:'t:yul:0:0',d:'체력이 낮은 아군을 찾아가 치료해요. 치유하면 적의 어그로가 쌓여요.'},
-  heavy:{name:'도발',ico:'t:leon:2:6',d:'8초마다 근처 적 3명을 3초 동안 자기에게 끌어와요. 위협 2.2배.'},
-  banner:{name:'사기 오라',ico:'t:leon:2:7',d:'주변 아군의 공격력이 +20% 올라요.'},
+  sword:{name:'검과 방패',ico:'t:sera:0:0',d:'근접 기본병. 앞줄에서 적을 막아섬.'},
+  archer:{name:'사격',ico:'t:hayun:0:0',d:'멀리서 화살을 쏨. 사거리가 김.'},
+  mage:{name:'폭발 주술',ico:'t:yeonhwa:0:0',d:'맞은 자리 주변의 적까지 함께 피해를 줌.'},
+  cav:{name:'돌격',ico:'t:kasha:0:2',d:'원거리·무녀를 상대로 피해 ×1.5. 이동이 빠름.'},
+  priest:{name:'치유',ico:'t:yul:0:0',d:'체력이 낮은 아군을 찾아가 치료. 치유하면 적의 어그로가 쌓임.'},
+  heavy:{name:'도발',ico:'t:leon:2:6',d:'8초마다 근처 적 3명을 3초 동안 자기에게 끌어옴. 위협 2.2배.'},
+  banner:{name:'사기 오라',ico:'t:leon:2:7',d:'주변 아군의 공격력이 +20% 오름.'},
 };
 const CICO={atkPct:'t:leon:0:0',defPct:'t:elia:1:0',hpPct:'t:leon:1:0',dmgRed:'t:leon:1:3',aspd:'t:sera:1:6',spd:'t:sera:1:0',acc:'t:hayun:0:1',rangePct:'t:hayun:0:3',
   splashPct:'t:yeonhwa:0:8',vsRangedAdd:'t:kasha:0:4',healBonus:'t:yul:0:6',auraAdd:'t:leon:2:7',auraRange:'t:leon:2:9',crit:'t:sera:0:1'};

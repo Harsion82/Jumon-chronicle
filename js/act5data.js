@@ -50,15 +50,15 @@ ROW.mon5={s_gob:0,s_conch:1,s_crab:2,s_jelly:3,s_tent:4,s_eel:5};
 Object.assign(UNIT_R,{p_shield:21,p_oar:21,o_salt:20,s_crab:22,s_tent:22,s_eel:18,s_jelly:17});
 Object.assign(CLS_INFO,{
   p_cut:{role:'근접',desc:'굽은 칼을 휘두르는 밀수선 해적.'},p_spear:{role:'근접',desc:'긴 작살로 찌르는 해적.'},
-  p_xbow:{role:'원거리',desc:'한나라 쇠뇌로 멀리서 쏘는 해적.'},p_fire:{role:'원거리',desc:'불붙은 항아리를 던져 넓게 태워요.'},
+  p_xbow:{role:'원거리',desc:'한나라 쇠뇌로 멀리서 쏘는 해적.'},p_fire:{role:'원거리',desc:'불붙은 항아리를 던져 넓게 태움.'},
   p_shield:{role:'방어',desc:'둥근 나무 방패와 몽둥이를 든 해적.'},p_witch:{role:'원거리',desc:'흑요석 지팡이로 보랏빛 구슬을 쏘는 무녀.'},
   p_oar:{role:'근접',desc:'커다란 노를 휘두르는 힘센 노잡이.'},
   o_fork:{role:'근접',desc:'삼지창으로 고기를 잡던 옥저 어부.'},o_stone:{role:'원거리',desc:'갯돌을 던지는 바닷마을 아낙.'},
-  o_harp:{role:'근접',desc:'고래를 잡던 작살로 찔러요.'},o_net:{role:'원거리',desc:'그물을 던져 적의 발을 묶어요.'},
-  o_bow:{role:'원거리',desc:'바닷새를 쏘던 어촌 궁수.'},o_salt:{role:'방어',desc:'소금 가래를 든 든든한 일꾼.'},o_bell:{role:'치유',desc:'방울을 흔들어 다친 이를 치료해요.'},
-  s_gob:{role:'근접',desc:'뼈 작살을 든 외뿔 바다 도깨비.'},s_conch:{role:'원거리',desc:'커다란 소라로 물줄기를 쏘아요.'},
-  s_crab:{role:'방어',desc:'껍데기가 단단한 커다란 게.'},s_jelly:{role:'원거리',desc:'찌릿한 번개 촉수를 가진 해파리 정령. 맞으면 잠시 느려져요.'},
-  s_tent:{role:'고정',desc:'땅에서 솟아오른 먹물왕의 촉수. 움직이지 않아요.'},s_eel:{role:'근접',desc:'등에 흑요석이 돋은 곰치. 아주 빨라요.'},
+  o_harp:{role:'근접',desc:'고래를 잡던 작살로 찌름.'},o_net:{role:'원거리',desc:'그물을 던져 적의 발을 묶음.'},
+  o_bow:{role:'원거리',desc:'바닷새를 쏘던 어촌 궁수.'},o_salt:{role:'방어',desc:'소금 가래를 든 든든한 일꾼.'},o_bell:{role:'치유',desc:'방울을 흔들어 다친 이를 치료.'},
+  s_gob:{role:'근접',desc:'뼈 작살을 든 외뿔 바다 도깨비.'},s_conch:{role:'원거리',desc:'커다란 소라로 물줄기를 쏨.'},
+  s_crab:{role:'방어',desc:'껍데기가 단단한 커다란 게.'},s_jelly:{role:'원거리',desc:'찌릿한 번개 촉수를 가진 해파리 정령. 맞으면 잠시 느려짐.'},
+  s_tent:{role:'고정',desc:'땅에서 솟아오른 먹물왕의 촉수. 움직이지 않음.'},s_eel:{role:'근접',desc:'등에 흑요석이 돋은 곰치. 아주 빠름.'},
 });
 const _makeUnitA5=makeUnit;makeUnit=function(o){const u=_makeUnitA5(o);const c=o.cls;
   if(!o.gen&&c){
@@ -489,11 +489,11 @@ drawSel=function(){if(_drawSelA5)_drawSelA5();if(!W)return;
     ctx.strokeStyle='rgba(190,210,240,.38)';ctx.lineWidth=1.2;ctx.beginPath();for(const r of St.rain){ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-r.l*.18,r.y+r.l)}ctx.stroke();
     if(St.flash>0){ctx.fillStyle=`rgba(235,240,255,${St.flash*.45})`;ctx.fillRect(0,0,W.w,W.h)}ctx.restore()}};
 
-BOSS_UNIQ.hook={n:'쇠사슬 갈고리',d:'8초마다 멀리 있는 아군을 갈고리로 끌어당겨 1초 동안 묶어요',g:'🪝'};
-BOSS_UNIQ.mulgwi={n:'소용돌이',d:'8초마다 소용돌이로 주변 아군을 느리게 하고, 체력이 줄면 해파리를 불러요',g:'🌀'};
+BOSS_UNIQ.hook={n:'쇠사슬 갈고리',d:'8초마다 멀리 있는 아군을 갈고리로 끌어당겨 1초 동안 묶음',g:'🪝'};
+BOSS_UNIQ.mulgwi={n:'소용돌이',d:'8초마다 소용돌이로 주변 아군을 느리게 하고, 체력이 줄면 해파리를 부름',g:'🌀'};
 BOSS_UNIQ.inkking={n:'바다의 주인',d:'움직이지 않음 · 가까우면 촉수 내려치기, 멀면 먹물(명중 감소), 주기적으로 촉수 소환',g:'🐙'};
-BOSS_UNIQ.s_gob={n:'물결 내려치기',d:'7초마다 작살로 땅을 쳐서 주변을 느리게 해요',g:'🌊'};
-BOSS_UNIQ.s_crab={n:'껍데기 닫기',d:'9초마다 4초 동안 받는 피해 40% 감소, 집게로 세게 집어요',g:'🦀'};
+BOSS_UNIQ.s_gob={n:'물결 내려치기',d:'7초마다 작살로 땅을 쳐서 주변을 느리게 함',g:'🌊'};
+BOSS_UNIQ.s_crab={n:'껍데기 닫기',d:'9초마다 4초 동안 받는 피해 40% 감소, 집게로 세게 집음',g:'🦀'};
 
 /* ---------- 주원 나이별 모습 (청년: 1장 · 전성기: 2~4장 · 장년 왕: 5장) ----------
    장(章)에 age:'prime' / 'king' 을 적으면 그 장부터 전투 시트와 초상화가 바뀜. 지금 있는 막은 모두 1장 → 청년 */

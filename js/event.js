@@ -49,8 +49,8 @@ function evLv(){let m=1;PARTY.forEach(k=>m=Math.max(m,S.gens[k].lv));return Math
 function startEvent(kind){const id='ev_'+kind;const d=BATTLES[id];const [mp,st]=EVMAP[kind]();d.map=mp;d.start=st;d.enemyLv=evLv();d.bgm=kind==='pig'?'pigpen':'gobfield';
 hide('mapui');hide('modal');beginBattle(id)}
 function openEventPick(){const box=$('modalBox');
-  box.innerHTML=`<div class="picker evpick"><h3>🎪 이벤트 전장</h3><div class="dim small">적 레벨은 지금 부대의 최고 레벨(Lv${evLv()})에 맞춰져요. 여기서는 쓰러져도 무덤에 가지 않고, 나오면 모두 원래대로 돌아와요.</div>
-    <div class="evcards"><button class="evc ${evPigOpen()?'':'evlock'}" data-ev="pig" ${evPigOpen()?'':'disabled'}><b>🐷 비밀의 돼지우리</b><small>할버드 돼지 떼 · 10웨이브 · 돼지왕</small><span>${evPigOpen()?'아이템 약 3배 · 모든 장비가 나옴<br>✨ 드물게 황금돼지 (유니크 이상 확정)<br>경험치는 적게':'🔒 2장을 끝내면 열려요'}</span></button>
+  box.innerHTML=`<div class="picker evpick"><h3>🎪 이벤트 전장</h3><div class="dim small">적 레벨은 지금 부대의 최고 레벨(Lv${evLv()})에 맞춤 · 쓰러져도 무덤에 가지 않고, 나오면 모두 원래대로</div>
+    <div class="evcards"><button class="evc ${evPigOpen()?'':'evlock'}" data-ev="pig" ${evPigOpen()?'':'disabled'}><b>🐷 비밀의 돼지우리</b><small>할버드 돼지 떼 · 10웨이브 · 돼지왕</small><span>${evPigOpen()?'아이템 약 3배 · 모든 장비가 나옴<br>✨ 드물게 황금돼지 (유니크 이상 확정)<br>경험치는 적게':'🔒 2장을 끝내면 열림'}</span></button>
     <button class="evc" data-ev="gob"><b>👹 도깨비 방망이 수련터</b><small>150초 · 연속 처치 콤보 · 황금 도깨비</small><span>경험치 많이 (이야기 전투 약 4배) · 골드 조금<br>아이템은 안 나옴</span></button></div>
     <div class="btnrow"><button id="evx">닫기</button></div></div>`;show('modal');$('evx').onclick=()=>hide('modal');
   box.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{if(b.dataset.ev==='pig'&&!evPigOpen()){toast('비밀의 돼지우리는 2장을 끝내면 열려요');return}sfx('click');startEvent(b.dataset.ev)})}

@@ -36,11 +36,11 @@ ROW.hanarmy={ha_ram:0,ha_cata:1,ha_tower:2,ha_ladder:3,ha_halberd:4,ha_cav:5,ha_
 const SIEGE10=new Set(['ha_ram','ha_cata','ha_tower']);
 Object.assign(UNIT_R,{ha_ram:30,ha_cata:30,ha_tower:32,ha_cav:24,yangjin:26,mask10:21,wangji10:22,choa_npc:20});
 Object.assign(CLS_INFO,{
-  ha_ram:{role:'공성',desc:'지붕 덮인 충차. 아주 질기고 느려요. 성문을 부숴요.'},ha_cata:{role:'공성',desc:'불붙은 돌을 멀리 던져 넓게 때려요. 가까이 붙으면 약해요.'},
-  ha_tower:{role:'공성',desc:'바퀴 달린 공성탑. 위에서 활을 쏴요.'},ha_ladder:{role:'근접',desc:'긴 사다리를 메고 성벽으로 달려들어요.'},
-  ha_halberd:{role:'근접',desc:'금테 두른 흑철 찰갑의 정예 극병.'},ha_cav:{role:'기병',desc:'말까지 갑옷을 입힌 철기병. 돌격이 아파요.'},ha_drum:{role:'치유',desc:'전고를 울려 병사들을 일으켜요 — 먼저 노리세요.'},
-  yangjin:{role:'보스',desc:'한나라 침공군의 총대장. 지금은 이길 수 없는 상대예요.'},wangji10:{role:'보스',desc:'한나라 상인의 얼굴 뒤에 숨은 흑요석 사교의 배후.'},
-  mask10:{role:'근접',desc:'양진 밑의 가면 검객. 칼이 몹시 빨라요.'},cult10:{role:'원거리',desc:'흑요석 구슬을 던지는 사교도.'},
+  ha_ram:{role:'공성',desc:'지붕 덮인 충차. 아주 질기고 느림. 성문을 부숨.'},ha_cata:{role:'공성',desc:'불붙은 돌을 멀리 던져 넓게 때림. 가까이 붙으면 약함.'},
+  ha_tower:{role:'공성',desc:'바퀴 달린 공성탑. 위에서 활을 쏨.'},ha_ladder:{role:'근접',desc:'긴 사다리를 메고 성벽으로 달려듦.'},
+  ha_halberd:{role:'근접',desc:'금테 두른 흑철 찰갑의 정예 극병.'},ha_cav:{role:'기병',desc:'말까지 갑옷을 입힌 철기병. 돌격이 아픔.'},ha_drum:{role:'치유',desc:'전고를 울려 병사들을 일으킴 — 먼저 노리기.'},
+  yangjin:{role:'보스',desc:'한나라 침공군의 총대장. 지금은 이길 수 없는 상대.'},wangji10:{role:'보스',desc:'한나라 상인의 얼굴 뒤에 숨은 흑요석 사교의 배후.'},
+  mask10:{role:'근접',desc:'양진 밑의 가면 검객. 칼이 몹시 빠름.'},cult10:{role:'원거리',desc:'흑요석 구슬을 던지는 사교도.'},
 });
 const _makeUnitB10=makeUnit;makeUnit=function(o){const u=_makeUnitB10(o);const c=o.cls;
   if(!o.gen&&c&&ROW.hanarmy[c]!==undefined){u.sheet='t_hanarmy';u.row=ROW.hanarmy[c];u.mon=false;if(SIEGE10.has(c))u.scale=1.55;else if(c==='ha_cav')u.scale=1.12}
@@ -331,12 +331,12 @@ const _drawSpriteB10=drawSprite;drawSprite=function(u,a){if(u&&u.fled)return;ret
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b10_10:[{n:'천군의 극',t:'6초마다 극을 휘두르며 파고들어요(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.5},zones:{every:9,n:2,r:90,mul:.9,col:'#e0303a',fx:['fx_v',2]}},
-         {n:'창의 벽',t:'12초마다 정예 극병을 불러요 — 7초마다 창의 벽이 찔러 와요(붉은 원)',summon:{every:12,list:['ha_halberd','ha_halberd'],max:5},charge:{every:7,mul:1.4},zones:{every:7,n:3,r:88,mul:1.0,col:'#ff5040',fx:['fx_v',3]}},
+ b10_10:[{n:'천군의 극',t:'6초마다 극을 휘두르며 파고들어요(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.5},zones:{every:9,n:2,r:90,mul:.9,col:'#e0303a',fx:['fx_v',2]}},
+         {n:'창의 벽',t:'12초마다 정예 극병을 부름 — 7초마다 창의 벽이 찔러 와요(붉은 원)',summon:{every:12,list:['ha_halberd','ha_halberd'],max:5},charge:{every:7,mul:1.4},zones:{every:7,n:3,r:88,mul:1.0,col:'#ff5040',fx:['fx_v',3]}},
          {n:'불화살 일제 사격',t:'광폭 — 6초마다 불붙은 돌과 화살이 쏟아져요(주황 원 4곳)',berserk:1,charge:{every:5,mul:1.6},zones:{every:6,n:4,r:92,mul:1.0,col:'#ff8a2a',fx:['fx_v',0]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b10_10='wgcatapult';
-BOSS_UNIQ.yangjin={n:'천군의 극',d:'초승달 날의 극으로 크게 휘둘러 앞을 쓸어요',g:'🛡'};
+BOSS_UNIQ.yangjin={n:'천군의 극',d:'초승달 날의 극으로 크게 휘둘러 앞을 쓸어버림',g:'🛡'};
 
 /* ---------- 아이템 ---------- */
 (function(){const X=[['x_b10_bar','weapon','gsword','왕검성 성문 빗장',{atkPct:15,critDmg:10,hpPct:4},'청동 띠를 두른 쇠 빗장. 무진이 다시 걸었던 바로 그 빗장이다.',5,[0,0],'icons_b10'],

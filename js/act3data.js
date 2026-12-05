@@ -40,15 +40,15 @@ ROW.tiger={t_axe:0,t_spear:1,t_archer:2,t_sling:3,t_brute:4,t_shaman:5,t_tamer:6
 ROW.mon3={s_wolf:0,yeti:1,ibat:2,sbear:3,ispirit:4,baekho:0};
 Object.assign(UNIT_R,{t_brute:23,h_brute:24,sbear:25,yeti:22,s_wolf:19,ibat:17,ispirit:17});
 Object.assign(CLS_INFO,{
-  t_axe:{role:'근접',desc:'손도끼와 가죽 방패를 든 범 부족 전사.'},t_spear:{role:'근접',desc:'긴 창으로 한 걸음 밖에서 찔러요.'},
-  t_archer:{role:'원거리',desc:'눈밭에서 짐승을 쫓던 범 부족 사냥꾼.'},t_sling:{role:'원거리',desc:'가죽 끈으로 돌을 던져 범위로 때려요.'},
-  t_brute:{role:'돌격',desc:'범 머리 가죽을 쓴 장사. 몽둥이 한 방이 묵직해요.'},t_shaman:{role:'치유',desc:'방울을 흔들어 전사들을 치료해요. 먼저 노리세요.'},
-  t_tamer:{role:'근접',desc:'채찍과 뼈 나팔로 짐승을 부려요.'},
-  h_axe:{role:'근접',desc:'흑요석에 홀린 범 전사. 아픔도 모르고 달려들어요.'},h_spear:{role:'근접',desc:'흑요석에 홀린 창잡이.'},
-  h_archer:{role:'원거리',desc:'흑요석에 홀린 사냥꾼.'},h_brute:{role:'돌격',desc:'흑요석에 홀린 장사. 아주 질겨요.'},
+  t_axe:{role:'근접',desc:'손도끼와 가죽 방패를 든 범 부족 전사.'},t_spear:{role:'근접',desc:'긴 창으로 한 걸음 밖에서 찌름.'},
+  t_archer:{role:'원거리',desc:'눈밭에서 짐승을 쫓던 범 부족 사냥꾼.'},t_sling:{role:'원거리',desc:'가죽 끈으로 돌을 던져 범위로 때림.'},
+  t_brute:{role:'돌격',desc:'범 머리 가죽을 쓴 장사. 몽둥이 한 방이 묵직함.'},t_shaman:{role:'치유',desc:'방울을 흔들어 전사들을 치료. 먼저 노리기.'},
+  t_tamer:{role:'근접',desc:'채찍과 뼈 나팔로 짐승을 부림.'},
+  h_axe:{role:'근접',desc:'흑요석에 홀린 범 전사. 아픔도 모르고 달려듦.'},h_spear:{role:'근접',desc:'흑요석에 홀린 창잡이.'},
+  h_archer:{role:'원거리',desc:'흑요석에 홀린 사냥꾼.'},h_brute:{role:'돌격',desc:'흑요석에 홀린 장사. 아주 질김.'},
   s_wolf:{role:'근접',desc:'무리 지어 빠르게 달려드는 눈늑대.'},yeti:{role:'근접',desc:'눈 도깨비라 불리는 털북숭이 설인.'},
-  ibat:{role:'근접',desc:'얼음 날개로 빠르게 날아드는 박쥐. 약하지만 많아요.'},sbear:{role:'돌격',desc:'거대한 눈곰. 맷집과 힘이 아주 세요.'},
-  ispirit:{role:'원거리',desc:'서리 기운이 뭉친 정령. 얼음 구슬을 쏘아요.'},
+  ibat:{role:'근접',desc:'얼음 날개로 빠르게 날아드는 박쥐. 약하지만 많음.'},sbear:{role:'돌격',desc:'거대한 눈곰. 맷집과 힘이 아주 셈.'},
+  ispirit:{role:'원거리',desc:'서리 기운이 뭉친 정령. 얼음 구슬을 쏨.'},
 });
 const HOLD_FILT='hue-rotate(235deg) saturate(1.5) brightness(.82)';
 const _makeUnitA3=makeUnit;makeUnit=function(o){const u=_makeUnitA3(o);const c=o.cls;

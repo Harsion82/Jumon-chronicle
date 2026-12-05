@@ -15,7 +15,7 @@ function hwRefresh(){if(!S)return;for(const id in HIRE_WPN){const P=HIRE_WPN[id]
   for(const k in B.mods)base[k]=Math.round(B.mods[k]*10)/10;const nm=GEN[P.gen]?GEN[P.gen].name:'';
   const T=ITEMS[id]||(ITEMS[id]={});Object.assign(T,{name:'✦ '+P.name,slot:P.slot,type:P.type,grade:5,price:0,special:true,hireItem:P.gen,ilvl:lv,
     mods:{...base,...fixScale(P.fixed,lv)},fixed:null,icon:P.icon,wproc:P.proc,wpm:1,base:`Lv${lv} ${nm} 전용`,
-    desc:P.desc+`\n✦ ${nm} 전용 전설 · ${nm} 레벨이 오르면 함께 강해져요 · 팔 수 없음`})}}
+    desc:P.desc+`\n✦ ${nm} 전용 전설 · ${nm} 레벨이 오르면 함께 강해짐 · 팔 수 없음`})}}
 try{hwRefresh()}catch(e){}
 /* 아이콘(장수 아이콘 시트의 칸) */
 const _iconHTMLHW=iconHTML;iconHTML=function(id,sz=32){const ic=typeof id==='string'?iconOf(id):id;

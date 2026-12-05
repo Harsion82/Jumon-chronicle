@@ -31,10 +31,10 @@ Object.assign(CLS,{
 ROW.rguard={rg_spear:0,rg_archer:1,rg_sword:2,rg_assassin:3,rg_torch:4,rg_shaman:5,rg_heavy:6};
 Object.assign(UNIT_R,{rg_heavy:23,rg_cav:22});
 Object.assign(CLS_INFO,{
-  rg_spear:{role:'근접',desc:'검은 찰갑을 입은 왕검성 근위 창병. 한음의 명을 따라요.'},rg_archer:{role:'원거리',desc:'검은 두건을 쓴 근위 궁수.'},
-  rg_sword:{role:'방어',desc:'검과 검은 둥근 방패를 든 근위병.'},rg_assassin:{role:'근접',desc:'얼굴을 가린 궁궐 자객. 아주 빨라요.'},
-  rg_torch:{role:'근접',desc:'횃불과 몽둥이를 든 추적병. 맞으면 불이 붙어요.'},rg_shaman:{role:'원거리',desc:'한음이 거둔 흑요석 무당. 저주를 던져요.'},
-  rg_heavy:{role:'방어',desc:'무릎까지 오는 검은 찰갑에 도끼창을 든 근위병.'},rg_cav:{role:'근접',desc:'말을 탄 근위 기병. 아주 빨라요.'},
+  rg_spear:{role:'근접',desc:'검은 찰갑을 입은 왕검성 근위 창병. 한음의 명을 따름.'},rg_archer:{role:'원거리',desc:'검은 두건을 쓴 근위 궁수.'},
+  rg_sword:{role:'방어',desc:'검과 검은 둥근 방패를 든 근위병.'},rg_assassin:{role:'근접',desc:'얼굴을 가린 궁궐 자객. 아주 빠름.'},
+  rg_torch:{role:'근접',desc:'횃불과 몽둥이를 든 추적병. 맞으면 불이 붙음.'},rg_shaman:{role:'원거리',desc:'한음이 거둔 흑요석 무당. 저주를 던짐.'},
+  rg_heavy:{role:'방어',desc:'무릎까지 오는 검은 찰갑에 도끼창을 든 근위병.'},rg_cav:{role:'근접',desc:'말을 탄 근위 기병. 아주 빠름.'},
 });
 const _makeUnitB1=makeUnit;makeUnit=function(o){const u=_makeUnitB1(o);const c=o.cls;
   if(!o.gen&&c){
@@ -283,12 +283,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 패턴 (흑풍) ---------- */
 Object.assign(BP,{
- b1_10:[{n:'검은 바람 창술',t:'긴 창으로 멀리서 찔러요'},
+ b1_10:[{n:'검은 바람 창술',t:'긴 창으로 멀리서 찌름'},
         {n:'근위 방패진',t:'7초마다 일직선 돌격(붉은 선) + 도끼창병 둘이 지키는 동안 받는 피해 70% 감소 — 도끼창병부터!',charge:{every:7,mul:1.5},guard:{cls:'rg_heavy',n:2}},
-        {n:'불타는 나루',t:'광폭 — 8초마다 불화살이 쏟아져요. 불길 원에서 비키세요',berserk:1,charge:{every:6,mul:1.6},zones:{every:8,n:3,r:72,mul:1.2,col:'#ff7a3a',fx:['fx_m',2]}}],
+        {n:'불타는 나루',t:'광폭 — 8초마다 불화살이 쏟아짐. 불길 원에서 비키기',berserk:1,charge:{every:6,mul:1.6},zones:{every:8,n:3,r:72,mul:1.2,col:'#ff7a3a',fx:['fx_m',2]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b1_10='fireroar';
-BOSS_UNIQ.heukpung={n:'검은 바람',d:'돌격할 때 검은 바람을 두르고 일직선으로 꿰뚫어요',g:'🌪'};
+BOSS_UNIQ.heukpung={n:'검은 바람',d:'돌격할 때 검은 바람을 두르고 일직선으로 꿰뚫음',g:'🌪'};
 /* 흑풍 돌격에 검은 바람 효과 */
 const _updateB1=update;update=function(dt){_updateB1(dt);try{if(W&&W.bid==='b1_10'&&W.boss&&!W.boss.dead&&W.boss.bp&&W.boss.bp.ch&&!W.boss.bp.ch._fx){W.boss.bp.ch._fx=1;sfx('blackwind');
   if(IMG.fx_m){const c=W.boss.bp.ch;spFx('fx_m',1,W.boss.x+c.dx*120,W.boss.y-30+c.dy*80,260,.9,{rot:Math.atan2(c.dy,c.dx),a:.85})}}}catch(e){}};

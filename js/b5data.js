@@ -30,9 +30,9 @@ Object.assign(CLS,{
 ROW.blackbow={bb_archer:0,bb_poison:1,bb_knife:2,bb_smoke:3,bb_hook:4,bb_sword:5,bb_heavy:6};
 Object.assign(UNIT_R,{bb_heavy:24,geomhwal:22,mari_t:22,hyeopbo_t:22});
 Object.assign(CLS_INFO,{
-  bb_archer:{role:'원거리',desc:'검은 두건을 쓴 자객단 궁수.'},bb_poison:{role:'원거리',desc:'푸른 독을 바른 화살. 맞으면 독이 올라요.'},
-  bb_knife:{role:'원거리',desc:'비수를 연달아 던져요. 빠르고 가까워요.'},bb_smoke:{role:'지원',desc:'연막 단지를 던져 제 편을 숨겨요.'},
-  bb_hook:{role:'근접',desc:'갈고리 창으로 끌어당기는 척후.'},bb_sword:{role:'근접',desc:'검은 망토의 검객. 빠르고 아파요.'},bb_heavy:{role:'방어',desc:'검은 방패와 철퇴. 궁수를 지켜요.'},
+  bb_archer:{role:'원거리',desc:'검은 두건을 쓴 자객단 궁수.'},bb_poison:{role:'원거리',desc:'푸른 독을 바른 화살. 맞으면 독이 오름.'},
+  bb_knife:{role:'원거리',desc:'비수를 연달아 던짐. 빠르고 가까움.'},bb_smoke:{role:'지원',desc:'연막 단지를 던져 제 편을 숨김.'},
+  bb_hook:{role:'근접',desc:'갈고리 창으로 끌어당기는 척후.'},bb_sword:{role:'근접',desc:'검은 망토의 검객. 빠르고 아픔.'},bb_heavy:{role:'방어',desc:'검은 방패와 철퇴. 궁수를 지킴.'},
 });
 const _makeUnitB5=makeUnit;makeUnit=function(o){const u=_makeUnitB5(o);const c=o.cls;
   if(!o.gen&&c&&ROW.blackbow[c]!==undefined){u.sheet='t_blackbow';u.row=ROW.blackbow[c];u.mon=false}return u};
@@ -309,9 +309,9 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b5_10:[{n:'독화살 비',t:'5초마다 독화살이 쏟아져요 — 붉은 원에서 비키세요 (맞으면 독)',zones:{every:5,n:3,r:80,mul:1.3,col:'#8cff6a',fx:['fx_q',0],poison:1}},
-        {n:'그림자 궁수 · 연막',t:'16초마다 그림자 궁수를 불러요 — 연막 속 검은 활은 받는 피해 60% 감소. 연막꾼부터!',summon:{every:16,list:['bb_archer','bb_knife','bb_poison'],max:4},guard:{cls:'bb_smoke',n:2}},
-        {n:'광폭 · 관통 사격',t:'광폭 — 6초마다 일직선 관통 화살(붉은 선) + 독화살 비가 계속돼요',berserk:1,charge:{every:6,mul:1.7},zones:{every:7,n:2,r:80,mul:1.2,col:'#8cff6a',fx:['fx_q',0]}}],
+ b5_10:[{n:'독화살 비',t:'5초마다 독화살이 쏟아짐 — 붉은 원에서 비키기 (맞으면 독)',zones:{every:5,n:3,r:80,mul:1.3,col:'#8cff6a',fx:['fx_q',0],poison:1}},
+        {n:'그림자 궁수 · 연막',t:'16초마다 그림자 궁수를 부름 — 연막 속 검은 활은 받는 피해 60% 감소. 연막꾼부터!',summon:{every:16,list:['bb_archer','bb_knife','bb_poison'],max:4},guard:{cls:'bb_smoke',n:2}},
+        {n:'광폭 · 관통 사격',t:'광폭 — 6초마다 일직선 관통 화살(붉은 선) + 독화살 비가 계속됨',berserk:1,charge:{every:6,mul:1.7},zones:{every:7,n:2,r:80,mul:1.2,col:'#8cff6a',fx:['fx_q',0]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b5_10='arrowhit';
 BOSS_UNIQ.geomhwal={n:'관통 사격',d:'일직선으로 꿰뚫는 검은 화살',g:'🏹'};

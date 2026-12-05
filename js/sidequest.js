@@ -47,7 +47,7 @@ const _showMapSQ=showMap;showMap=function(...a){const r=_showMapSQ(...a);try{sqR
 /* 창 */
 function openSQ(){const box=$('modalBox');const B=sqBounty();const Q=SQ();const ci=curChapter();const ch=CHAPTERS[ci];
   const bl=B.ids.map(id=>{const d=BATTLES[id];const c=CHAPTERS[chOf(id)];return`<div class="sqr"><span><b>${esc(d.name)}</b> <small class="dim">${sqCh(chOf(id))} · 적 Lv${battleLevel(d)}</small></span>
-    ${B.done[id]?'<span class="ok">✔ 완료</span>':`<button class="mini go" data-sqgo="${id}">가기</button>`}</div>`}).join('')||'<div class="dim">열린 보조 전투가 없어요</div>';
+    ${B.done[id]?'<span class="ok">✔ 완료</span>':`<button class="mini go" data-sqgo="${id}">가기</button>`}</div>`}).join('')||'<div class="dim">열린 보조 전투 없음</div>';
   const [g,t]=sqActStars(ci);
   const sl=(ch.side||[]).map(id=>{const d=BATTLES[id];let op=false;try{op=sideOpen(id)}catch(e){}const m=sqStars(id);
     return`<div class="sqr ${op?'':'lock'}"><span><b>${esc(d.name)}</b> <span class="sqs">${starTxt(m)}</span></span><small class="dim">${m&1?'✔':'·'} 승리 · ${m&2?'✔':'·'} 장수 안 쓰러짐 · ${m&4?'✔':'·'} ${SQ_PAR}초 안에</small>
@@ -56,8 +56,8 @@ function openSQ(){const box=$('modalBox');const B=sqBounty();const Q=SQ();const 
   const ul=U.map(id=>{const it=ITEMS[id];return`<button class="squ" data-sqmk="${id}" ${n<SQ_PIECE?'disabled':''}>${iconHTML(id,32)}<span style="color:${GRADE_COLOR[it.grade]}">${esc(it.name)}</span><small>${esc(modText(it.fixed||{}))}</small></button>`}).join('');
   box.innerHTML=`<div class="picker sqm"><h3>📜 보조 전투 — 의뢰 · 별 · 특산 조각</h3>
     <div class="card"><div class="ct">📜 오늘의 의뢰 <span class="dim small">깨면 🎲2 · 금화 2배 · 조각 +1 — 날이 바뀌면 새 의뢰</span></div>${bl}</div>
-    <div class="card"><div class="ct">⭐ ${sqCh(ci)} 별 도전 <span class="dim small">${g}/${t} — 모두 모으면 🎲5 ${Q.starAct[ci]?'(받음)':''}</span></div>${sl||'<div class="dim">이 막에는 보조 전투가 없어요</div>'}</div>
-    <div class="card"><div class="ct">🧩 ${sqCh(ci)} 특산 조각 <b>${n}/${SQ_PIECE}</b> <span class="dim small">보조 전투를 이기면 얻어요(처음은 확정, 그 뒤 30%) — 10개로 하나를 골라 만들어요</span></div><div class="squl">${ul}</div></div>
+    <div class="card"><div class="ct">⭐ ${sqCh(ci)} 별 도전 <span class="dim small">${g}/${t} — 모두 모으면 🎲5 ${Q.starAct[ci]?'(받음)':''}</span></div>${sl||'<div class="dim">이 막에는 보조 전투 없음</div>'}</div>
+    <div class="card"><div class="ct">🧩 ${sqCh(ci)} 특산 조각 <b>${n}/${SQ_PIECE}</b> <span class="dim small">보조 전투 승리 시 획득(처음은 확정, 그 뒤 30%) — 10개로 하나를 골라 제작</span></div><div class="squl">${ul}</div></div>
     <div class="btnrow"><button id="sqX">닫기</button></div></div>`;
   show('modal');$('sqX').onclick=()=>hide('modal');
   box.querySelectorAll('[data-sqgo]').forEach(b=>b.onclick=()=>{sfx('click');hide('modal');const id=b.dataset.sqgo;const c=chOf(id);if(c>=0&&c!==curChapter()){viewCh=c;showMap()}startStage(id)});

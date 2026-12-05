@@ -34,7 +34,7 @@ TAL_EXTRA.danhwa=[[['극 다루기',{atkPct:2}],['날 세우기',{crit:1}],['빠
   TALENT_ACT[aid]={name:A[0],kind:A[1],ico:`t:${k}:${b}:6`,cd:A[3],P:A[4],gen:k,branch:b};
   const nodes=[TT(o[0].id,o[0].name,o[0].mods,0,5),TT(o[1].id,o[1].name,o[1].mods,0,5),TT(o[2].id,o[2].name,RK(o[2].mods,1.6),1,3),TT(p+'x',E[0][0],E[0][1],1,5),
     TT(o[3].id,o[3].name,RK(o[3].mods,1.6),2,3),TT(p+'y',E[1][0],RK(E[1][1],1.3),2,3,o[2].id),
-    Object.assign(TT(aid,'◆ '+A[0],{},3,1),{act:aid,desc:'새 액티브 기술 — 일반스킬 칸(E·F)에 넣어 쓸 수 있어요'}),TT(p+'z',E[2][0],E[2][1],3,5),
+    Object.assign(TT(aid,'◆ '+A[0],{},3,1),{act:aid,desc:'새 액티브 기술 — 일반스킬 칸(E·F)에 넣어 쓸 수 있음'}),TT(p+'z',E[2][0],E[2][1],3,5),
     TT(p+'w',E[3][0],RK(E[3][1],1.4),4,3,aid),TT(o[4].id,'★ '+o[4].name,RK(o[4].mods,3),5,1,p+'w')];
   return{name:br.name,nodes}})})();
 PBR_FIX.danhwa=[1,2,0];

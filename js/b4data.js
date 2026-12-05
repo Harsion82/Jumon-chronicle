@@ -30,9 +30,9 @@ ROW.buyeo={bu_sword:0,bu_archer:1,bu_spear:2,bu_shaman:3,bu_cav:4,bu_heavy:5,bu_
 Object.assign(UNIT_R,{bu_heavy:24,bu_cav:24,soegamyeon:22,oi_t:26});
 Object.assign(CLS_INFO,{
   bu_sword:{role:'근접',desc:'흰 찰갑 조끼에 털모자를 쓴 부여 궁성 검수.'},bu_archer:{role:'원거리',desc:'짧은 각궁을 쓰는 부여 궁수.'},
-  bu_spear:{role:'근접',desc:'국경을 도는 순라 창병.'},bu_shaman:{role:'치유',desc:'백마 털을 단 지팡이로 제 편을 치료해요. 먼저 잡으세요.'},
-  bu_cav:{role:'기병',desc:'흰 말을 탄 부여 경기병. 아주 빨라요.'},bu_heavy:{role:'방어',desc:'긴 찰갑에 쇠투구. 대소의 근위 중장병.'},
-  bu_drum:{role:'지원',desc:'북을 쳐 제 편의 사기를 올려요.'},
+  bu_spear:{role:'근접',desc:'국경을 도는 순라 창병.'},bu_shaman:{role:'치유',desc:'백마 털을 단 지팡이로 제 편을 치료. 먼저 잡기.'},
+  bu_cav:{role:'기병',desc:'흰 말을 탄 부여 경기병. 아주 빠름.'},bu_heavy:{role:'방어',desc:'긴 찰갑에 쇠투구. 대소의 근위 중장병.'},
+  bu_drum:{role:'지원',desc:'북을 쳐 제 편의 사기를 올림.'},
 });
 const _makeUnitB4=makeUnit;makeUnit=function(o){const u=_makeUnitB4(o);const c=o.cls;
   if(!o.gen&&c&&ROW.buyeo[c]!==undefined){u.sheet='t_buyeo';u.row=ROW.buyeo[c];u.mon=false}return u};
@@ -288,7 +288,7 @@ const _updateB4=update;update=function(dt){_updateB4(dt);try{if(!W||W.over)retur
   ['r_b4_horsependant','acc','amulet','금빛 말 머리 목걸이',{spd:6,eva:5,atkPct:6},'흰 끈에 꿴 금빛 말 머리. 부여 사람들은 이걸 걸면 말이 알아본다고 믿는다.',4,[3,1]]];
   for(const [id,slot,type,name,mods,desc,grade,ic] of X){const B=itemBase(slot,type,13);const m={...mods};
     ITEMS[id]={name,slot,type,grade,price:0,mods:{...B.mods,...m},fixed:m,desc,special:true,ilvl:13,icon:['icons_b4',ic[0],ic[1]]}}})();
-CONS.herbpouch={name:'약초 주머니',price:200,battle:true,desc:'아군 전체 체력 25% 회복 · 독·화상을 풀어요'};
+CONS.herbpouch={name:'약초 주머니',price:200,battle:true,desc:'아군 전체 체력 25% 회복 · 독·화상 해제'};
 const _iconOfB4=iconOf;iconOf=function(id){if(id==='herbpouch')return['icons_b4',2,1];return _iconOfB4(id)};
 const _useConsB4=useCons;useCons=function(id){if(id!=='herbpouch')return _useConsB4(id);
   if(!W||W.over||(S.cons[id]||0)<=0||W.consCd>0)return false;const C=ctrlGen();if(!alive(C))return false;sfx('heal');
@@ -304,12 +304,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b4_10:[{n:'가면 검무',t:'5초마다 부채꼴로 세 번 베어요 — 붉은 부채꼴에서 비키세요',zones:{every:5,n:3,r:70,mul:1.5,col:'#e8e8ff',fx:['fx_p',0]}},
-        {n:'친위대 · 반격 자세',t:'18초마다 친위대를 불러요 — 근위 중장병 둘이 지키는 동안 받는 피해 70% 감소. 중장병부터!',summon:{every:18,list:['bu_sword','bu_cav','bu_shaman'],max:4},guard:{cls:'bu_heavy',n:2}},
-        {n:'벗겨진 가면 · 광폭',t:'가면이 벗겨졌어요 — 6초마다 일직선 돌진(붉은 선) + 검무가 계속돼요',berserk:1,charge:{every:6,mul:1.8},zones:{every:6,n:2,r:70,mul:1.3,col:'#e8e8ff',fx:['fx_p',0]}}],
+ b4_10:[{n:'가면 검무',t:'5초마다 부채꼴로 세 번 벰 — 붉은 부채꼴에서 비키기',zones:{every:5,n:3,r:70,mul:1.5,col:'#e8e8ff',fx:['fx_p',0]}},
+        {n:'친위대 · 반격 자세',t:'18초마다 친위대를 부름 — 근위 중장병 둘이 지키는 동안 받는 피해 70% 감소. 중장병부터!',summon:{every:18,list:['bu_sword','bu_cav','bu_shaman'],max:4},guard:{cls:'bu_heavy',n:2}},
+        {n:'벗겨진 가면 · 광폭',t:'가면이 벗겨짐 — 6초마다 일직선 돌진(붉은 선) + 검무가 계속됨',berserk:1,charge:{every:6,mul:1.8},zones:{every:6,n:2,r:70,mul:1.3,col:'#e8e8ff',fx:['fx_p',0]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b4_10='swordring';
-BOSS_UNIQ.soegamyeon={n:'무언의 돌진',d:'소리 없이 일직선으로 달려들어 베어요',g:'🎭'};
+BOSS_UNIQ.soegamyeon={n:'무언의 돌진',d:'소리 없이 일직선으로 달려들어 벰',g:'🎭'};
 const _updateB4b=update;update=function(dt){_updateB4b(dt);try{if(!W||W.over||W.bid!=='b4_10')return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx('maskclang');if(IMG.fx_p)spFx('fx_p',4,B.x,B.y-24,170,.6,{a:.9})}
   if(B.bp&&(B.bp.p||1)===3&&!B._unmask){B._unmask=1;sfx('maskclang');pushText(B.x,B.y-100,'가면이 벗겨졌다!','#ffd27a',1.2)}}catch(e){}};

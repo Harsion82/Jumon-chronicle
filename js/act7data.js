@@ -50,15 +50,15 @@ ROW.mon7={m7_ghost:0,m7_bird:1,m7_golem:2,m7_cloth:3,m7_wisp:4,m7_root:5};
 ROW.tgt7={ct_target:0};
 Object.assign(UNIT_R,{ct_wrestler:21,as_thug:21,m7_golem:23,m7_root:22,ct_target:20});
 Object.assign(CLS_INFO,{
-  ct_sword:{role:'근접',desc:'청동검을 든 대회 참가자. 붉은 머리띠.'},ct_spear:{role:'근접',desc:'긴 창을 두 손으로 쥔 참가자.'},ct_fist:{role:'근접',desc:'천을 감은 주먹으로 빠르게 때려요.'},
-  ct_archer:{role:'원거리',desc:'나무활을 쏘는 참가자.'},ct_wrestler:{role:'방어',desc:'흰 샅바를 맨 씨름꾼. 힘이 세요.'},ct_buyeo:{role:'근접',desc:'흰 털옷에 쇠칼과 둥근 방패를 든 부여 무사.'},
-  ct_staff:{role:'근접',desc:'긴 나무 봉을 휘두르는 봉술가.'},ct_target:{role:'과녁',desc:'활쏘기 대회 짚 과녁. 먼저 많이 맞히는 쪽이 이겨요.'},
-  as_blade:{role:'근접',desc:'짧은 칼을 든 검은 옷 자객.'},as_knife:{role:'원거리',desc:'비수 세 자루를 부채처럼 던져요.'},as_blow:{role:'원거리',desc:'대나무 대롱으로 독침을 불어요. 맞으면 느려져요.'},
-  as_chain:{role:'근접',desc:'추 달린 쇠사슬을 휘둘러 발을 묶어요.'},as_thug:{role:'방어',desc:'큰 몽둥이를 든 덩치 큰 장정.'},as_smoke:{role:'원거리',desc:'흙 연막탄을 던져 넓게 터뜨려요.'},
+  ct_sword:{role:'근접',desc:'청동검을 든 대회 참가자. 붉은 머리띠.'},ct_spear:{role:'근접',desc:'긴 창을 두 손으로 쥔 참가자.'},ct_fist:{role:'근접',desc:'천을 감은 주먹으로 빠르게 때림.'},
+  ct_archer:{role:'원거리',desc:'나무활을 쏘는 참가자.'},ct_wrestler:{role:'방어',desc:'흰 샅바를 맨 씨름꾼. 힘이 셈.'},ct_buyeo:{role:'근접',desc:'흰 털옷에 쇠칼과 둥근 방패를 든 부여 무사.'},
+  ct_staff:{role:'근접',desc:'긴 나무 봉을 휘두르는 봉술가.'},ct_target:{role:'과녁',desc:'활쏘기 대회 짚 과녁. 먼저 많이 맞히는 쪽이 이김.'},
+  as_blade:{role:'근접',desc:'짧은 칼을 든 검은 옷 자객.'},as_knife:{role:'원거리',desc:'비수 세 자루를 부채처럼 던짐.'},as_blow:{role:'원거리',desc:'대나무 대롱으로 독침을 불어 쏨. 맞으면 느려짐.'},
+  as_chain:{role:'근접',desc:'추 달린 쇠사슬을 휘둘러 발을 묶음.'},as_thug:{role:'방어',desc:'큰 몽둥이를 든 덩치 큰 장정.'},as_smoke:{role:'원거리',desc:'흙 연막탄을 던져 넓게 터뜨림.'},
   as_poison:{role:'치유',desc:'호리병 약으로 자객들을 치료하는 독 시녀.'},
-  m7_ghost:{role:'치유',desc:'청동 방울 지팡이를 든 옛 신당지기의 원혼. 원혼들을 달래요.'},m7_bird:{role:'근접',desc:'흑요석 기운에 깨어난 솟대 나무새. 빠르게 쪼아요.'},
-  m7_golem:{role:'방어',desc:'흑요석 조각이 뭉쳐 걷는 돌거인.'},m7_cloth:{role:'근접',desc:'신목에 매단 헝겊이 엉킨 귀신. 길게 휘감아요.'},
-  m7_wisp:{role:'원거리',desc:'우는 얼굴의 보랏빛 도깨비불.'},m7_root:{role:'근접',desc:'썩은 신목 뿌리가 짐승이 되었어요.'},
+  m7_ghost:{role:'치유',desc:'청동 방울 지팡이를 든 옛 신당지기의 원혼. 원혼들을 달램.'},m7_bird:{role:'근접',desc:'흑요석 기운에 깨어난 솟대 나무새. 빠르게 쪼아댐.'},
+  m7_golem:{role:'방어',desc:'흑요석 조각이 뭉쳐 걷는 돌거인.'},m7_cloth:{role:'근접',desc:'신목에 매단 헝겊이 엉킨 귀신. 길게 휘감음.'},
+  m7_wisp:{role:'원거리',desc:'우는 얼굴의 보랏빛 도깨비불.'},m7_root:{role:'근접',desc:'썩은 신목 뿌리가 짐승이 됨.'},
 });
 const _makeUnitA7=makeUnit;makeUnit=function(o){const u=_makeUnitA7(o);const c=o.cls;
   if(!o.gen&&c){
@@ -372,23 +372,23 @@ const _battleRewardsA7=battleRewards;battleRewards=function(win){const id=W&&W.b
 
 /* ---------- 보스 단계 패턴 ---------- */
 Object.assign(BP,{
- a7_4:[{n:'몸통 박치기',t:'가까운 아군을 멀리 튕겨 내요 — 붙어 있지 마세요'},{n:'제자들 올라와라',t:'12초마다 씨름꾼 둘을 불러요 — 졸개 먼저',summon:{every:12,list:['ct_wrestler','ct_fist'],max:6}},
-       {n:'땅울림',t:'세지지만 받는 피해 +25% · 가까이 있으면 느려져요 — 몰아치세요',berserk:1,aura:{r:120,mul:.15,slow:30}}],
- a7_6:[{n:'비녀 칼 흩뿌리기',t:'빛나는 원에 비녀 칼이 쏟아져요 — 원 밖으로'},{n:'연막 장판',t:'8초마다 연막 3곳 — 원 안에서 피해를 입어요',zones:{every:8,n:3,r:80,mul:.9,col:'#b0a0c8',fx:['fx_g',2]}},
-       {n:'그림자 기습',t:'9초마다 뒷줄로 순간 이동해 기습 — 뒷줄을 지키세요',blink:{every:9,mul:1.3}}],
- a7_7:[{n:'범 도끼',t:'도끼를 크게 휘둘러요'},{n:'범 부족 함성',t:'12초마다 범 전사 둘이 뛰어들어요 — 졸개 먼저',summon:{every:12,list:['t_axe','t_spear'],max:6}},
-       {n:'끝장 승부',t:'세지지만 받는 피해 +25% — 몰아치세요',berserk:1}],
- a7_8:[{n:'흑요석 파편',t:'흑요석 조각이 터져요 — 빛나는 원에서 비키세요',zones:{every:9,n:2,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
-       {n:'도깨비불 부르기',t:'11초마다 도깨비불과 솟대 새를 불러요 — 졸개 먼저',summon:{every:11,list:['m7_wisp','m7_bird'],max:6},zones:{every:8,n:3,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
-       {n:'저주의 심장',t:'가까이 있으면 저주 피해 · 9초마다 아군 둘에 표식 — 흩어지세요',aura:{r:110,mul:.18,slow:20},mark:{every:9,n:2,r:95,mul:1.1}}],
- a7_9:[{n:'독 비녀',t:'비녀를 던지며 달아나요'},{n:'독 안개',t:'8초마다 독 안개 3곳 — 원 안에서 피해를 입어요',zones:{every:8,n:3,r:80,mul:.9,col:'#90e060',fx:['fx_g',3]}},
-       {n:'독 표식',t:'9초마다 아군 둘에 독 표식 — 흩어지세요',mark:{every:9,n:2,r:90,mul:1.0},zones:{every:7,n:3,r:80,mul:.9,col:'#90e060',fx:['fx_g',3]}}],
- a7_10:[{n:'쇠칼 내려치기',t:'앞쪽을 크게 베요 — 빛나는 원이 보이면 비키세요'},{n:'부여의 돌진',t:'7초마다 붉은 선을 따라 돌진 + 12초마다 부여 무사 호출 — 선 옆으로, 졸개 먼저',charge:{every:7,mul:1.5},summon:{every:12,list:['ct_buyeo','ct_buyeo'],max:6}},
-       {n:'뿔피리',t:'광폭 — 더 빨리 베고 받는 피해 +25% — 몰아치세요',berserk:1,charge:{every:8,mul:1.5}}],
+ a7_4:[{n:'몸통 박치기',t:'가까운 아군을 멀리 튕겨 냄 — 붙어 있지 말 것'},{n:'제자들 올라와라',t:'12초마다 씨름꾼 둘을 부름 — 졸개 먼저',summon:{every:12,list:['ct_wrestler','ct_fist'],max:6}},
+       {n:'땅울림',t:'세지지만 받는 피해 +25% · 가까이 있으면 느려짐 — 몰아치기',berserk:1,aura:{r:120,mul:.15,slow:30}}],
+ a7_6:[{n:'비녀 칼 흩뿌리기',t:'빛나는 원에 비녀 칼이 쏟아짐 — 원 밖으로'},{n:'연막 장판',t:'8초마다 연막 3곳 — 원 안에서 피해를 입음',zones:{every:8,n:3,r:80,mul:.9,col:'#b0a0c8',fx:['fx_g',2]}},
+       {n:'그림자 기습',t:'9초마다 뒷줄로 순간 이동해 기습 — 뒷줄을 지키기',blink:{every:9,mul:1.3}}],
+ a7_7:[{n:'범 도끼',t:'도끼를 크게 휘두름'},{n:'범 부족 함성',t:'12초마다 범 전사 둘이 뛰어듦 — 졸개 먼저',summon:{every:12,list:['t_axe','t_spear'],max:6}},
+       {n:'끝장 승부',t:'세지지만 받는 피해 +25% — 몰아치기',berserk:1}],
+ a7_8:[{n:'흑요석 파편',t:'흑요석 조각이 터짐 — 빛나는 원에서 비키기',zones:{every:9,n:2,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
+       {n:'도깨비불 부르기',t:'11초마다 도깨비불과 솟대 새를 부름 — 졸개 먼저',summon:{every:11,list:['m7_wisp','m7_bird'],max:6},zones:{every:8,n:3,r:85,mul:1.0,col:'#b060ff',fx:['fx_g',4]}},
+       {n:'저주의 심장',t:'가까이 있으면 저주 피해 · 9초마다 아군 둘에 표식 — 흩어지기',aura:{r:110,mul:.18,slow:20},mark:{every:9,n:2,r:95,mul:1.1}}],
+ a7_9:[{n:'독 비녀',t:'비녀를 던지며 달아남'},{n:'독 안개',t:'8초마다 독 안개 3곳 — 원 안에서 피해를 입음',zones:{every:8,n:3,r:80,mul:.9,col:'#90e060',fx:['fx_g',3]}},
+       {n:'독 표식',t:'9초마다 아군 둘에 독 표식 — 흩어지기',mark:{every:9,n:2,r:90,mul:1.0},zones:{every:7,n:3,r:80,mul:.9,col:'#90e060',fx:['fx_g',3]}}],
+ a7_10:[{n:'쇠칼 내려치기',t:'앞쪽을 크게 벰 — 빛나는 원이 보이면 비키기'},{n:'부여의 돌진',t:'7초마다 붉은 선을 따라 돌진 + 12초마다 부여 무사 호출 — 선 옆으로, 졸개 먼저',charge:{every:7,mul:1.5},summon:{every:12,list:['ct_buyeo','ct_buyeo'],max:6}},
+       {n:'뿔피리',t:'광폭 — 더 빨리 베고 받는 피해 +25% — 몰아치기',berserk:1,charge:{every:8,mul:1.5}}],
 });
-BOSS_UNIQ.bawi={n:'몸통 박치기',d:'6초마다 가까운 아군을 멀리 튕겨 내요',g:'💥'};
-BOSS_UNIQ.binyeo={n:'비녀 칼',d:'8초마다 빛나는 원에 비녀 칼을 흩뿌려요',g:'🗡'};
-BOSS_UNIQ.soeppul={n:'쇠칼 내려치기',d:'7초마다 앞쪽 원을 크게 베요',g:'⚔'};
+BOSS_UNIQ.bawi={n:'몸통 박치기',d:'6초마다 가까운 아군을 멀리 튕겨 냄',g:'💥'};
+BOSS_UNIQ.binyeo={n:'비녀 칼',d:'8초마다 빛나는 원에 비녀 칼을 흩뿌림',g:'🗡'};
+BOSS_UNIQ.soeppul={n:'쇠칼 내려치기',d:'7초마다 앞쪽 원을 크게 벰',g:'⚔'};
 
 /* ---------- 전투 준비 ---------- */
 function nearW7(x,y){if(walkable(x,y))return[x,y];const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));return[(cx+.5)*CELL,(cy+.5)*CELL]}

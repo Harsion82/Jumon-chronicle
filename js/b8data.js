@@ -51,13 +51,13 @@ ROW.snow8={sn_wolf:0,sn_yeti:1,sn_bear:3};
 ROW.redclaw={rc_axe:0,rc_spear:1,rc_archer:2,rc_berserk:3,rc_shaman:4,rc_tiger:5,rc_chain:6,pibaltop:3};
 Object.assign(UNIT_R,{tg_brute:23,ho_brute:24,sn_bear:26,sn_yeti:22,sn_wolf:19,rc_berserk:24,rc_tiger:26,gh_duel:24,pibaltop:24});
 Object.assign(CLS_INFO,{
-  tg_axe:{role:'근접',desc:'손도끼와 가죽 방패를 든 범 부족 전사.'},tg_spear:{role:'근접',desc:'긴 창으로 한 걸음 밖에서 찔러요.'},tg_archer:{role:'원거리',desc:'눈밭에서 짐승을 쫓던 범 부족 사냥꾼.'},
-  tg_sling:{role:'원거리',desc:'가죽 끈으로 돌을 던져 범위로 때려요.'},tg_brute:{role:'돌격',desc:'범 머리 가죽을 쓴 장사.'},tg_shaman:{role:'치유',desc:'방울을 흔들어 전사들을 치료해요. 먼저 노리세요.'},tg_tamer:{role:'근접',desc:'채찍으로 짐승을 부리는 조련사.'},
-  ho_axe:{role:'근접',desc:'흑요석 술에 취해 아픔도 모르고 달려드는 범 전사.'},ho_spear:{role:'근접',desc:'흑요석 술에 취한 창잡이.'},ho_archer:{role:'원거리',desc:'흑요석 술에 취한 사냥꾼.'},ho_brute:{role:'돌격',desc:'흑요석 술에 취한 장사. 아주 질겨요.'},
+  tg_axe:{role:'근접',desc:'손도끼와 가죽 방패를 든 범 부족 전사.'},tg_spear:{role:'근접',desc:'긴 창으로 한 걸음 밖에서 찌름.'},tg_archer:{role:'원거리',desc:'눈밭에서 짐승을 쫓던 범 부족 사냥꾼.'},
+  tg_sling:{role:'원거리',desc:'가죽 끈으로 돌을 던져 범위로 때림.'},tg_brute:{role:'돌격',desc:'범 머리 가죽을 쓴 장사.'},tg_shaman:{role:'치유',desc:'방울을 흔들어 전사들을 치료. 먼저 노리기.'},tg_tamer:{role:'근접',desc:'채찍으로 짐승을 부리는 조련사.'},
+  ho_axe:{role:'근접',desc:'흑요석 술에 취해 아픔도 모르고 달려드는 범 전사.'},ho_spear:{role:'근접',desc:'흑요석 술에 취한 창잡이.'},ho_archer:{role:'원거리',desc:'흑요석 술에 취한 사냥꾼.'},ho_brute:{role:'돌격',desc:'흑요석 술에 취한 장사. 아주 질김.'},
   sn_wolf:{role:'근접',desc:'무리 지어 달려드는 고원의 눈늑대.'},sn_yeti:{role:'근접',desc:'털북숭이 눈 도깨비.'},sn_bear:{role:'돌격',desc:'고원의 큰곰. 사냥 시합 최고의 짐승.'},
-  rc_axe:{role:'근접',desc:'얼굴에 피 발톱 자국을 칠한 쌍도끼 전사.'},rc_spear:{role:'근접',desc:'흑요석 창날이 보랏빛으로 빛나요.'},rc_archer:{role:'원거리',desc:'보라 독을 바른 화살을 쏴요.'},
-  rc_berserk:{role:'돌격',desc:'나무 범 가면을 쓴 거한. 가시 몽둥이가 무거워요.'},rc_shaman:{role:'원거리',desc:'흑요석 지팡이로 보라 독 구슬을 던져요. 먼저 노리세요.'},
-  rc_tiger:{role:'기병',desc:'피발톱이 길들인 검은 범. 아주 빨라요.'},rc_chain:{role:'근접',desc:'쇠사슬 채찍으로 멀리서 후려쳐요.'},
+  rc_axe:{role:'근접',desc:'얼굴에 피 발톱 자국을 칠한 쌍도끼 전사.'},rc_spear:{role:'근접',desc:'흑요석 창날이 보랏빛으로 빛남.'},rc_archer:{role:'원거리',desc:'보라 독을 바른 화살을 쏨.'},
+  rc_berserk:{role:'돌격',desc:'나무 범 가면을 쓴 거한. 가시 몽둥이가 무거움.'},rc_shaman:{role:'원거리',desc:'흑요석 지팡이로 보라 독 구슬을 던짐. 먼저 노리기.'},
+  rc_tiger:{role:'기병',desc:'피발톱이 길들인 검은 범. 아주 빠름.'},rc_chain:{role:'근접',desc:'쇠사슬 채찍으로 멀리서 후려침.'},
 });
 const _makeUnitB8=makeUnit;makeUnit=function(o){const u=_makeUnitB8(o);const c=o.cls;
   if(!o.gen&&c){
@@ -363,15 +363,15 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b8_4:[{n:'범 발톱 도끼질',t:'6초마다 도끼를 크게 휘두르며 달려들어요(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.3}},
+ b8_4:[{n:'범 발톱 도끼질',t:'6초마다 도끼를 크게 휘두르며 달려들어요(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.3}},
        {n:'범의 포효',t:'포효와 함께 발밑이 흔들려요(주황 원) — 원 밖으로',charge:{every:5,mul:1.35},zones:{every:7,n:2,r:90,mul:.9,col:'#ff9a3a',fx:['fx_t',1]}},
        {n:'백호의 도끼',t:'끝까지 간다 — 돌격이 빨라지고 6초마다 도끼 회오리(주황 원 2곳)',berserk:1,charge:{every:4.5,mul:1.4},zones:{every:6,n:2,r:95,mul:.95,col:'#ffb04a',fx:['fx_t',0]}}],
- b8_10:[{n:'쌍발톱 연격',t:'6초마다 두 손의 쇠발톱으로 파고들며 할퀴어요(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.5}},
+ b8_10:[{n:'쌍발톱 연격',t:'6초마다 두 손의 쇠발톱으로 파고들며 할퀴어요(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.5}},
         {n:'흑범 · 독안개',t:'흑요석 무당 둘이 지키는 동안 받는 피해 70% 감소 — 무당부터! 8초마다 보라 독안개 3곳(밟으면 중독)',summon:{every:15,list:['rc_tiger','rc_shaman','rc_axe'],max:4},guard:{cls:'rc_shaman',n:2},zones:{every:8,n:3,r:88,mul:1.0,col:'#9a4ad8',poison:1,fx:['fx_t',3]}},
         {n:'흑요석 광폭',t:'광폭 — 돌격이 빨라지고, 7초마다 발밑에 피 발톱 자국이 생겨요(붉은 원)',berserk:1,charge:{every:5,mul:1.7},zones:{every:7,n:3,r:92,mul:1.0,col:'#e0303a',fx:['fx_t',4]}}],
 });
 if(typeof Z_SFX!=='undefined'){Z_SFX.b8_10='obsidiancrack';Z_SFX.b8_4='tigerroar'}
-BOSS_UNIQ.pibaltop={n:'쌍발톱 연격',d:'흑요석에 물든 쇠발톱으로 눈 깜짝할 새 할퀴어요',g:'🐾'};
+BOSS_UNIQ.pibaltop={n:'쌍발톱 연격',d:'흑요석에 물든 쇠발톱으로 눈 깜짝할 새 할큄',g:'🐾'};
 const _updateB8b=update;update=function(dt){_updateB8b(dt);try{if(!W||W.over||(W.bid!=='b8_10'&&W.bid!=='b8_4'))return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx(W.bid==='b8_10'?'hit':'axeclash');if(IMG.fx_t)spFx('fx_t',W.bid==='b8_10'?4:0,B.x,B.y-24,190,.6,{a:.9})}
 }catch(e){}};

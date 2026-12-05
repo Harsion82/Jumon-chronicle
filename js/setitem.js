@@ -24,7 +24,7 @@ function fixScale(fx,lv){const o={};for(const k in fx){const A=typeof AFF_BY!=='
   const v=fx[k]*r;o[k]=v>=10?Math.round(v):Math.round(v*10)/10}return o}
 const SET_BNAME=['','','','','「해돋이 비상」 '];
 function setBonusAt(lv){return SET_BONUS.map(([c,m])=>[c,fixScale(m,lv)])}
-function setTail(lv){return'\n◈ 주원 전용 · 주원 레벨이 오르면 세트 효과까지 함께 강해져요 · 팔 수 없음\n◈ 해돋이 세트 — '+setBonusAt(lv).map(([c,m])=>`${c}부위${c>=4?'(주원 Lv'+SET_FULL_LV+'부터)':''}: ${SET_BNAME[c]||''}${modText(m)}`).join(' / ')}
+function setTail(lv){return'\n◈ 주원 전용 · 주원 레벨이 오르면 세트 효과까지 함께 강해짐 · 팔 수 없음\n◈ 해돋이 세트 — '+setBonusAt(lv).map(([c,m])=>`${c}부위${c>=4?'(주원 Lv'+SET_FULL_LV+'부터)':''}: ${SET_BNAME[c]||''}${modText(m)}`).join(' / ')}
 (function(){const src='assets/icons_set.png';ASSET_LIST.icons_set=src;const im=new Image();im.onload=()=>{IMG.icons_set=im};im.src=src;
   const s2='assets/icons_ach.png';ASSET_LIST.icons_ach=s2;const i2=new Image();i2.onload=()=>{IMG.icons_ach=i2};i2.src=s2})();
 const _iconHTMLSET=iconHTML;iconHTML=function(id,sz=32){const ic=typeof id==='string'?iconOf(id):id;

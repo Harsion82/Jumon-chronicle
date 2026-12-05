@@ -25,18 +25,18 @@ ROW.pirate={p_sword:0,p_harpoon:1,p_archer:2,p_net:3,p_axe:4,p_shaman:5,p_hook:6
 ROW.mon2={leech:0,ghost:1,toad:2,viper:3,ocrab:4,imugi:2};
 Object.assign(UNIT_R,{p_axe:23,toad:22,ocrab:23,leech:19,viper:18,ghost:18});
 Object.assign(CLS_INFO,{
-  p_sword:{role:'근접',desc:'청동 손칼과 나무 방패를 든 수적. 수가 많아요.'},
-  p_harpoon:{role:'근접',desc:'긴 작살로 한 걸음 밖에서 찔러요.'},
+  p_sword:{role:'근접',desc:'청동 손칼과 나무 방패를 든 수적. 수가 많음.'},
+  p_harpoon:{role:'근접',desc:'긴 작살로 한 걸음 밖에서 찌름.'},
   p_archer:{role:'원거리',desc:'뒤에서 화살을 쏘는 수적 궁수.'},
-  p_net:{role:'원거리',desc:'무거운 그물을 던져 범위로 때려요.'},
-  p_axe:{role:'돌격',desc:'덩치 큰 도끼잡이. 맷집이 세요.'},
-  p_shaman:{role:'치유',desc:'물의 주술로 수적들을 치료해요. 먼저 노리세요.'},
-  p_hook:{role:'근접',desc:'갈고리를 휘둘러 조금 먼 곳까지 닿아요.'},
-  leech:{role:'근접',desc:'늪에서 기어 나오는 커다란 거머리. 느리지만 질겨요.'},
-  ghost:{role:'원거리',desc:'물에 빠진 넋. 차가운 안개를 쏘아요.'},
+  p_net:{role:'원거리',desc:'무거운 그물을 던져 범위로 때림.'},
+  p_axe:{role:'돌격',desc:'덩치 큰 도끼잡이. 맷집이 셈.'},
+  p_shaman:{role:'치유',desc:'물의 주술로 수적들을 치료. 먼저 노리기.'},
+  p_hook:{role:'근접',desc:'갈고리를 휘둘러 조금 먼 곳까지 닿음.'},
+  leech:{role:'근접',desc:'늪에서 기어 나오는 커다란 거머리. 느리지만 질김.'},
+  ghost:{role:'원거리',desc:'물에 빠진 넋. 차가운 안개를 쏨.'},
   toad:{role:'근접',desc:'혀를 길게 뻗어 때리는 늪 두꺼비.'},
-  viper:{role:'근접',desc:'빠르게 달려드는 독사. 약하지만 재빨라요.'},
-  ocrab:{role:'방어',desc:'흑요석 껍데기를 두른 게. 방어가 아주 단단해요.'},
+  viper:{role:'근접',desc:'빠르게 달려드는 독사. 약하지만 재빠름.'},
+  ocrab:{role:'방어',desc:'흑요석 껍데기를 두른 게. 방어가 아주 단단함.'},
 });
 
 /* ---------- 대화 인물 ---------- */

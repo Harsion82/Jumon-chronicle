@@ -52,17 +52,17 @@ const MON4_FB={m_wisp:[4,'hue-rotate(-15deg) saturate(1.8) brightness(1.25)'],m_
   m_shadow:[0,'brightness(.55) hue-rotate(250deg) saturate(2.4) opacity(.78)'],m_fox:[0,'sepia(1) saturate(3) hue-rotate(-18deg) brightness(.95)'],soeun:[0,'']};
 Object.assign(UNIT_R,{k_hound:19,k_guard:21,f_heavy:23,m_ofox:19,m_birchsp:23,m_sala:24,m_shadow:18,m_fox:16,m_wisp:16});
 Object.assign(CLS_INFO,{
-  k_spear:{role:'근접',desc:'여우를 몰아붙이는 몰이꾼. 긴 창으로 찔러요.'},k_archer:{role:'원거리',desc:'숲에 숨어 활을 쏘는 사냥꾼.'},
-  k_net:{role:'원거리',desc:'그물을 던져 발을 묶어요. 맞으면 잠시 느려져요.'},k_hound:{role:'근접',desc:'빠르게 달려드는 사냥개. 약하지만 성가셔요.'},
-  k_guard:{role:'근접',desc:'왕지 상단의 한나라 호위 무사. 방패가 단단해요.'},k_xbow:{role:'원거리',desc:'쇠뇌로 멀리서 묵직하게 쏘아요.'},
-  k_arson:{role:'원거리',desc:'불 항아리를 던져 넓게 태워요.'},
+  k_spear:{role:'근접',desc:'여우를 몰아붙이는 몰이꾼. 긴 창으로 찌름.'},k_archer:{role:'원거리',desc:'숲에 숨어 활을 쏘는 사냥꾼.'},
+  k_net:{role:'원거리',desc:'그물을 던져 발을 묶음. 맞으면 잠시 느려짐.'},k_hound:{role:'근접',desc:'빠르게 달려드는 사냥개. 약하지만 성가심.'},
+  k_guard:{role:'근접',desc:'왕지 상단의 한나라 호위 무사. 방패가 단단함.'},k_xbow:{role:'원거리',desc:'쇠뇌로 멀리서 묵직하게 쏨.'},
+  k_arson:{role:'원거리',desc:'불 항아리를 던져 넓게 태움.'},
   f_sword:{role:'근접',desc:'구부러진 청동검을 쓰는 요호족 검사.'},f_archer:{role:'원거리',desc:'자작나무 장궁을 쓰는 요호족 궁수.'},
   f_illus:{role:'원거리',desc:'부채로 여우불을 날리는 환술사.'},f_maiden:{role:'치유',desc:'방울을 흔들어 다친 이를 치료하는 무녀.'},
   f_heavy:{role:'방어',desc:'커다란 나무 방패를 든 꼬리 수호자.'},f_spear:{role:'근접',desc:'여우 털 망토를 두른 창수.'},
-  c_cult:{role:'원거리',desc:'흑요석을 받드는 사교도. 보랏빛 구슬을 쏘아요.'},
-  m_wisp:{role:'원거리',desc:'길을 흐리는 푸른 도깨비불.'},m_ofox:{role:'근접',desc:'흑요석에 물든 검은 여우. 아주 빨라요.'},
+  c_cult:{role:'원거리',desc:'흑요석을 받드는 사교도. 보랏빛 구슬을 쏨.'},
+  m_wisp:{role:'원거리',desc:'길을 흐리는 푸른 도깨비불.'},m_ofox:{role:'근접',desc:'흑요석에 물든 검은 여우. 아주 빠름.'},
   m_birchsp:{role:'근접',desc:'흑요석 기운에 깨어난 자작나무 정령.'},m_sala:{role:'돌격',desc:'불길 속에서 기어 나온 불도마뱀.'},
-  m_shadow:{role:'근접',desc:'정령의 꼬리에서 갈라져 나온 그림자 여우.'},m_fox:{role:'근접',desc:'풀려난 붉은 여우. 함께 싸워 줘요.'},
+  m_shadow:{role:'근접',desc:'정령의 꼬리에서 갈라져 나온 그림자 여우.'},m_fox:{role:'근접',desc:'풀려난 붉은 여우. 함께 싸워 줌.'},
 });
 const _makeUnitA4=makeUnit;makeUnit=function(o){const u=_makeUnitA4(o);const c=o.cls;
   if(!o.gen&&c){
@@ -458,5 +458,5 @@ function openFoxTalk(){const done=S.flags.foxtalk||{};const box=$('modalBox');
 const _showMapA4=showMap;showMap=function(...a){_showMapA4(...a);const ch=CHAPTERS[curChapter()];if(!ch||ch.no!==4||!isCleared('a4_6'))return;
   const ui=$('mapui');const v=mapView();const b=document.createElement('button');b.className='node side foxhub';b.innerHTML='🏮 요호족 마을<small>이야기 · 선물</small>';
   b.style.left=(v.ox+650*v.s)+'px';b.style.top=(v.oy+420*v.s)+'px';b.onclick=()=>{sfx('click');openFoxTalk()};ui.appendChild(b)};
-addEventListener('load',()=>{if(typeof BOSS_UNIQ!=='undefined'){BOSS_UNIQ.soeun={n:'아홉 꼬리의 분노',d:'꼬리 휩쓸기로 주변을 치고, 여우불을 떨어뜨려요',g:'🦊'};
-  BOSS_UNIQ.deotbal={n:'그물 던지기',d:'8초마다 한 명에게 그물을 던져 2초 동안 묶어요',g:'🪤'};BOSS_UNIQ.sawol={n:'저주와 환영',d:'저주 구름을 떨어뜨리고, 체력이 줄면 환영을 불러내요',g:'🔮'}}});
+addEventListener('load',()=>{if(typeof BOSS_UNIQ!=='undefined'){BOSS_UNIQ.soeun={n:'아홉 꼬리의 분노',d:'꼬리 휩쓸기로 주변을 치고, 여우불을 떨어뜨림',g:'🦊'};
+  BOSS_UNIQ.deotbal={n:'그물 던지기',d:'8초마다 한 명에게 그물을 던져 2초 동안 묶음',g:'🪤'};BOSS_UNIQ.sawol={n:'저주와 환영',d:'저주 구름을 떨어뜨리고, 체력이 줄면 환영을 불러냄',g:'🔮'}}});

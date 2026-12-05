@@ -34,9 +34,9 @@ function mpCardHTML(){const G=mpGroups();if(MP.sel&&!G.find(g=>g.k===MP.sel))MP.
   const list=G.map(g=>`<button class="mini mpg ${g.k===MP.sel?'on':''}" data-mpk="${esc(g.k)}" title="${GRADE[g.it.grade]} × ${g.ids.length}">${iconHTML(idOf(g.ids[0]),20)}<span style="color:${GRADE_COLOR[g.it.grade]}">${esc(g.it.name)}</span> ×${g.ids.length}</button>`).join('');
   return`<div class="jarrow"><div class="jslots ${MP.busy?'mpshk':''}">${slots}</div>
     <div class="jarside">${cur?`<small>「<b style="color:${GRADE_COLOR[cur.it.grade]}">${esc(cur.it.name)}</b>」 2개 → <b style="color:${GRADE_COLOR[cur.it.grade+1]}">${GRADE[cur.it.grade+1]}</b> 1개 확정 · Lv${mgAvgLv()} (출전 평균) · 접두사 이어받기</small>`
-      :'<small class="dim">이름이 똑같은 노멀·희귀 장비 2개가 있으면 자동으로 단지에 들어가요 (장착 중은 빼고)</small>'}
+      :'<small class="dim">이름이 똑같은 노멀·희귀 장비 2개가 있으면 자동으로 단지에 들어감 (장착 중은 빼고)</small>'}
       <span><button class="mini" id="mpGo" ${cur&&!MP.busy?'':'disabled'}>🏺 흔들기</button></span></div></div>
-    ${G.length?`<div class="mplist"><small class="dim">자동으로 찾은 짝 ${G.length}가지 — 눌러서 단지에 넣을 짝을 바꿔요</small>${list}</div>`:''}`}
+    ${G.length?`<div class="mplist"><small class="dim">자동으로 찾은 짝 ${G.length}가지 — 눌러서 단지에 넣을 짝 바꾸기</small>${list}</div>`:''}`}
 const _jarCardMP=jarCardHTML;jarCardHTML=function(){const tab=S.jarTab||'free';const h=_jarCardMP();
   const tabs=`<div class="jtabs"><button class="mini ${tab==='free'?'on':''}" data-jtab="free">자유 합치기</button><button class="mini ${tab==='same'?'on':''}" data-jtab="same">같은 이름 합치기${mpGroups().length?` <i class="dot">${mpGroups().length}</i>`:''}</button></div>`;
   const a=h.indexOf('</div>',h.indexOf('class="jarh"'))+6;if(a<6)return h;

@@ -37,11 +37,11 @@ ROW.han10={h10_scout:0,h10_sarcher:1,h10_spear:2,h10_xbow:3,h10_ishield:4,h10_cr
 ROW.mon10={m10_wolf:0,m10_bear:1,m10_imp:2,m10_boar:3,cata10:4,r10_ram:5};
 Object.assign(UNIT_R,{h10_ishield:21,h10_heavy:23,m10_bear:26,m10_boar:22,cata10:30,r10_ram:32});
 Object.assign(CLS_INFO,{
-  h10_scout:{role:'근접',desc:'흰 망토로 눈 속에 숨는 한나라 척후. 빠르게 파고들어요.'},h10_sarcher:{role:'원거리',desc:'흰 망토를 두른 설원 궁수.'},
+  h10_scout:{role:'근접',desc:'흰 망토로 눈 속에 숨는 한나라 척후. 빠르게 파고듦.'},h10_sarcher:{role:'원거리',desc:'흰 망토를 두른 설원 궁수.'},
   h10_spear:{role:'근접',desc:'털모자를 쓴 겨울 창병.'},h10_xbow:{role:'원거리',desc:'큰 쇠뇌를 든 겨울 병사.'},h10_ishield:{role:'방어',desc:'검은 쇠 방패를 든 흑철 요새 보병.'},
-  h10_crew:{role:'원거리',desc:'돌을 던지는 투석병. 맞으면 느려져요.'},h10_heavy:{role:'방어',desc:'흑철 찰갑에 큰 도끼를 든 친위병.'},
-  m10_wolf:{role:'근접',desc:'흑요석이 돋은 흰 늑대.'},m10_bear:{role:'방어',desc:'흑요석에 물든 검은 곰. 아주 단단해요.'},m10_imp:{role:'근접',desc:'얼음 창을 든 도깨비. 맞으면 느려져요.'},
-  m10_boar:{role:'근접',desc:'서리 낀 멧돼지.'},cata10:{role:'과녁',desc:'흑철 요새의 투석기. 부수면 돌이 멈춰요.'},r10_ram:{role:'호위',desc:'성문을 부술 아군 충차.'},
+  h10_crew:{role:'원거리',desc:'돌을 던지는 투석병. 맞으면 느려짐.'},h10_heavy:{role:'방어',desc:'흑철 찰갑에 큰 도끼를 든 친위병.'},
+  m10_wolf:{role:'근접',desc:'흑요석이 돋은 흰 늑대.'},m10_bear:{role:'방어',desc:'흑요석에 물든 검은 곰. 아주 단단함.'},m10_imp:{role:'근접',desc:'얼음 창을 든 도깨비. 맞으면 느려짐.'},
+  m10_boar:{role:'근접',desc:'서리 낀 멧돼지.'},cata10:{role:'과녁',desc:'흑철 요새의 투석기. 부수면 돌이 멈춤.'},r10_ram:{role:'호위',desc:'성문을 부술 아군 충차.'},
 });
 const _makeUnitA10=makeUnit;makeUnit=function(o){const u=_makeUnitA10(o);const c=o.cls;
   if(!o.gen&&c){
@@ -285,16 +285,16 @@ const _battleRewardsA10=battleRewards;battleRewards=function(win){const id=W&&W.
 
 /* ---------- 보스 단계 패턴 ---------- */
 Object.assign(BP,{
- c1_2:[{n:'눈 속 매복',t:'9초마다 눈 속으로 사라졌다 뒷줄 옆에서 튀어나와요'},{n:'흰 늑대 부르기',t:'12초마다 척후와 늑대',summon:{every:12,list:['h10_scout','m10_wolf'],max:6}},{n:'궁지',t:'빨라지고 받는 피해 +25%',berserk:1}],
- c1_7:[{n:'방패 뒤의 총대장',t:'창을 들고 버텨요'},{n:'호위 방패진',t:'방패병 둘이 지키는 동안 받는 피해 70% 감소 — 방패병부터!',guard:{cls:'h10_ishield',n:2}},
-       {n:'금빛 방패',t:'금빛 방패로 잠깐 피해를 막아요 — 깨질 때까지 몰아치세요',berserk:1}],
- c1_8:[{n:'초승달 베기',t:'7초마다 주변을 휩쓸어요 — 빛나는 원에서 비키세요'},{n:'그림자 걸음',t:'9초마다 뒷줄로 순간 이동',blink:{every:9,mul:1.3}},{n:'흔들리는 칼',t:'빨라지고 받는 피해 +25%',berserk:1}],
- c1_10:[{n:'흑철 창술',t:'긴 창으로 넓게 찔러요'},{n:'창 돌격',t:'7초마다 일직선 창 돌격 + 친위병 — 선 밖으로',charge:{every:7,mul:1.5},summon:{every:14,list:['h10_heavy','h10_spear'],max:6}},
+ c1_2:[{n:'눈 속 매복',t:'9초마다 눈 속으로 사라졌다 뒷줄 옆에서 튀어나옴'},{n:'흰 늑대 부르기',t:'12초마다 척후와 늑대',summon:{every:12,list:['h10_scout','m10_wolf'],max:6}},{n:'궁지',t:'빨라지고 받는 피해 +25%',berserk:1}],
+ c1_7:[{n:'방패 뒤의 총대장',t:'창을 들고 버팀'},{n:'호위 방패진',t:'방패병 둘이 지키는 동안 받는 피해 70% 감소 — 방패병부터!',guard:{cls:'h10_ishield',n:2}},
+       {n:'금빛 방패',t:'금빛 방패로 잠깐 피해를 막음 — 깨질 때까지 몰아치기',berserk:1}],
+ c1_8:[{n:'초승달 베기',t:'7초마다 주변을 휩씀 — 빛나는 원에서 비키기'},{n:'그림자 걸음',t:'9초마다 뒷줄로 순간 이동',blink:{every:9,mul:1.3}},{n:'흔들리는 칼',t:'빨라지고 받는 피해 +25%',berserk:1}],
+ c1_10:[{n:'흑철 창술',t:'긴 창으로 넓게 찌름'},{n:'창 돌격',t:'7초마다 일직선 창 돌격 + 친위병 — 선 밖으로',charge:{every:7,mul:1.5},summon:{every:14,list:['h10_heavy','h10_spear'],max:6}},
         {n:'꺾이지 않는 흑철',t:'광폭 — 6초마다 돌격, 받는 피해 +25%',berserk:1,charge:{every:6,mul:1.6}}],
 });
-BOSS_UNIQ.baekrang={n:'눈 속 매복',d:'9초마다 눈 속으로 사라졌다 뒷줄을 기습해요',g:'🐺'};
-BOSS_UNIQ.gongsondo={n:'금빛 방패',d:'12초마다 금빛 방패로 5초 동안 피해를 크게 줄여요',g:'🛡'};
-BOSS_UNIQ.dallae_m={n:'초승달 베기',d:'7초마다 주변을 휩쓸어요',g:'🌙'};
+BOSS_UNIQ.baekrang={n:'눈 속 매복',d:'9초마다 눈 속으로 사라졌다 뒷줄을 기습',g:'🐺'};
+BOSS_UNIQ.gongsondo={n:'금빛 방패',d:'12초마다 금빛 방패로 5초 동안 피해를 크게 줄임',g:'🛡'};
+BOSS_UNIQ.dallae_m={n:'초승달 베기',d:'7초마다 주변을 휩씀',g:'🌙'};
 
 /* ---------- 전투 준비 ---------- */
 function nearW10(x,y){if(walkable(x,y))return[x,y];const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));return[(cx+.5)*CELL,(cy+.5)*CELL]}

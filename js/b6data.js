@@ -26,8 +26,8 @@ Object.assign(CLS,{
 ROW.pursuit={pu_lancer:0,pu_horsearch:1,pu_hound:2,pu_archer:3};
 Object.assign(UNIT_R,{pu_lancer:24,pu_horsearch:24,heukmadu:24});
 Object.assign(CLS_INFO,{
-  pu_lancer:{role:'기병',desc:'검은 말을 탄 추격대 창기병. 아주 빠르고 돌격이 아파요.'},pu_horsearch:{role:'원거리',desc:'말 위에서 활을 쏘며 따라붙어요.'},
-  pu_hound:{role:'근접',desc:'검은 사냥개를 데리고 냄새로 쫓아와요.'},pu_archer:{role:'원거리',desc:'검은 털모자의 추격대 궁수.'},
+  pu_lancer:{role:'기병',desc:'검은 말을 탄 추격대 창기병. 아주 빠르고 돌격이 아픔.'},pu_horsearch:{role:'원거리',desc:'말 위에서 활을 쏘며 따라붙음.'},
+  pu_hound:{role:'근접',desc:'검은 사냥개를 데리고 냄새로 쫓아옴.'},pu_archer:{role:'원거리',desc:'검은 털모자의 추격대 궁수.'},
 });
 const _makeUnitB6=makeUnit;makeUnit=function(o){const u=_makeUnitB6(o);const c=o.cls;
   if(!o.gen&&c&&ROW.pursuit[c]!==undefined){u.sheet='t_pursuit';u.row=ROW.pursuit[c];u.mon=false}return u};
@@ -299,12 +299,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b6_10:[{n:'언월도 돌격',t:'6초마다 일직선으로 돌격하며 벱니다(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.6}},
-        {n:'흑마 기병 · 포위',t:'16초마다 흑마 기병을 불러요 — 창기병 둘이 지키는 동안 받는 피해 70% 감소. 창기병부터!',summon:{every:16,list:['pu_lancer','pu_horsearch','pu_hound'],max:4},guard:{cls:'pu_lancer',n:2}},
-        {n:'광폭 · 말 울음',t:'광폭 — 8초마다 말 울음(보라 원 안 아군 2초 공포) + 돌격이 계속돼요',berserk:1,charge:{every:5,mul:1.7},zones:{every:8,n:1,r:120,mul:.8,col:'#b08cff',fx:['fx_r',4],onBoss:1,fear:1}}],
+ b6_10:[{n:'언월도 돌격',t:'6초마다 일직선으로 돌격하며 벰(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.6}},
+        {n:'흑마 기병 · 포위',t:'16초마다 흑마 기병을 부름 — 창기병 둘이 지키는 동안 받는 피해 70% 감소. 창기병부터!',summon:{every:16,list:['pu_lancer','pu_horsearch','pu_hound'],max:4},guard:{cls:'pu_lancer',n:2}},
+        {n:'광폭 · 말 울음',t:'광폭 — 8초마다 말 울음(보라 원 안 아군 2초 공포) + 돌격이 계속됨',berserk:1,charge:{every:5,mul:1.7},zones:{every:8,n:1,r:120,mul:.8,col:'#b08cff',fx:['fx_r',4],onBoss:1,fear:1}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b6_10='horncharge';
-BOSS_UNIQ.heukmadu={n:'언월도 돌격',d:'말처럼 달려들며 언월도로 크게 벱니다',g:'🐎'};
+BOSS_UNIQ.heukmadu={n:'언월도 돌격',d:'말처럼 달려들며 언월도로 크게 벰',g:'🐎'};
 const _updateB6b=update;update=function(dt){_updateB6b(dt);try{if(!W||W.over||W.bid!=='b6_10')return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx('hoofbeats');if(IMG.fx_r)spFx('fx_r',0,B.x,B.y-24,190,.6,{a:.9})}
   for(const z of W.zones||[]){if(z.team!==1||!z.fear)continue;if(!z._mv){z._mv=1;z.x=B.x;z.y=B.y}

@@ -52,11 +52,11 @@ const C1_SHEET={
   for(const sh in N){const im=new Image();im.onload=()=>{IMG[sh]=im;ASSET_LIST[sh]=`assets/${sh}.png`;N[sh].forEach((c,i)=>{C1_SHEET[c]=[sh,i,sh==='t_monc1'?1:0,0]})};im.src=`assets/${sh}.png?v=1`}})();
 Object.assign(UNIT_R,{cu_brute:23,cu_guard:24,mc_tree:26,mc_boar:24,mc_toad:23,cheongun:22,yahwa_sh:24});
 Object.assign(CLS_INFO,{
-  cu_zealot:{role:'근접',desc:'흑요석 단검을 든 광신도.'},cu_priest:{role:'원거리',desc:'흑요석 지팡이로 저주 구슬을 던져요.'},cu_archer:{role:'원거리',desc:'보라 독화살을 쏴요.'},
-  cu_brute:{role:'돌격',desc:'주먹에 쇠사슬을 감은 장사.'},cu_hunter:{role:'근접',desc:'그물과 몽둥이를 든 노예 사냥꾼.'},cu_drum:{role:'치유',desc:'북을 쳐 사교도들을 일으켜요 — 먼저 노리세요.'},cu_guard:{role:'돌격',desc:'흑요석 갑옷의 수호자. 아주 단단해요.'},
-  mc_fox:{role:'근접',desc:'흑요석에 물든 여우. 빨라요.'},mc_tree:{role:'돌격',desc:'시든 자작나무 정령. 느리지만 질겨요.'},mc_wisp:{role:'원거리',desc:'보랏빛 도깨비불.'},
-  mc_crow:{role:'근접',desc:'흑요석 깃털의 까마귀 떼.'},mc_toad:{role:'원거리',desc:'보라 독침을 뱉는 두꺼비.'},mc_boar:{role:'돌격',desc:'흑요석 엄니의 멧돼지. 돌진이 아파요.'},
-  hf_sword:{role:'근접',desc:'흑요석에 홀린 요호족. 쓰러뜨리면 깨어나요.'},hf_archer:{role:'원거리',desc:'홀린 요호족 궁수.'},hf_illus:{role:'원거리',desc:'홀린 요호족 환술사.'},hf_spear:{role:'근접',desc:'홀린 요호족 창잡이.'},
+  cu_zealot:{role:'근접',desc:'흑요석 단검을 든 광신도.'},cu_priest:{role:'원거리',desc:'흑요석 지팡이로 저주 구슬을 던짐.'},cu_archer:{role:'원거리',desc:'보라 독화살을 쏨.'},
+  cu_brute:{role:'돌격',desc:'주먹에 쇠사슬을 감은 장사.'},cu_hunter:{role:'근접',desc:'그물과 몽둥이를 든 노예 사냥꾼.'},cu_drum:{role:'치유',desc:'북을 쳐 사교도들을 일으킴 — 먼저 노리기.'},cu_guard:{role:'돌격',desc:'흑요석 갑옷의 수호자. 아주 단단함.'},
+  mc_fox:{role:'근접',desc:'흑요석에 물든 여우. 빠름.'},mc_tree:{role:'돌격',desc:'시든 자작나무 정령. 느리지만 질김.'},mc_wisp:{role:'원거리',desc:'보랏빛 도깨비불.'},
+  mc_crow:{role:'근접',desc:'흑요석 깃털의 까마귀 떼.'},mc_toad:{role:'원거리',desc:'보라 독침을 뱉는 두꺼비.'},mc_boar:{role:'돌격',desc:'흑요석 엄니의 멧돼지. 돌진이 아픔.'},
+  hf_sword:{role:'근접',desc:'흑요석에 홀린 요호족. 쓰러뜨리면 깨어남.'},hf_archer:{role:'원거리',desc:'홀린 요호족 궁수.'},hf_illus:{role:'원거리',desc:'홀린 요호족 환술사.'},hf_spear:{role:'근접',desc:'홀린 요호족 창잡이.'},
   cheongun:{role:'보스',desc:'흑요석에 홀린 요호족 수호 무사. 월하의 옛 정인.'},yahwa_sh:{role:'보스',desc:'흑무녀 야화가 남긴 그림자.'},
 });
 const _makeUnitC1=makeUnit;makeUnit=function(o){const u=_makeUnitC1(o);const c=o.cls;
@@ -345,11 +345,11 @@ const _updateC1=update;update=function(dt){_updateC1(dt);try{if(!W||W.over)retur
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
  k1_10:[{n:'흑요석 저주 구슬',t:'7초마다 보라 저주 구슬 3개가 떨어져요(보라 원, 밟으면 중독) — 원 밖으로',zones:{every:7,n:3,r:88,mul:.95,col:'#9a4ad8',poison:1,fx:['fx_w',1]}},
-        {n:'시든 가지',t:'나무 정령 둘이 지키는 동안 받는 피해 70% 감소 — 정령부터! 12초마다 도깨비불을 불러요',guard:{cls:'mc_tree',n:2,hp:.9},summon:{every:12,list:['mc_wisp','mc_wisp'],max:4},zones:{every:8,n:2,r:90,mul:.9,col:'#7a5a3a',fx:['fx_w',5]}},
+        {n:'시든 가지',t:'나무 정령 둘이 지키는 동안 받는 피해 70% 감소 — 정령부터! 12초마다 도깨비불을 부름',guard:{cls:'mc_tree',n:2,hp:.9},summon:{every:12,list:['mc_wisp','mc_wisp'],max:4},zones:{every:8,n:2,r:90,mul:.9,col:'#7a5a3a',fx:['fx_w',5]}},
         {n:'흑무녀의 춤',t:'광폭 — 6초마다 저주 구슬 4개, 춤추듯 파고들어요(붉은 선)',berserk:1,charge:{every:5,mul:1.5},zones:{every:6,n:4,r:90,mul:1.0,col:'#b04ae8',poison:1,fx:['fx_w',1]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.k1_10='wispwhoosh';
-BOSS_UNIQ.yahwa_sh={n:'흑요석 저주 구슬',d:'보랏빛 저주 구슬을 흩뿌려요',g:'🔮'};
+BOSS_UNIQ.yahwa_sh={n:'흑요석 저주 구슬',d:'보랏빛 저주 구슬을 흩뿌림',g:'🔮'};
 
 /* ---------- 아이템 ---------- */
 (function(){const X=[['r_c1_ledger','acc','norigae','연이의 약초 장부',{regen:8,hpPct:6,healPct:8},'붉은 끈으로 묶은 낡은 죽간. 마른 진달래꽃이 끼워져 있다.',5,[0,0],'icons_c1'],

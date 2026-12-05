@@ -25,7 +25,7 @@ function bagEnforce(quiet){if(!S||!S.inv)return 0;const over=bagUsed()-bagCap();
 /* 가방·대장간 목록에서 장착 중 장비 숨기기 */
 function bagHideEquipped(fn){const orig=S.inv;S.inv=orig.filter(i=>!equippedBy(i.uid));try{return fn()}finally{S.inv=orig}}
 const _viewBagBG=viewBag;viewBag=function(){bagCap();const h=bagHideEquipped(()=>_viewBagBG());const n=bagUsed(),c=bagCap();
-  const bar=`<div class="card bagcap"><div class="ct">🎒 가방 <b class="${n>=c?'full':''}">${n} / ${c}칸</b> <span class="dim small">장착 중인 장비는 칸을 차지하지 않아요 · 가득 차면 낮은 등급부터 자동으로 팔아요</span>
+  const bar=`<div class="card bagcap"><div class="ct">🎒 가방 <b class="${n>=c?'full':''}">${n} / ${c}칸</b> <span class="dim small">장착 중인 장비는 칸 차지 안 함 · 가득 차면 낮은 등급부터 자동 판매</span>
     ${c<BAG_MAX?`<button class="mini" data-act="bagbuy" style="margin-left:auto">+${BAG_STEP}칸 · 💰${bagPrice(bagBought()).toLocaleString()}</button>`:'<span class="dim small" style="margin-left:auto">가장 큰 가방</span>'}</div></div>`;return bar+h};
 if(typeof forgeList==='function'){const _forgeListBG=forgeList;forgeList=function(){return _forgeListBG().filter(i=>!equippedBy(i.uid))}}
 /* 장터: 가방 넓히기 */
@@ -34,7 +34,7 @@ const _viewShopBG=viewShop;viewShop=function(){const h=_viewShopBG();const c=bag
     ${c<BAG_MAX?`<button class="go" data-act="bagbuy" style="margin-left:auto" ${S.gold<p?'disabled':''}>+${BAG_STEP}칸 · 💰${p.toLocaleString()}</button>`:'<b style="margin-left:auto">최대</b>'}</div></div>`;return card+h};
 const _actBG=act;act=function(a,d){if(a==='bagbuy'){bagBuy();keepScroll(renderCastle);return}return _actBG(a,d)};
 /* 넘침 처리 때: 전투 보상 뒤 · 마을 그릴 때 */
-const _battleRewardsBG=battleRewards;battleRewards=function(win){const r=_battleRewardsBG(win);try{const n=bagEnforce(true);if(n&&r&&r.drops)r.drops.push(`🎒 가방이 가득 차 낮은 등급 장비 ${n}개를 자동으로 팔았어요 — 장터에서 가방을 넓혀요`)}catch(e){}return r};
+const _battleRewardsBG=battleRewards;battleRewards=function(win){const r=_battleRewardsBG(win);try{const n=bagEnforce(true);if(n&&r&&r.drops)r.drops.push(`🎒 가방이 가득 차 낮은 등급 장비 ${n}개 자동 판매 — 장터에서 가방 넓히기`)}catch(e){}return r};
 const _renderCastleBG=renderCastle;renderCastle=function(...a){try{bagCap();if(scene!=='battle')bagEnforce()}catch(e){}return _renderCastleBG(...a)};
 /* 가챠·특산 조각: 칸이 모자라면 막기 */
 if(typeof gaRoll==='function'){const _gaRollBG=gaRoll;gaRoll=function(pool,n){if(bagFree()<n){toast(`가방 칸이 모자라요 (빈칸 ${Math.max(0,bagFree())} / 필요 ${n}) — 장터에서 넓히거나 팔아 주세요`);return null}return _gaRollBG(pool,n)}}

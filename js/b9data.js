@@ -47,12 +47,12 @@ ROW.mj9={mj_dagger:0,mj_xbow:1,mj_hook:3,mj_dancer:6};
 ROW.hanumg={hg_sword:0,hg_halberd:1,hg_xbow:2,hg_knife:3,hg_smoke:4,hg_heavy:5,hg_rider:6,twoface:0};
 Object.assign(UNIT_R,{hg_heavy:24,hg_rider:24,oldguard:23,twoface:24,tf_clone:22,hn_npc:20});
 Object.assign(CLS_INFO,{
-  ak_blade:{role:'근접',desc:'밤에 숨어드는 검은 옷 자객. 빨라요.'},ak_knife:{role:'원거리',desc:'멀리서 비수를 던져요.'},ak_blow:{role:'원거리',desc:'대롱으로 독침을 불어요.'},
-  ak_chain:{role:'근접',desc:'쇠사슬로 멀리서 휘감아요.'},ak_smoke:{role:'원거리',desc:'연막탄을 던져 범위로 때려요.'},
-  mj_dagger:{role:'근접',desc:'장꾼 옷을 입은 한음의 밀정.'},mj_xbow:{role:'원거리',desc:'소매 속에 작은 쇠뇌를 숨겼어요.'},mj_hook:{role:'근접',desc:'갈고리 줄로 끌어당겨요.'},mj_dancer:{role:'치유',desc:'가면 무희. 밀정들을 치료해요 — 먼저 노리세요.'},
-  hg_sword:{role:'근접',desc:'반은 웃고 반은 성난 청동 가면을 쓴 한음의 친위대.'},hg_halberd:{role:'근접',desc:'한나라 쇠 극으로 한 걸음 밖에서 찔러요.'},hg_xbow:{role:'원거리',desc:'한나라 청동 쇠뇌. 멀리서 아파요.'},
-  hg_knife:{role:'근접',desc:'두건을 쓴 비수 자객. 아주 빨라요.'},hg_smoke:{role:'원거리',desc:'방울 지팡이와 향로로 회색 연기 구슬을 던져요.'},hg_heavy:{role:'돌격',desc:'검은 철갑을 두른 장사. 아주 질겨요.'},hg_rider:{role:'기병',desc:'검은 말을 탄 친위대 기병. 돌격이 빨라요.'},
-  twoface:{role:'보스',desc:'고조선 청동 검과 한나라 쇠칼을 함께 쓰는 한음의 친위대장.'},tf_clone:{role:'근접',desc:'가면술로 만든 두 얼굴의 분신. 분신이 있는 동안 본체가 단단해져요.'},
+  ak_blade:{role:'근접',desc:'밤에 숨어드는 검은 옷 자객. 빠름.'},ak_knife:{role:'원거리',desc:'멀리서 비수를 던짐.'},ak_blow:{role:'원거리',desc:'대롱으로 독침을 불어 쏨.'},
+  ak_chain:{role:'근접',desc:'쇠사슬로 멀리서 휘감음.'},ak_smoke:{role:'원거리',desc:'연막탄을 던져 범위로 때림.'},
+  mj_dagger:{role:'근접',desc:'장꾼 옷을 입은 한음의 밀정.'},mj_xbow:{role:'원거리',desc:'소매 속에 작은 쇠뇌를 숨김.'},mj_hook:{role:'근접',desc:'갈고리 줄로 끌어당김.'},mj_dancer:{role:'치유',desc:'가면 무희. 밀정들을 치료 — 먼저 노리기.'},
+  hg_sword:{role:'근접',desc:'반은 웃고 반은 성난 청동 가면을 쓴 한음의 친위대.'},hg_halberd:{role:'근접',desc:'한나라 쇠 극으로 한 걸음 밖에서 찌름.'},hg_xbow:{role:'원거리',desc:'한나라 청동 쇠뇌. 멀리서 아픔.'},
+  hg_knife:{role:'근접',desc:'두건을 쓴 비수 자객. 아주 빠름.'},hg_smoke:{role:'원거리',desc:'방울 지팡이와 향로로 회색 연기 구슬을 던짐.'},hg_heavy:{role:'돌격',desc:'검은 철갑을 두른 장사. 아주 질김.'},hg_rider:{role:'기병',desc:'검은 말을 탄 친위대 기병. 돌격이 빠름.'},
+  twoface:{role:'보스',desc:'고조선 청동 검과 한나라 쇠칼을 함께 쓰는 한음의 친위대장.'},tf_clone:{role:'근접',desc:'가면술로 만든 두 얼굴의 분신. 분신이 있는 동안 본체가 단단해짐.'},
 });
 const _makeUnitB9=makeUnit;makeUnit=function(o){const u=_makeUnitB9(o);const c=o.cls;
   if(!o.gen&&c){
@@ -382,12 +382,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b9_10:[{n:'흑백 엇베기',t:'6초마다 두 칼로 엇갈려 베며 파고들어요(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.5}},
-        {n:'가면 분신',t:'분신 둘이 남아 있는 동안 받는 피해 70% 감소 — 분신부터! 14초마다 친위대를 불러요',guard:{cls:'tf_clone',n:2,hp:1.3},summon:{every:14,list:['hg_knife','hg_sword'],max:4},charge:{every:7,mul:1.3}},
+ b9_10:[{n:'흑백 엇베기',t:'6초마다 두 칼로 엇갈려 베며 파고들어요(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.5}},
+        {n:'가면 분신',t:'분신 둘이 남아 있는 동안 받는 피해 70% 감소 — 분신부터! 14초마다 친위대를 부름',guard:{cls:'tf_clone',n:2,hp:1.3},summon:{every:14,list:['hg_knife','hg_sword'],max:4},charge:{every:7,mul:1.3}},
         {n:'깨진 가면',t:'광폭 — 돌격이 빨라지고, 7초마다 흑백 칼자국이 떨어져요(붉은 원)',berserk:1,charge:{every:4.5,mul:1.7},zones:{every:7,n:3,r:92,mul:1.0,col:'#e0303a',fx:['fx_u',0]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b9_10='maskcrack';
-BOSS_UNIQ.twoface={n:'흑백 엇베기',d:'청동 검과 쇠칼로 동시에 엇갈려 베요',g:'🎭'};
+BOSS_UNIQ.twoface={n:'흑백 엇베기',d:'청동 검과 쇠칼로 동시에 엇갈려 벰',g:'🎭'};
 const _updateB9b=update;update=function(dt){_updateB9b(dt);try{if(!W||W.over||W.bid!=='b9_10')return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx('hit');if(IMG.fx_u)spFx('fx_u',0,B.x,B.y-24,190,.6,{a:.9})}
   const ph=B.bp?B.bp.p:0;if(ph!==B._b9ph){const was=B._b9ph;B._b9ph=ph;if(was!=null){sfx('maskcrack');if(IMG.fx_u)spFx('fx_u',ph>=3?5:1,B.x,B.y-40,220,.8,{a:.95})}}

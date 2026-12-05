@@ -90,7 +90,7 @@ const _saveGameACH=saveGame;saveGame=function(){try{if(S){const A=AC();if(A.last
 
 /* ---------- 화면 ---------- */
 function achHTML(){const open=CT.achOpen;const n=acReadyN();
-  if(!open)return`<div class="card achc"><div class="ct">🏆 업적 <span class="dim small">${n?`받을 보상 ${n}개`:'달성하면 운수 주사위를 받아요'}</span><button class="mini ${n?'go':''}" data-act="achtog" style="margin-left:auto">${n?'🎲 받으러 가기':'열기'}</button></div></div>`;
+  if(!open)return`<div class="card achc"><div class="ct">🏆 업적 <span class="dim small">${n?`받을 보상 ${n}개`:'달성하면 운수 주사위 획득'}</span><button class="mini ${n?'go':''}" data-act="achtog" style="margin-left:auto">${n?'🎲 받으러 가기':'열기'}</button></div></div>`;
   const rows=Object.entries(ACH_CAT).map(([c,[nm,ic]])=>{const L=ACH.filter(a=>a.cat===c);if(!L.length)return'';
     return`<div class="achcat"><div class="achh">${iconHTML(['icons_ach',ic[0],ic[1]],32)}<b>${nm}</b></div>${L.map(a=>{let s;try{s=acState(a)}catch(e){return''}
       if(a.hid&&!s.ready&&!s.got)return`<div class="achr hid"><span>??? 숨은 업적</span></div>`;

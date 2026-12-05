@@ -50,12 +50,12 @@ ROW.mon6={g6_ghost:0,g6_wisp:1,g6_golem:2,g6_water:3,g6_mud:4,g6_bear:5};
 Object.assign(UNIT_R,{b_axe:21,r_strong:21,g6_golem:23,g6_bear:23,g6_mud:20,g6_wisp:16});
 Object.assign(CLS_INFO,{
   b_thug:{role:'근접',desc:'녹슨 칼을 휘두르는 산적.'},b_spear:{role:'근접',desc:'깎은 대나무창으로 찌르는 산적.'},b_archer:{role:'원거리',desc:'나무활을 쏘는 산적.'},
-  b_rock:{role:'원거리',desc:'커다란 바위를 던져 넓게 부숴요.'},b_axe:{role:'근접',desc:'나무꾼 도끼를 휘두르는 힘센 산적.'},b_hag:{role:'치유',desc:'호리병 약으로 산적들을 치료해요.'},
-  b_net:{role:'원거리',desc:'추 달린 그물을 던져 발을 묶어요.'},
-  r_mask:{role:'근접',desc:'하회탈을 쓰고 긴 막대를 휘두르는 탈춤꾼.'},r_fan:{role:'근접',desc:'부채를 펴고 날렵하게 베는 줄타기 광대.'},r_drum:{role:'지원',desc:'장구 장단으로 곁의 아군 기운을 북돋워요.'},
-  r_juggle:{role:'원거리',desc:'나무 공을 던지는 공놀이 광대.'},r_knife:{role:'원거리',desc:'작은 칼을 던지는 광대.'},r_strong:{role:'방어',desc:'수레 채를 휘두르는 장사.'},r_gong:{role:'치유',desc:'징 소리로 다친 이를 달래요.'},
-  g6_ghost:{role:'근접',desc:'청동 창을 든 옛 무덤 병사의 원혼.'},g6_wisp:{role:'원거리',desc:'슬픈 얼굴의 푸른 도깨비불.'},g6_golem:{role:'방어',desc:'고인돌 덮개돌로 된 돌거인. 아주 단단해요.'},
-  g6_water:{role:'근접',desc:'불어난 강에서 기어 나온 물귀신. 붙잡히면 느려져요.'},g6_mud:{role:'원거리',desc:'진흙덩이를 던지는 괴물. 맞으면 느려져요.'},g6_bear:{role:'근접',desc:'등에 흑요석이 돋은 곰.'},
+  b_rock:{role:'원거리',desc:'커다란 바위를 던져 넓게 부숨.'},b_axe:{role:'근접',desc:'나무꾼 도끼를 휘두르는 힘센 산적.'},b_hag:{role:'치유',desc:'호리병 약으로 산적들을 치료.'},
+  b_net:{role:'원거리',desc:'추 달린 그물을 던져 발을 묶음.'},
+  r_mask:{role:'근접',desc:'하회탈을 쓰고 긴 막대를 휘두르는 탈춤꾼.'},r_fan:{role:'근접',desc:'부채를 펴고 날렵하게 베는 줄타기 광대.'},r_drum:{role:'지원',desc:'장구 장단으로 곁의 아군 기운을 북돋움.'},
+  r_juggle:{role:'원거리',desc:'나무 공을 던지는 공놀이 광대.'},r_knife:{role:'원거리',desc:'작은 칼을 던지는 광대.'},r_strong:{role:'방어',desc:'수레 채를 휘두르는 장사.'},r_gong:{role:'치유',desc:'징 소리로 다친 이를 달램.'},
+  g6_ghost:{role:'근접',desc:'청동 창을 든 옛 무덤 병사의 원혼.'},g6_wisp:{role:'원거리',desc:'슬픈 얼굴의 푸른 도깨비불.'},g6_golem:{role:'방어',desc:'고인돌 덮개돌로 된 돌거인. 아주 단단함.'},
+  g6_water:{role:'근접',desc:'불어난 강에서 기어 나온 물귀신. 붙잡히면 느려짐.'},g6_mud:{role:'원거리',desc:'진흙덩이를 던지는 괴물. 맞으면 느려짐.'},g6_bear:{role:'근접',desc:'등에 흑요석이 돋은 곰.'},
 });
 const _makeUnitA6=makeUnit;makeUnit=function(o){const u=_makeUnitA6(o);const c=o.cls;
   if(!o.gen&&c){
@@ -89,7 +89,7 @@ TAL_EXTRA.jin=[[['칼 다루기',{atkPct:2}],['빠른 손목',{aspd:2}],['날 �
   TALENT_ACT[aid]={name:A[0],kind:A[1],ico:A[2],cd:A[3],P:A[4],gen:k,branch:b};
   const nodes=[TT(o[0].id,o[0].name,o[0].mods,0,5),TT(o[1].id,o[1].name,o[1].mods,0,5),TT(o[2].id,o[2].name,RK(o[2].mods,1.6),1,3),TT(p+'x',E[0][0],E[0][1],1,5),
     TT(o[3].id,o[3].name,RK(o[3].mods,1.6),2,3),TT(p+'y',E[1][0],RK(E[1][1],1.3),2,3,o[2].id),
-    Object.assign(TT(aid,'◆ '+A[0],{},3,1),{act:aid,desc:'새 액티브 기술 — 일반스킬 칸(E·F)에 넣어 쓸 수 있어요'}),TT(p+'z',E[2][0],E[2][1],3,5),
+    Object.assign(TT(aid,'◆ '+A[0],{},3,1),{act:aid,desc:'새 액티브 기술 — 일반스킬 칸(E·F)에 넣어 쓸 수 있음'}),TT(p+'z',E[2][0],E[2][1],3,5),
     TT(p+'w',E[3][0],RK(E[3][1],1.4),4,3,aid),TT(o[4].id,'★ '+o[4].name,RK(o[4].mods,3),5,1,p+'w')];
   return{name:br.name,nodes}})})();
 JOIN.jin={w:'w_dagger1',a:'a_leather1',troops:['cav','archer','sword']};
@@ -394,19 +394,19 @@ const _battleRewardsA6=battleRewards;battleRewards=function(win){const id=W&&W.b
 
 /* ---------- 보스 단계 패턴 ---------- */
 Object.assign(BP,{
- a6_5:[{n:'청동 거울',t:'거울 빛을 쏘아요 — 빛나는 원에서 비키세요'},{n:'무덤의 부름',t:'12초마다 무덤 병사 둘을 깨워요 — 졸개 먼저',summon:{every:12,list:['g6_ghost','g6_wisp'],max:6}},
-       {n:'원혼의 냉기',t:'9초마다 아군 둘에 원혼 표식 — 흩어지세요. 가까이 있으면 얼어요',mark:{every:9,n:2,r:95,mul:1.1},aura:{r:110,mul:.18,slow:25}}],
- a6_6:[{n:'가시 몽둥이',t:'몽둥이로 땅을 내려쳐요'},{n:'멧돼지 돌진',t:'7초마다 붉은 선을 따라 돌진 — 선 옆으로',charge:{every:7,mul:1.5}},
-       {n:'산채의 함성',t:'세지지만 받는 피해 +25% · 10초마다 산적 둘 호출 — 몰아치세요',berserk:1,summon:{every:10,list:['b_thug','b_axe'],max:6}}],
- a6_7:[{n:'비수 던지기',t:'비수를 던지며 달아나요'},{n:'연막 함정',t:'8초마다 연막 3곳 — 원 안에서 피해를 입어요',zones:{every:8,n:3,r:80,mul:.9,col:'#c8c8c8',fx:['fx_f',1]}},
-       {n:'독 비수',t:'9초마다 아군 둘에 독 표식 — 흩어지세요',mark:{every:9,n:2,r:90,mul:1.0}}],
- a6_10:[{n:'쌍칼 회오리',t:'쌍칼을 휘돌려 주변을 베요 — 회오리가 보이면 물러나세요'},{n:'산적의 소굴',t:'7초마다 천장 낙석 3곳 + 12초마다 부하 호출 — 원 밖으로, 졸개 먼저',zones:{every:7,n:3,r:85,mul:1.2,col:'#c8a060',fx:['fx_f',0]},summon:{every:12,list:['b_thug','b_axe'],max:6}},
-       {n:'연막 속 칼바람',t:'9초마다 연막을 타고 뒷줄로 기습 + 광폭 — 뒷줄을 지키세요',blink:{every:9,mul:1.3},berserk:1}],
+ a6_5:[{n:'청동 거울',t:'거울 빛을 쏨 — 빛나는 원에서 비키기'},{n:'무덤의 부름',t:'12초마다 무덤 병사 둘을 깨움 — 졸개 먼저',summon:{every:12,list:['g6_ghost','g6_wisp'],max:6}},
+       {n:'원혼의 냉기',t:'9초마다 아군 둘에 원혼 표식 — 흩어지기. 가까이 있으면 얼어붙음',mark:{every:9,n:2,r:95,mul:1.1},aura:{r:110,mul:.18,slow:25}}],
+ a6_6:[{n:'가시 몽둥이',t:'몽둥이로 땅을 내려침'},{n:'멧돼지 돌진',t:'7초마다 붉은 선을 따라 돌진 — 선 옆으로',charge:{every:7,mul:1.5}},
+       {n:'산채의 함성',t:'세지지만 받는 피해 +25% · 10초마다 산적 둘 호출 — 몰아치기',berserk:1,summon:{every:10,list:['b_thug','b_axe'],max:6}}],
+ a6_7:[{n:'비수 던지기',t:'비수를 던지며 달아남'},{n:'연막 함정',t:'8초마다 연막 3곳 — 원 안에서 피해를 입음',zones:{every:8,n:3,r:80,mul:.9,col:'#c8c8c8',fx:['fx_f',1]}},
+       {n:'독 비수',t:'9초마다 아군 둘에 독 표식 — 흩어지기',mark:{every:9,n:2,r:90,mul:1.0}}],
+ a6_10:[{n:'쌍칼 회오리',t:'쌍칼을 휘돌려 주변을 벰 — 회오리가 보이면 물러나기'},{n:'산적의 소굴',t:'7초마다 천장 낙석 3곳 + 12초마다 부하 호출 — 원 밖으로, 졸개 먼저',zones:{every:7,n:3,r:85,mul:1.2,col:'#c8a060',fx:['fx_f',0]},summon:{every:12,list:['b_thug','b_axe'],max:6}},
+       {n:'연막 속 칼바람',t:'9초마다 연막을 타고 뒷줄로 기습 + 광폭 — 뒷줄을 지키기',blink:{every:9,mul:1.3},berserk:1}],
 });
-BOSS_UNIQ.dolgen={n:'청동 거울',d:'8초마다 먼 아군에게 거울 빛 — 빛나는 원에서 비키세요',g:'🪞'};
-BOSS_UNIQ.duchi={n:'땅 내려찍기',d:'7초마다 몽둥이로 땅을 쳐서 주변을 느리게 해요',g:'🐗'};
-BOSS_UNIQ.yangchu={n:'연막 도주',d:'가까이 오면 연막을 터뜨리고 멀리 달아나요 · 시간 안에 잡으세요',g:'💨'};
-BOSS_UNIQ.galchi={n:'쌍칼 회오리',d:'7초마다 쌍칼을 휘돌려 주변을 크게 베요',g:'⚔'};
+BOSS_UNIQ.dolgen={n:'청동 거울',d:'8초마다 먼 아군에게 거울 빛 — 빛나는 원에서 비키기',g:'🪞'};
+BOSS_UNIQ.duchi={n:'땅 내려찍기',d:'7초마다 몽둥이로 땅을 쳐서 주변을 느리게 함',g:'🐗'};
+BOSS_UNIQ.yangchu={n:'연막 도주',d:'가까이 오면 연막을 터뜨리고 멀리 달아남 · 시간 안에 잡기',g:'💨'};
+BOSS_UNIQ.galchi={n:'쌍칼 회오리',d:'7초마다 쌍칼을 휘돌려 주변을 크게 벰',g:'⚔'};
 
 /* ---------- 전투 준비: 소리 · 장마 · 시간 제한 ---------- */
 function nearW6(x,y){if(walkable(x,y))return[x,y];const [cx,cy]=nearestWalkCell(Math.floor(x/CELL),Math.floor(y/CELL));return[(cx+.5)*CELL,(cy+.5)*CELL]}

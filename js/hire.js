@@ -54,14 +54,14 @@ function gaSayL(L){const el=GA.el&&GA.el.querySelector('.gtalk span');if(el)el.t
 
 const _gaDrawH=gaDraw;gaDraw=function(){_gaDrawH();hireTabs();const d=GA.el;const prob=d.querySelector('.gprob');
   if(GA.tab!=='gen'){prob.textContent='전설 3% · 유니크 10% · 레어 35% · 희귀 52% · 10번 뽑기는 레어 이상 1개 보장 · 같은 점 60번째는 전설 확정';return}
-  prob.textContent='운수 주사위 100개로 한 분씩, 한 번만 모실 수 있어요 · 모신 장수는 출전 장수들의 평균 레벨로 합류해요';
+  prob.textContent='운수 주사위 100개로 한 분씩, 한 번만 모실 수 있음 · 모신 장수는 출전 장수 평균 레벨로 합류';
   d.querySelector('.gpools').innerHTML=HIRE.map(h=>{const G=GEN[h.k];if(!G)return'';const own=hireOwned(h.k);const ask=GA.hireAsk===h.k;
     const sk=[skillIcon(G.skill,26),skillIcon(G.skill2,26),...(NSK[h.k]||[]).map(s=>skillIcon(s.ico,26)),...(GEN_ULTS[h.k]||[]).map(u=>skillIcon(u,26))].join('');
-    const btn=own?`<span class="own">✓ 모심 — 출전 명단에 넣을 수 있어요</span>`
+    const btn=own?`<span class="own">✓ 모심 — 출전 명단에 넣을 수 있음</span>`
       :ask?`<span>주사위 ${h.price}개를 바칠까요?</span><button class="yes" data-hy="${h.k}">모시기</button><button data-hn="1">그만두기</button>`
       :`<button data-hk="${h.k}" ${diceN()<h.price||GA.busy?'disabled':''}>모시기 · 🎲${h.price}</button>${diceN()<h.price?`<small class="dim">${h.price-diceN()}개 더 필요</small>`:''}`;
     return`<div class="ghire"><img src="assets/pl_${h.k}.jpg" alt=""><div class="hi"><h4>${G.name}<small>${esc(G.title)}</small></h4><span class="role">${h.role}</span>
-      <p>${esc(h.blurb)}</p>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 와요</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
+      <p>${esc(h.blurb)}</p>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 옴</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
   d.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=b.dataset.hk;gaDraw()});
   d.querySelectorAll('[data-hn]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=null;gaDraw()});
   d.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>hireGo(b.dataset.hy))};
@@ -81,7 +81,7 @@ async function hireGo(k){const h=HIRE.find(x=>x.k===k);if(!h||GA.busy||hireOwned
   sfx('dice_rattle');gaFx(0,1.2,.62,.5,.45,true);await gaWait(1100);sfx('dice_land');gaFx(4,1.3,.62,.5,.8);await gaWait(700);
   if(h.vid)await hireVideo(h.vid);
   const G=GEN[k];const box=GA.el.querySelector('.gres'),cards=box.querySelector('.gcards');
-  cards.innerHTML=`<div class="hrev"><img src="assets/st_${k}.webp" alt=""><div class="hq"><b>${G.name}</b><span>${esc(h.line)}</span><i>✓ ${G.name}${josa(G.name,'을','를')} 모셨어요${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.values(HIRE_WPN).find(x=>x.gen===k);return w?` · ✦ ${w.name} 착용`:''})()} · Lv ${S.gens[k].lv} — 인물 탭 · 출전 명단에서 확인하세요</i></div></div>`;
+  cards.innerHTML=`<div class="hrev"><img src="assets/st_${k}.webp" alt=""><div class="hq"><b>${G.name}</b><span>${esc(h.line)}</span><i>✓ ${G.name} 합류${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.values(HIRE_WPN).find(x=>x.gen===k);return w?` · ✦ ${w.name} 착용`:''})()} · Lv ${S.gens[k].lv} — 인물 탭 · 출전 명단에서 확인</i></div></div>`;
   box.classList.remove('hidden');if(h.sfx)sfx(h.sfx);gaFx(5,1.4,.5,.5,.9);gaSayL(['인연이 이어졌어요. 이분은 이제 당신의 사람이에요.']);
   try{if(typeof achHook==='function')achHook('hire',{k})}catch(e){}}
 

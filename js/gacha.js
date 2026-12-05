@@ -58,7 +58,7 @@ function gaBuild(){if(GA.el)return GA.el;const d=document.createElement('div');d
     <div class="gpools"></div>
     <div class="gprob">전설 3% · 유니크 10% · 레어 35% · 희귀 52% · 10번 뽑기는 레어 이상 1개 보장 · 같은 점 60번째는 전설 확정</div>
     <div class="gres hidden"><div class="gcards"></div><div class="btnrow"><button class="go gok">확인</button></div></div>
-    <div class="gvid hidden"><video muted playsinline preload="none"></video><small>화면을 누르면 넘어가요</small></div>`;
+    <div class="gvid hidden"><video muted playsinline preload="none"></video><small>화면을 누르면 넘어감</small></div>`;
   document.body.appendChild(d);GA.el=d;
   d.querySelector('.gx').onclick=()=>{sfx('click');gaClose()};
   d.querySelector('.gok').onclick=()=>{sfx('click');d.querySelector('.gres').classList.add('hidden');GA.busy=false;gaDraw()};
@@ -140,7 +140,7 @@ async function gaGo(pool,n){if(GA.busy)return;const res=gaRoll(pool,n);if(!res){
 const _renderCastleGA=renderCastle;renderCastle=function(...a){const r=_renderCastleGA(...a);try{const g=$('cGold');if(g&&S.flags.troops)g.innerHTML=`💰 ${S.gold.toLocaleString()} · 🎲 ${diceN()}`}catch(e){}return r};
 /* 신당에 점복 천막 입구 */
 const _viewChurchGA=viewChurch;viewChurch=function(){const h=_viewChurchGA();
-  const card=`<div class="card gentry"><div class="ct">🔮 점복 천막 <span class="dim small">점복 무녀 별님이 뼈 주사위로 장비를 점지해 줘요</span></div>
+  const card=`<div class="card gentry"><div class="ct">🔮 점복 천막 <span class="dim small">점복 무녀 별님이 뼈 주사위로 장비를 점지</span></div>
     <div class="gerow"><img src="assets/p_seer.jpg" alt="" class="geimg"><div><div>운수 주사위 <b>${diceN()}</b>개 · 무기 점 · 방어구 점 · 장신구 점</div><small class="dim">전설 3% · 유니크 10% · 레어 35% · 희귀 52%</small></div>
     <button class="go" data-act="gacha">🎲 천막 들어가기</button></div></div>`;return card+h};
 const _actGA=act;act=function(a,d){if(a==='gacha'){sfx('click');openGacha();return}return _actGA(a,d)};

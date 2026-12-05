@@ -39,13 +39,13 @@ ROW.han9={h9_harcher:0,h9_lancer:1,h9_engineer:2,h9_xbow:3,h9_shield:4,h9_firear
 ROW.mon9={m9_wolf:0,m9_alpha:1,m9_hawk:2,m9_boar:3,r9_refugee:4,r9_cart:5};
 Object.assign(UNIT_R,{h9_lancer:22,h9_harcher:22,h9_shield:21,h9_guard:23,m9_alpha:23,m9_boar:22,r9_cart:26,stake9:24});
 Object.assign(CLS_INFO,{
-  h9_harcher:{role:'원거리',desc:'말을 타고 달리며 활을 쏘는 한나라 기병.'},h9_lancer:{role:'근접',desc:'긴 창을 꼬나든 한나라 기병. 아주 빨라요.'},
-  h9_engineer:{role:'근접',desc:'큰 나무망치를 든 한나라 공병. 다리를 놓고 말뚝을 박아요.'},h9_xbow:{role:'원거리',desc:'큰 쇠뇌를 쏘는 한나라 병사.'},
-  h9_shield:{role:'방어',desc:'키만 한 나무 방패를 든 한나라 보병.'},h9_firearch:{role:'원거리',desc:'불화살을 쏴요. 맞으면 불이 붙어요.'},
+  h9_harcher:{role:'원거리',desc:'말을 타고 달리며 활을 쏘는 한나라 기병.'},h9_lancer:{role:'근접',desc:'긴 창을 꼬나든 한나라 기병. 아주 빠름.'},
+  h9_engineer:{role:'근접',desc:'큰 나무망치를 든 한나라 공병. 다리를 놓고 말뚝을 박음.'},h9_xbow:{role:'원거리',desc:'큰 쇠뇌를 쏘는 한나라 병사.'},
+  h9_shield:{role:'방어',desc:'키만 한 나무 방패를 든 한나라 보병.'},h9_firearch:{role:'원거리',desc:'불화살을 쏨. 맞으면 불이 붙음.'},
   h9_guard:{role:'방어',desc:'온몸을 검은 쇠 찰갑으로 두른 오량의 친위병.'},
-  m9_wolf:{role:'근접',desc:'등에 흑요석이 돋은 국경 늑대. 떼로 달려들어요.'},m9_alpha:{role:'근접',desc:'검은 갈기의 늑대 우두머리.'},
-  m9_hawk:{role:'근접',desc:'흑요석에 물든 매. 하늘에서 내리꽂혀요.'},m9_boar:{role:'근접',desc:'흑요석 엄니의 멧돼지. 들이받아요.'},
-  r9_refugee:{role:'호위',desc:'국경 마을 피란민. 지켜야 해요.'},r9_cart:{role:'호위',desc:'요동성으로 가는 보급 수레.'},stake9:{role:'과녁',desc:'배다리를 붙잡고 있는 큰 말뚝. 부수면 다리가 떠내려가요.'},
+  m9_wolf:{role:'근접',desc:'등에 흑요석이 돋은 국경 늑대. 떼로 달려듦.'},m9_alpha:{role:'근접',desc:'검은 갈기의 늑대 우두머리.'},
+  m9_hawk:{role:'근접',desc:'흑요석에 물든 매. 하늘에서 내리꽂힘.'},m9_boar:{role:'근접',desc:'흑요석 엄니의 멧돼지. 들이받음.'},
+  r9_refugee:{role:'호위',desc:'국경 마을 피란민. 지켜야 함.'},r9_cart:{role:'호위',desc:'요동성으로 가는 보급 수레.'},stake9:{role:'과녁',desc:'배다리를 붙잡고 있는 큰 말뚝. 부수면 다리가 떠내려감.'},
 });
 const _makeUnitA9=makeUnit;makeUnit=function(o){const u=_makeUnitA9(o);const c=o.cls;
   if(!o.gen&&c){
@@ -289,8 +289,8 @@ ACT_BOSS.add('a9_10');
   ['r9_falconglove','acc','bracelet','매사냥 장갑',{aspd:6,crit:4,spd:4},'송골이 준 두꺼운 가죽 장갑. 매가 앉았던 발톱 자국이 남아 있다.',4,[1,1]]];
   for(const [id,slot,type,name,mods,desc,grade,ic] of X){const B=itemBase(slot,type,9);const m={...mods};
     ITEMS[id]={name,slot,type,grade,price:0,mods:{...B.mods,...m},fixed:m,desc,special:true,ilvl:9,icon:['icons_9',ic[0],ic[1]]}}})();
-CONS.firewood={name:'봉화 장작',price:200,battle:true,desc:'아군 전체 공격력 +15% (12초) — 봉화가 오르면 힘이 솟아요'};
-CONS.signalmirror={name:'신호 거울',price:260,battle:true,desc:'적 전체 이동 -40%·공격 속도 -20% (6초) — 원군이 온 척 속여요'};
+CONS.firewood={name:'봉화 장작',price:200,battle:true,desc:'아군 전체 공격력 +15% (12초) — 봉화가 오르면 힘이 솟음'};
+CONS.signalmirror={name:'신호 거울',price:260,battle:true,desc:'적 전체 이동 -40%·공격 속도 -20% (6초) — 원군이 온 척 속임'};
 const _iconOfA9=iconOf;iconOf=function(id){if(id==='firewood')return['icons_9',2,1];if(id==='signalmirror')return['icons_9',3,1];return _iconOfA9(id)};
 const _iconHTMLA9=iconHTML;iconHTML=function(id,sz=32){const ic=typeof id==='string'?iconOf(id):id;
   if(ic&&ic[0]==='icons_9')return`<i class="ico" style="width:${sz}px;height:${sz}px;image-rendering:auto;background-image:url(assets/icons_9.png);background-position:-${ic[1]*sz}px -${ic[2]*sz}px;background-size:${4*sz}px auto"></i>`;
@@ -310,13 +310,13 @@ const _battleRewardsA9=battleRewards;battleRewards=function(win){const id=W&&W.b
 
 /* ---------- 보스 단계 패턴 ---------- */
 Object.assign(BP,{
- a9_9:[{n:'쇠망치',t:'망치로 땅을 내려쳐요 — 빛나는 원에서 비키세요'},{n:'말뚝 박기',t:'12초마다 가장 약한 말뚝을 고쳐요 — 말뚝을 몰아서 부수세요',summon:{every:13,list:['h9_engineer','h9_engineer'],max:6}},
+ a9_9:[{n:'쇠망치',t:'망치로 땅을 내려침 — 빛나는 원에서 비키기'},{n:'말뚝 박기',t:'12초마다 가장 약한 말뚝을 고침 — 말뚝을 몰아서 부수기',summon:{every:13,list:['h9_engineer','h9_engineer'],max:6}},
        {n:'성난 망치',t:'빨라지고 받는 피해 +25%',berserk:1}],
- a9_10:[{n:'철갑',t:'철갑이 남아 있는 동안 받는 피해가 크게 줄어요 — 계속 때려 깨세요'},
-        {n:'기병 돌격',t:'철갑을 다시 두르고, 8초마다 붉은 선으로 돌격 + 친위병을 불러요',charge:{every:8,mul:1.5},summon:{every:14,list:['h9_guard','h9_lancer'],max:6}},
+ a9_10:[{n:'철갑',t:'철갑이 남아 있는 동안 받는 피해가 크게 줄어듦 — 계속 때려 깨기'},
+        {n:'기병 돌격',t:'철갑을 다시 두르고, 8초마다 붉은 선으로 돌격 + 친위병을 부름',charge:{every:8,mul:1.5},summon:{every:14,list:['h9_guard','h9_lancer'],max:6}},
         {n:'물러서지 않는 자',t:'광폭 — 더 세게 휘두르고 받는 피해 +25%',berserk:1,charge:{every:7,mul:1.6}}],
 });
-BOSS_UNIQ.soemal={n:'땅 울리기',d:'8초마다 망치로 땅을 내려쳐 주변을 느리게 해요',g:'🔨'};
+BOSS_UNIQ.soemal={n:'땅 울리기',d:'8초마다 망치로 땅을 내려쳐 주변을 느리게 함',g:'🔨'};
 BOSS_UNIQ.oryang={n:'철갑',d:'철갑이 남아 있으면 받는 피해 65% 감소',g:'🛡'};
 
 /* ---------- 전투 준비 ---------- */

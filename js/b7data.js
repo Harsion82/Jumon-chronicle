@@ -48,11 +48,11 @@ ROW.hyeondo={hy_harcher:0,hy_lancer:1,hy_xbow:3,hy_shield:4,hy_firearch:5,hy_gua
 Object.assign(UNIT_R,{wm_brute:22,hy_lancer:24,hy_harcher:24,hy_guard:22,sosono_t:22,eomsu:24});
 Object.assign(CLS_INFO,{
   cv_spear:{role:'근접',desc:'붉은 머리띠의 졸본 상단 창 호위.'},cv_archer:{role:'원거리',desc:'짐수레 위에서 활을 쏘는 상단 궁수.'},cv_porter:{role:'근접',desc:'몽둥이를 든 덩치 큰 짐말 몰이꾼.'},
-  wm_sabre:{role:'근접',desc:'왕지가 돈으로 산 환도 용병.'},wm_xbow:{role:'원거리',desc:'청동 쇠뇌를 쓰는 용병. 한 발이 아파요.'},
-  wm_brute:{role:'근접',desc:'큰 나무 방패를 든 장사. 아주 단단해요.'},wm_fire:{role:'원거리',desc:'불붙은 항아리를 던져요. 먼저 잡으세요.'},
+  wm_sabre:{role:'근접',desc:'왕지가 돈으로 산 환도 용병.'},wm_xbow:{role:'원거리',desc:'청동 쇠뇌를 쓰는 용병. 한 발이 아픔.'},
+  wm_brute:{role:'근접',desc:'큰 나무 방패를 든 장사. 아주 단단함.'},wm_fire:{role:'원거리',desc:'불붙은 항아리를 던짐. 먼저 잡기.'},
   jb_thug:{role:'근접',desc:'졸본 골짜기 길목을 막은 산적.'},jb_spear:{role:'근접',desc:'긴 창을 든 산적.'},jb_archer:{role:'원거리',desc:'바위 위에서 쏘는 산적 궁수.'},jb_axe:{role:'근접',desc:'큰 도끼를 휘두르는 산적 장사.'},
-  hy_harcher:{role:'원거리',desc:'말 위에서 활을 쏘는 현도군.'},hy_lancer:{role:'기병',desc:'현도군 창기병. 돌격이 빨라요.'},hy_xbow:{role:'원거리',desc:'현도군 쇠뇌병.'},
-  hy_shield:{role:'방어',desc:'현도군 방패병. 방패진을 짜요.'},hy_firearch:{role:'원거리',desc:'목책에 불화살을 쏘는 현도군.'},hy_guard:{role:'방어',desc:'엄수를 지키는 철갑 친위병.'},
+  hy_harcher:{role:'원거리',desc:'말 위에서 활을 쏘는 현도군.'},hy_lancer:{role:'기병',desc:'현도군 창기병. 돌격이 빠름.'},hy_xbow:{role:'원거리',desc:'현도군 쇠뇌병.'},
+  hy_shield:{role:'방어',desc:'현도군 방패병. 방패진을 짬.'},hy_firearch:{role:'원거리',desc:'목책에 불화살을 쏘는 현도군.'},hy_guard:{role:'방어',desc:'엄수를 지키는 철갑 친위병.'},
 });
 const _makeUnitB7=makeUnit;makeUnit=function(o){const u=_makeUnitB7(o);const c=o.cls;
   if(!o.gen&&c){
@@ -349,12 +349,12 @@ window.addEventListener('load',()=>{try{if(typeof SIG_ITEM!=='undefined')SIG_ITE
 
 /* ---------- 보스 단계 ---------- */
 Object.assign(BP,{
- b7_10:[{n:'삼연 창격',t:'6초마다 일직선으로 파고들며 세 번 찌릅니다(붉은 선) — 옆으로 비키세요',charge:{every:6,mul:1.5}},
+ b7_10:[{n:'삼연 창격',t:'6초마다 일직선으로 파고들며 세 번 찌름(붉은 선) — 옆으로 비키기',charge:{every:6,mul:1.5}},
         {n:'방패진 · 불화살',t:'방패병 둘이 지키는 동안 받는 피해 70% 감소 — 방패병부터! 8초마다 불화살 원 3곳',summon:{every:16,list:['hy_shield','hy_firearch','hy_xbow'],max:4},guard:{cls:'hy_shield',n:2},zones:{every:8,n:3,r:85,mul:1.05,col:'#ff7a3a',fx:['fx_s',4]}},
         {n:'광폭 · 목책 돌파',t:'광폭 — 돌격이 빨라지고, 7초마다 발밑에서 말뚝이 솟아요(갈색 원)',berserk:1,charge:{every:5,mul:1.7},zones:{every:7,n:2,r:95,mul:.95,col:'#c8a070',fx:['fx_s',1]}}],
 });
 if(typeof Z_SFX!=='undefined')Z_SFX.b7_10='spearthrust';
-BOSS_UNIQ.eomsu={n:'삼연 창격',d:'붉은 술 창으로 눈 깜짝할 새 세 번 찌릅니다',g:'🔱'};
+BOSS_UNIQ.eomsu={n:'삼연 창격',d:'붉은 술 창으로 눈 깜짝할 새 세 번 찌름',g:'🔱'};
 const _updateB7b=update;update=function(dt){_updateB7b(dt);try{if(!W||W.over||W.bid!=='b7_10')return;const B=W.boss;if(!B||B.dead)return;
   if(B.bp&&B.bp.ch&&!B.bp.ch._fx){B.bp.ch._fx=1;sfx('spearthrust');if(IMG.fx_s)spFx('fx_s',0,B.x,B.y-24,190,.6,{a:.9})}
 }catch(e){}};
