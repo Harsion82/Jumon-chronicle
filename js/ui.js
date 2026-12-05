@@ -313,8 +313,9 @@ function openMenu(){if(!W||W.over)return;paused=true;const box=$('modalBox');
 
 /* ---------------- MINIMAP ---------------- */
 const mm=$('minimap'),mctx=mm.getContext('2d');let mmBg=null;
-function drawMini(){if(!W)return;if(!mmBg){mmBg=document.createElement('canvas');mmBg.width=mm.width;mmBg.height=mm.height;mmBg.getContext('2d').drawImage(W.bg,0,0,mm.width,mm.height)}
-  const sx=mm.width/W.w,sy=mm.height/W.h;mctx.drawImage(mmBg,0,0);
+function drawMini(){if(!W)return;const bgOk=W.bg&&(W.bg.complete===undefined||(W.bg.complete&&W.bg.naturalWidth>0));
+  if(!mmBg||mmBg._src!==W.bg||(!mmBg._ok&&bgOk)){mmBg=document.createElement('canvas');mmBg.width=mm.width;mmBg.height=mm.height;mmBg._src=W.bg;mmBg._ok=bgOk;if(bgOk)mmBg.getContext('2d').drawImage(W.bg,0,0,mm.width,mm.height)}
+  const sx=mm.width/W.w,sy=mm.height/W.h;mctx.clearRect(0,0,mm.width,mm.height);mctx.drawImage(mmBg,0,0);
   for(const u of W.units){if(u.dead)continue;mctx.fillStyle=u.team===0?(u.isGen?'#ffe27a':'#6fb0ff'):(u.isGen?'#ff2bd6':'#ff4a4a');const s=u.isGen?4:2.5;mctx.fillRect(u.x*sx-s/2,u.y*sy-s/2,s,s)}
   const z=zoom();mctx.strokeStyle='#fff';mctx.lineWidth=1;mctx.strokeRect((W.cam.x-VW/2/z)*sx,(W.cam.y-VH/2/z)*sy,VW/z*sx,VH/z*sy)}
 
