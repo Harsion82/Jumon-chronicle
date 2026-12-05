@@ -54,14 +54,14 @@ function gaSayL(L){const el=GA.el&&GA.el.querySelector('.gtalk span');if(el)el.t
 
 const _gaDrawH=gaDraw;gaDraw=function(){_gaDrawH();hireTabs();const d=GA.el;const prob=d.querySelector('.gprob');
   if(GA.tab!=='gen'){prob.textContent='전설 3% · 유니크 10% · 레어 35% · 희귀 52% · 10번 뽑기는 레어 이상 1개 보장 · 같은 점 60번째는 전설 확정';return}
-  prob.textContent='장수는 뽑기가 아니라 모시기 — 주사위 100개로 한 분씩, 한 번만 모실 수 있어요 · 레벨은 지금 출전 장수 평균';
+  prob.textContent='운수 주사위 100개로 한 분씩, 한 번만 모실 수 있어요 · 모신 장수는 출전 장수들의 평균 레벨로 합류해요';
   d.querySelector('.gpools').innerHTML=HIRE.map(h=>{const G=GEN[h.k];if(!G)return'';const own=hireOwned(h.k);const ask=GA.hireAsk===h.k;
     const sk=[skillIcon(G.skill,26),skillIcon(G.skill2,26),...(NSK[h.k]||[]).map(s=>skillIcon(s.ico,26)),...(GEN_ULTS[h.k]||[]).map(u=>skillIcon(u,26))].join('');
     const btn=own?`<span class="own">✓ 모심 — 출전 명단에 넣을 수 있어요</span>`
       :ask?`<span>주사위 ${h.price}개를 바칠까요?</span><button class="yes" data-hy="${h.k}">모시기</button><button data-hn="1">그만두기</button>`
       :`<button data-hk="${h.k}" ${diceN()<h.price||GA.busy?'disabled':''}>모시기 · 🎲${h.price}</button>${diceN()<h.price?`<small class="dim">${h.price-diceN()}개 더 필요</small>`:''}`;
     return`<div class="ghire"><img src="assets/pl_${h.k}.jpg" alt=""><div class="hi"><h4>${G.name}<small>${esc(G.title)}</small></h4><span class="role">${h.role}</span>
-      <p>${esc(h.blurb)}</p><span class="hbn">🎲 영입 장수 — 체력·공격·방어 +20% · 기술 피해 +25% · 재사용 −5% · 치명 +3%</span>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 와요</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
+      <p>${esc(h.blurb)}</p>${(()=>{const w=typeof HIRE_WPN!=='undefined'&&Object.entries(HIRE_WPN).find(([i,x])=>x.gen===h.k);return w?`<span class="hbn">✦ 전용 전설 무기 「${w[1].name}」(${WPROC[w[1].proc].n})를 들고 와요</span>`:''})()}<div class="sk">${sk}</div><div class="hb">${btn}</div></div></div>`}).join('');
   d.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=b.dataset.hk;gaDraw()});
   d.querySelectorAll('[data-hn]').forEach(b=>b.onclick=()=>{sfx('click');GA.hireAsk=null;gaDraw()});
   d.querySelectorAll('[data-hy]').forEach(b=>b.onclick=()=>hireGo(b.dataset.hy))};
